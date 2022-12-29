@@ -6,17 +6,32 @@ import styles from "./styles.module.css";
 
 const center = { lat: 23.8388, lng: 78.7378 };
 
-const yellowDistricts: string[] = ["Khandwa", "Khargone", "Ratlam", "Betul"];
+const yellowDistricts: string[] = [
+  "Alirajpur",
+  "Barwani",
+  "Burhanpur",
+  "Dhar",
+  "Khandwa",
+  "Khargone",
+  "Jhabua",
+  "Ratlam",
+];
 const blueDistricts = ["Chhindwara"];
 
 export default function Map() {
   const onEachFeature = (feature: any, layer: L.Layer) => {
-    layer.bindPopup(feature.properties.DISTRICT);
-    layer.on({
-      mouseover: (e: any) => {
-        layer.openPopup();
-      },
-    });
+    if (
+      [...yellowDistricts, ...blueDistricts].includes(
+        feature.properties.DISTRICT
+      )
+    ) {
+      layer.bindPopup(feature.properties.DISTRICT);
+      layer.on({
+        mouseover: (e: any) => {
+          layer.openPopup();
+        },
+      });
+    }
   };
 
   const filters = (featur: any) => featur.properties.ST_NM === "Madhya Pradesh";
@@ -26,13 +41,13 @@ export default function Map() {
     let fillColor = "white";
     if (yellowDistricts.includes(featur.properties.DISTRICT)) {
       weight = 2;
-      color = "red";
-      fillColor = "orange";
+      color = "#254A5D";
+      fillColor = "#254A5D";
     }
     if (blueDistricts.includes(featur.properties.DISTRICT)) {
       weight = 2;
-      color = "blue";
-      fillColor = "blue";
+      color = "#00C7B1";
+      fillColor = "#00C7B1";
     }
     return {
       weight,
