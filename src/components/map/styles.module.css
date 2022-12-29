@@ -1,5 +1,5 @@
-.mapWrapper{
-    height: calc(100vh - 64px);
+.mapWrapper {
+  height: calc(100vh - 64px);
 }
 
 .mapTitle {
@@ -13,7 +13,47 @@
   padding-right: 1rem;
 }
 
-.mapTitle img{
-    height: 3rem;
-    margin-right: 0.5rem;
+.mapTitle img {
+  height: 3rem;
+  margin-right: 0.5rem;
+}
+
+.modalContent {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.contentLeft {
+  display: flex;
+}
+
+.icon {
+  font-size: 1.2rem;
+  margin-right: 0.3rem;
+  color: var(--primary-dark);
+}
+
+.modalInfoRightTitle {
+  font-weight: bold;
+  text-align: right;
+}
+
+.modalInfoRightInfo {
+  font-size: 0.7rem;
+  color: #6e6e6e;
+}
+
+.btnWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnWrapper > button {
+  font-size: 1.2rem;
+  height: unset;
+  color: var(--primary-dark);
 }

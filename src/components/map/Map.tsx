@@ -3,6 +3,8 @@ import { MapContainer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import styles from "./styles.module.css";
+import { useState } from "react";
+import MapInfoModel from "./MapInfoModel";
 
 const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -18,7 +20,9 @@ const yellowDistricts: string[] = [
 ];
 const blueDistricts = ["Chhindwara"];
 
-export default function Map() {
+const Map = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
   const onEachFeature = (feature: any, layer: L.Layer) => {
     if (
       [...yellowDistricts, ...blueDistricts].includes(
@@ -27,6 +31,10 @@ export default function Map() {
     ) {
       layer.bindPopup(feature.properties.DISTRICT);
       layer.on({
+        click: (e: any) => {
+          setIsOpen(true);
+        },
+
         mouseover: (e: any) => {
           layer.openPopup();
         },
@@ -77,6 +85,15 @@ export default function Map() {
           //   style={(style) => ({})}
         />
       </MapContainer>
+      {isOpen && (
+        <MapInfoModel
+          open={isOpen}
+          onOk={() => setIsOpen(false)}
+          onCancel={() => setIsOpen(false)}
+        />
+      )}
     </div>
   );
-}
+};
+
+export default Map;
