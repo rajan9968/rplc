@@ -1,0 +1,19 @@
+.mapWrapper{
+    height: calc(100vh - 64px);
+}
+
+.mapTitle {
+  background-color: white;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  margin-left: 2rem;
+  margin-top: 1rem;
+  box-shadow: 1px 1px 10px -5px black;
+  padding-right: 1rem;
+}
+
+.mapTitle img{
+    height: 3rem;
+    margin-right: 0.5rem;
+}

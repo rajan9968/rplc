@@ -1,0 +1,67 @@
+import { boundaries } from "../../assets/json/states";
+import { MapContainer, GeoJSON } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import styles from "./styles.module.css";
+
+const center = { lat: 23.8388, lng: 78.7378 };
+
+const yellowDistricts: string[] = ["Khandwa", "Khargone", "Ratlam", "Betul"];
+const blueDistricts = ["Chhindwara"];
+
+export default function Map() {
+  const onEachFeature = (feature: any, layer: L.Layer) => {
+    layer.bindPopup(feature.properties.DISTRICT);
+    layer.on({
+      mouseover: (e: any) => {
+        layer.openPopup();
+      },
+    });
+  };
+
+  const filters = (featur: any) => featur.properties.ST_NM === "Madhya Pradesh";
+  const style = (featur: any) => {
+    let weight = 1;
+    let color = "gray";
+    let fillColor = "white";
+    if (yellowDistricts.includes(featur.properties.DISTRICT)) {
+      weight = 2;
+      color = "red";
+      fillColor = "orange";
+    }
+    if (blueDistricts.includes(featur.properties.DISTRICT)) {
+      weight = 2;
+      color = "blue";
+      fillColor = "blue";
+    }
+    return {
+      weight,
+      color,
+      fillColor,
+      fillOpacity: 0.9,
+    };
+  };
+
+  return (
+    <div className={styles.mapWrapper}>
+      <MapContainer
+        style={{ height: "100%", width: "100vw" }}
+        center={center}
+        zoom={7}
+        zoomControl={false}
+      >
+        <div className={styles.mapTitle}>
+          <img src="src/assets/wireframe/mp.jpg" alt="mp" />
+          <h4>Madhya Pradesh</h4>
+        </div>
+        <GeoJSON
+          data={boundaries}
+          onEachFeature={onEachFeature}
+          filter={filters}
+          style={style}
+          //   style={(style) => ({})}
+        />
+      </MapContainer>
+    </div>
+  );
+}

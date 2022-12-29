@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Layout, Menu } from "antd";
 import { Link } from "react-router-dom";
 import type { MenuProps } from "antd";
+import styles from './styles/header.module.css'
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -32,9 +33,7 @@ const Header = () => {
   const [collapsed, setCollapsed] = useState<boolean>(true);
 
   return (
-    <Layout.Header
-      style={{ position: "sticky", top: 0, zIndex: 1, width: "100%", backgroundColor: '#00635B' }}
-    >
+    <Layout.Header className={styles.headerWrapper} >
       <div
         style={{
           float: "left",

@@ -15,6 +15,13 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+
+  --primary-dark: #254A5D;
+  --primary-green: #A0CE57;
+  --primary-blue: #00C7B1;
+  --neutral-deep-dark: #231f20;
+  --neutral-dark: #413f42;
+  --neutral-gray: #949599;
 }
 
 * {
