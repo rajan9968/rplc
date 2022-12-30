@@ -1,0 +1,17 @@
+.titleWrapper,
+.filtersWrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btnIcon {
+  color: var(--primary-blue);
+}
+
+.cardsSection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}

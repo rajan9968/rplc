@@ -18,3 +18,24 @@
   text-align: center;
   border-bottom: 1px solid #aaa;
 }
+
+.imgTitleDescCardWrapper {
+  overflow: hidden;
+}
+
+.imgTitleDescCardWrapper img {
+  width: calc(100% - 2rem);
+  height: 200px;
+  object-fit: cover;
+  box-shadow: 1px 1px 10px -5px black;
+  margin: 1rem;
+  border-radius: 1rem;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.imgTitleDescCardContent{
+  padding: 1rem;
+  text-align: center;
+  user-select: none;
+}

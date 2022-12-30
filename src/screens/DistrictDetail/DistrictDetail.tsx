@@ -4,6 +4,7 @@ import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
 import Overview from "./Overview";
 import Outputs from "./Outputs";
+import Reports from "./Reports";
 
 const DitrictDetail = () => {
   const handleTabChange = (key: string) => {
@@ -41,7 +42,7 @@ const DitrictDetail = () => {
           {
             label: `Reports`,
             key: "4",
-            children: `Content of Tab Pane 3`,
+            children: <Reports />,
           },
           {
             label: `Projects`,
