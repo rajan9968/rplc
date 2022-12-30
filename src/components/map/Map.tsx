@@ -5,8 +5,9 @@ import L from "leaflet";
 import styles from "./styles.module.css";
 import { useState } from "react";
 import MapInfoModel from "./MapInfoModel";
+import { useNavigate } from "react-router-dom";
 
-const center = { lat: 23.8388, lng: 78.7378 };
+export const center = { lat: 23.8388, lng: 78.7378 };
 
 const yellowDistricts: string[] = [
   "Alirajpur",
@@ -21,7 +22,12 @@ const yellowDistricts: string[] = [
 const blueDistricts = ["Chhindwara"];
 
 const Map = () => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const navigate = useNavigate();
+
+  const [infoModel, setInfoModel] = useState({
+    open: false,
+    name: "",
+  });
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
     if (
@@ -32,7 +38,10 @@ const Map = () => {
       layer.bindPopup(feature.properties.DISTRICT);
       layer.on({
         click: (e: any) => {
-          setIsOpen(true);
+          setInfoModel({
+            open: true,
+            name: feature.properties.DISTRICT,
+          });
         },
 
         mouseover: (e: any) => {
@@ -65,6 +74,11 @@ const Map = () => {
     };
   };
 
+  const handleOnOk = (name: string) => {
+    setInfoModel({ open: false, name: "" });
+    navigate("/district-detail", { state: { name } });
+  };
+
   return (
     <div className={styles.mapWrapper}>
       <MapContainer
@@ -72,6 +86,7 @@ const Map = () => {
         center={center}
         zoom={7}
         zoomControl={false}
+        attributionControl={false}
       >
         <div className={styles.mapTitle}>
           <img src="src/assets/wireframe/mp.jpg" alt="mp" />
@@ -82,14 +97,14 @@ const Map = () => {
           onEachFeature={onEachFeature}
           filter={filters}
           style={style}
-          //   style={(style) => ({})}
         />
       </MapContainer>
-      {isOpen && (
+      {infoModel.open && (
         <MapInfoModel
-          open={isOpen}
-          onOk={() => setIsOpen(false)}
-          onCancel={() => setIsOpen(false)}
+          open={infoModel.open}
+          name={infoModel.name}
+          onOk={handleOnOk}
+          onCancel={() => setInfoModel({ open: false, name: "" })}
         />
       )}
     </div>

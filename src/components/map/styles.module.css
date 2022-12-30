@@ -57,3 +57,45 @@
   height: unset;
   color: var(--primary-dark);
 }
+
+.overviewMap {
+  min-height: calc(100vh - 200px);
+  padding: 1rem;
+}
+
+.overviewMapTitle h3{
+  margin-bottom: 0.3rem;
+}
+
+.overviewMapFooter {
+  margin-top: 400px;
+}
+
+.overviewMapList li {
+  padding: 0.2rem 0;
+  font-size: 0.8rem;
+}
+
+.overviewMapList li:before {
+  content: "\25C9"; /* FontAwesome Unicode */
+  display: inline-block;
+  width: 1rem;
+}
+
+.overviewMapListTitle {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.overviewMapListIcon {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  display: inline-block;
+  margin-right: 0.3rem;
+}
+
+.overviewMapListSecondary li span {
+  font-weight: bold;
+}

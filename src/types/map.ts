@@ -2,7 +2,8 @@ import React from "react";
 
 export interface MapInfoModelProps {
   open: boolean;
-  onOk: () => void;
+  name: string;
+  onOk: (name: string) => void;
   onCancel: () => void;
 }
 
@@ -21,4 +22,8 @@ export interface ModalContentProps {
   txt: string;
   title: string;
   info?: string;
+}
+
+export interface OverviewMapProps {
+  name: string;
 }

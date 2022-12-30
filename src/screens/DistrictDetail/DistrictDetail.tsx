@@ -1,0 +1,56 @@
+import React from "react";
+import { HomeOutlined } from "@ant-design/icons";
+import { Breadcrumb, Tabs } from "antd";
+import styles from "./style.module.css";
+import Overview from "./Overview";
+
+const DitrictDetail = () => {
+  const handleTabChange = (key: string) => {
+    console.log(key);
+  };
+  return (
+    <div className={styles.mainWrapper}>
+      <div className={styles.breadcrumb}>
+        <Breadcrumb>
+          <Breadcrumb.Item href="/">
+            <HomeOutlined />
+          </Breadcrumb.Item>
+          <Breadcrumb.Item href="#">Chindwara</Breadcrumb.Item>
+        </Breadcrumb>
+      </div>
+      <Tabs
+        defaultActiveKey="1"
+        onChange={handleTabChange}
+        items={[
+          {
+            label: `Overview`,
+            key: "1",
+            children: <Overview />,
+          },
+          {
+            label: `Outputs`,
+            key: "2",
+            children: `Content of Tab Pane 2`,
+          },
+          {
+            label: `Outcomes`,
+            key: "3",
+            children: `Content of Tab Pane 3`,
+          },
+          {
+            label: `Reports`,
+            key: "4",
+            children: `Content of Tab Pane 3`,
+          },
+          {
+            label: `Projects`,
+            key: "5",
+            children: `Content of Tab Pane 3`,
+          },
+        ]}
+      />
+    </div>
+  );
+};
+
+export default DitrictDetail;

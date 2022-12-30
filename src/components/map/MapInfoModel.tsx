@@ -7,21 +7,11 @@ import {
   FileWordOutlined,
   BlockOutlined,
 } from "@ant-design/icons";
-import { MapInfoModelProps, ModalContentProps } from "../../types/map";
-import ModalContentInfoLeft from "./ModalContentInfoLeft";
-import ModalContentInfoRight from "./ModalContentInfoRight";
+import { MapInfoModelProps } from "../../types/map";
 import styles from "./styles.module.css";
+import ModelContent from "./ModelContent";
 
-const ModelContent = ({ icon, txt, title, info }: ModalContentProps) => {
-  return (
-    <div className={styles.modalContent}>
-      <ModalContentInfoLeft icon={icon} txt={txt} />
-      <ModalContentInfoRight title={title} info={info} />
-    </div>
-  );
-};
-
-const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
+const MapInfoModel = ({ open, name, onOk, onCancel }: MapInfoModelProps) => {
   return (
     <Modal
       open={open}
@@ -72,7 +62,9 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
       />
       <Divider />
       <div className={styles.btnWrapper}>
-        <Button type="text">View Details</Button>
+        <Button type="text" onClick={() => onOk(name)}>
+          View Details
+        </Button>
       </div>
     </Modal>
   );
