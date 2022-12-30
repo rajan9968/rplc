@@ -3,6 +3,7 @@ import { HomeOutlined } from "@ant-design/icons";
 import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
 import Overview from "./Overview";
+import Outputs from "./Outputs";
 
 const DitrictDetail = () => {
   const handleTabChange = (key: string) => {
@@ -30,12 +31,12 @@ const DitrictDetail = () => {
           {
             label: `Outputs`,
             key: "2",
-            children: `Content of Tab Pane 2`,
+            children: <Outputs />,
           },
           {
             label: `Outcomes`,
             key: "3",
-            children: `Content of Tab Pane 3`,
+            children: <Outputs />,
           },
           {
             label: `Reports`,
