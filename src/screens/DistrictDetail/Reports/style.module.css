@@ -15,3 +15,30 @@
   gap: 1rem;
   margin: 2rem 0;
 }
+
+.successStories {
+  margin: 2rem 0;
+  padding-right: 1rem;
+}
+
+.successStoriesCardsWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.successStoriesCardsBtnWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successStoriesCardsBtnWrapper button{
+  background-color: var(--primary-dark);
+  color: #fff;
+}
+
+.successStoriesCardsBtnWrapper button:hover{
+  color: #fff !important;
+}

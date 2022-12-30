@@ -7,3 +7,9 @@ export interface ImageTitleDescCardProps {
   title: string;
   description: string;
 }
+export interface TextOverlayCardProps {
+  imgUrl: string;
+  title: string;
+  description: string;
+  list?: string[];
+}

@@ -1,11 +1,19 @@
-import { FilterOutlined } from "@ant-design/icons";
-import { Button, DatePicker, DatePickerProps, Input } from "antd";
 import React from "react";
+import { FilterOutlined } from "@ant-design/icons";
+import { Button, Collapse, DatePicker, DatePickerProps, Input } from "antd";
 import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
 import styles from "./style.module.css";
-import image4 from "../../../assets/wireframe/GF_logo.jpg";
+import image4 from "../../../assets/wireframe/COFE.jpg";
 import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
-import image6 from "../../../assets/wireframe/LF_Symbol_RGB_300dpi_Orange.png";
+import image6 from "../../../assets/wireframe/Srijan.jpg";
+import TabContent from "../../../components/TabContent/TabContent";
+import TextOverlayCard from "../../../components/cards/TextOverlayCard";
+
+const list = [
+  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
+];
 
 const Reports = () => {
   const onSearch = (value: string) => console.log(value);
@@ -14,7 +22,7 @@ const Reports = () => {
   };
 
   return (
-    <div>
+    <TabContent>
       <div className={styles.titleWrapper}>
         <h4>Total 3 Reports</h4>
         <div className={styles.filtersWrapper}>
@@ -49,7 +57,36 @@ const Reports = () => {
           architecto pariatur deserunt. Reiciendis dolore s"
         />
       </section>
-    </div>
+      <section className={styles.successStories}>
+        <Collapse expandIconPosition="end">
+          <Collapse.Panel header="Success Stories" key="1">
+            <div className={styles.successStoriesCardsWrapper}>
+              <TextOverlayCard
+                imgUrl={image4}
+                title="Success story 1"
+                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
+                list={list}
+              />
+              <TextOverlayCard
+                imgUrl={image5}
+                title="Success story 2"
+                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
+                list={list}
+              />
+              <TextOverlayCard
+                imgUrl={image6}
+                title="Success story 2"
+                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
+                list={list}
+              />
+            </div>
+            <div className={styles.successStoriesCardsBtnWrapper}>
+              <Button>Show more</Button>
+            </div>
+          </Collapse.Panel>
+        </Collapse>
+      </section>
+    </TabContent>
   );
 };
 
