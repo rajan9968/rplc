@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "../components/layout/MainLayout";
+import CommonReports from "../screens/CommonReporst";
 import DistrictDetail from "../screens/DistrictDetail";
 import Home from "../screens/Home/Home";
 
@@ -10,6 +11,7 @@ const AllRoutes = () => {
       <Route path="/" element={<MainLayout />}>
         <Route index element={<Home />} />
         <Route path="/district-detail" element={<DistrictDetail />}></Route>
+        <Route path="/common-reports" element={<CommonReports />}></Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

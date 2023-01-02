@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Layout, Menu } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
-import styles from './styles/header.module.css'
+import styles from "./styles/header.module.css";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -22,7 +22,7 @@ function getItem(
 
 const items: MenuItem[] = [
   getItem("About RPLC", "1"),
-  getItem("Common Reports", "2"),
+  getItem("Common Reports", "/common-reports"),
   // getItem("Team", "sub2", <></>, [
   //   getItem("Team 1", "6"),
   //   getItem("Team 2", "8"),
@@ -30,10 +30,10 @@ const items: MenuItem[] = [
 ];
 
 const Header = () => {
-  const [collapsed, setCollapsed] = useState<boolean>(true);
+  const navigate = useNavigate();
 
   return (
-    <Layout.Header className={styles.headerWrapper} >
+    <Layout.Header className={styles.headerWrapper}>
       <div
         style={{
           float: "left",
@@ -44,8 +44,9 @@ const Header = () => {
       <Menu
         theme="dark"
         mode="horizontal"
-        style={{ float: "right", backgroundColor: 'transparent' }}
+        style={{ float: "right", backgroundColor: "transparent" }}
         items={items}
+        onClick={(info) => navigate(info.key)}
       />
     </Layout.Header>
   );
