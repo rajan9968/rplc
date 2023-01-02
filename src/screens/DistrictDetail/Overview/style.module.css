@@ -1,0 +1,49 @@
+.regionOvervie {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.districtContainer {
+  background-color: #eeeeee;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 0.5rem;
+}
+
+.districtContainer > span {
+  margin-bottom: 1rem;
+  display: inline-block;
+  font-size: 0.7rem;
+}
+
+.icon {
+  font-size: 1.2rem;
+  margin-right: 0.3rem;
+  color: var(--primary-dark);
+}
+
+.pdfDownloadBtnWrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1rem;
+}
+
+.pdfDownloadBtn {
+  background-color: var(--primary-blue);
+  color: #f2f2f2;
+}
+
+.pdfDownloadBtn:hover {
+  color: #f2f2f2 !important;
+}
+
+.multistakeholderSection {
+  margin-top: 2rem;
+  padding-right: 1rem;
+}
+
+.cardsWrapper {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
