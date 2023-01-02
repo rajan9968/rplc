@@ -10,14 +10,6 @@ import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
 import ImageTitleDescCard from "../../components/cards/ImageTitleDescCard";
 
-const settings = {
-  dots: true,
-  infinite: true,
-  speed: 500,
-  slidesToShow: 3,
-  slidesToScroll: 3,
-};
-
 const AboutRPLC = () => {
   return (
     <React.Fragment>

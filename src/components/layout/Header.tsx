@@ -2,6 +2,7 @@ import { Layout, Menu } from "antd";
 import { useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
 import styles from "./styles/header.module.css";
+import logo from "../../assets/wireframe/RPLC_Logo_6-dec-2022.jpg";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -31,13 +32,14 @@ const items: MenuItem[] = [
 const Header = () => {
   const navigate = useNavigate();
 
+  const goToHome = () => {
+    navigate("/");
+  };
+
   return (
     <Layout.Header className={styles.headerWrapper}>
-      <div
-        style={{
-          float: "left",
-        }}
-      >
+      <div className={styles.headerTitle}>
+        <img src={logo} alt="logo" onClick={goToHome} />
         <h4 style={{ color: "#FFFFFF" }}>RPLC Dashboard</h4>
       </div>
       <Menu
