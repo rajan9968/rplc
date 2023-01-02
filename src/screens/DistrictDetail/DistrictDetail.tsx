@@ -5,6 +5,7 @@ import styles from "./style.module.css";
 import Overview from "./Overview";
 import Outputs from "./Outputs";
 import Reports from "./Reports";
+import Projects from "./Projects";
 
 const DitrictDetail = () => {
   const handleTabChange = (key: string) => {
@@ -47,7 +48,7 @@ const DitrictDetail = () => {
           {
             label: `Projects`,
             key: "5",
-            children: `Content of Tab Pane 3`,
+            children: <Projects />,
           },
         ]}
       />

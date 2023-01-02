@@ -1,0 +1,14 @@
+.titleWrapper,
+.filtersWrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btnIcon {
+  color: var(--primary-blue);
+}
+
+.mainSection{
+    margin-top: 1rem;
+}

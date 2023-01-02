@@ -13,3 +13,10 @@ export interface TextOverlayCardProps {
   description: string;
   list?: string[];
 }
+
+export interface HorizontalCardProps {
+  imgUrl: string;
+  title: string;
+  desc: string;
+  date: Date | string;
+}
