@@ -40,6 +40,12 @@
   user-select: none;
 }
 
+.imgTitleDescCardContent p{
+  font-size: 0.8rem;
+  line-height: 1rem;
+  color: #000000d5;
+}
+
 .txtOverlayCardWrapper {
   position: relative;
   height: 300px;
@@ -99,4 +105,52 @@
 
 .horizontalCarContent h4 {
   margin-bottom: 0.5rem;
+}
+
+.userCardWrapper,
+.brocureCardWrapper {
+  margin: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.userCardWrapper img {
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+}
+
+.brocureCardWrapper {
+  margin: 1rem;
+}
+
+.brocureCardWrapper .imageContainer {
+  background-color: #ebebeb;
+  width: 100%;
+  height: 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px -4px #131212;
+  margin-bottom: 0.5rem;
+  border-radius: 0.2rem;
+}
+
+.brocureCardWrapper .imageContainer img {
+  width: 160px;
+  height: 120px;
+}
+
+.brocureCardWrapper .imageContainer span {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: #00c7b028;
+  padding: 0 0.5rem;
+  color: var(--primary-blue);
+  font-size: 0.7rem;
+  border-radius: 0.2rem;
 }

@@ -5,3 +5,16 @@
   width: 100% !important;
   background-color: var(--primary-dark) !important;
 }
+
+.headerTitle {
+  float: left;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.headerTitle img {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}

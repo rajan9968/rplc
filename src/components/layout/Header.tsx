@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { Layout, Menu } from "antd";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
 import styles from "./styles/header.module.css";
+import logo from "../../assets/wireframe/RPLC_Logo_6-dec-2022.jpg";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -21,7 +21,7 @@ function getItem(
 }
 
 const items: MenuItem[] = [
-  getItem("About RPLC", "1"),
+  getItem("About RPLC", "/about-rplc"),
   getItem("Common Reports", "/common-reports"),
   // getItem("Team", "sub2", <></>, [
   //   getItem("Team 1", "6"),
@@ -32,13 +32,14 @@ const items: MenuItem[] = [
 const Header = () => {
   const navigate = useNavigate();
 
+  const goToHome = () => {
+    navigate("/");
+  };
+
   return (
     <Layout.Header className={styles.headerWrapper}>
-      <div
-        style={{
-          float: "left",
-        }}
-      >
+      <div className={styles.headerTitle}>
+        <img src={logo} alt="logo" onClick={goToHome} />
         <h4 style={{ color: "#FFFFFF" }}>RPLC Dashboard</h4>
       </div>
       <Menu

@@ -20,3 +20,13 @@ export interface HorizontalCardProps {
   desc: string;
   date: Date | string;
 }
+
+export interface UserCardProps {
+  imgUrl: string;
+  name: string;
+  designation: string;
+}
+export interface BrochureCardProps {
+  imgUrl: string;
+  name: string;
+}
