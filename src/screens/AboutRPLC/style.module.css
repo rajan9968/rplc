@@ -1,0 +1,111 @@
+.wrapper {
+  padding: 2rem 3rem;
+  background-color: #fff;
+}
+
+.section1 {
+  display: flex;
+  /* background-color: orange; */
+  margin-top: 1rem;
+}
+
+.section1 > div {
+  margin-right: 1rem;
+}
+
+.section1 > div p span {
+  font-weight: bold;
+}
+
+.section1 ul {
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.section1 img {
+  width: 250px;
+  height: 200px;
+  box-shadow: 0 0 5px -2px var(--primary-dark);
+  border-radius: 0.5rem;
+}
+
+.section2 {
+  display: flex;
+  user-select: none;
+}
+
+.right,
+.left {
+  padding: 2rem;
+}
+
+.left {
+  background-color: #eaeaea;
+}
+
+.left .heading1,
+.rightSection3 .heading1 {
+  color: var(--primary-dark);
+}
+
+.readMore {
+  color: var(--primary-dark);
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.section2 .right .readMore {
+  color: #fff;
+}
+
+.section2 .right {
+  background-color: var(--primary-dark);
+  color: #fff;
+}
+
+.section2 h3 {
+  margin-top: 0.5rem;
+}
+
+.section3 {
+  display: flex;
+}
+
+.section3 img {
+  width: 250px;
+  height: 200px;
+  flex: 1;
+  box-shadow: 0 0 5px -2px var(--primary-dark);
+  border-radius: 0.5rem;
+}
+
+.section3 .rightSection3 {
+  padding: 2rem;
+  flex: 1;
+}
+
+.section4 {
+  margin-top: 1rem;
+}
+
+.sectionHeading {
+  text-align: center;
+}
+
+.cardsWrapper {
+  margin: 2rem;
+}
+
+.slider {
+  background-color: #fff;
+}
+
+.slider > button::before {
+  color: var(--primary-dark);
+}
+
+.section5{
+  margin-top: 5rem;
+}

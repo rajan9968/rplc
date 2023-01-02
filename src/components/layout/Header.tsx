@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Layout, Menu } from "antd";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
 import styles from "./styles/header.module.css";
 
@@ -21,7 +20,7 @@ function getItem(
 }
 
 const items: MenuItem[] = [
-  getItem("About RPLC", "1"),
+  getItem("About RPLC", "/about-rplc"),
   getItem("Common Reports", "/common-reports"),
   // getItem("Team", "sub2", <></>, [
   //   getItem("Team 1", "6"),
