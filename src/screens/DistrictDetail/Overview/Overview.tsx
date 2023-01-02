@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   AreaChartOutlined,
   BlockOutlined,
+  DownloadOutlined,
   FileWordOutlined,
   FireOutlined,
   TrophyOutlined,
   UsergroupAddOutlined,
 } from "@ant-design/icons";
+import { Document, Page, pdfjs } from "react-pdf";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
@@ -20,9 +22,35 @@ import image3 from "../../../assets/wireframe/fruitfallogo.jpg";
 import image4 from "../../../assets/wireframe/GF_logo.jpg";
 import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
 import image6 from "../../../assets/wireframe/LF_Symbol_RGB_300dpi_Orange.png";
+import EmptyModal from "../../../components/modals/EmptyModal";
+import pdf from "../../../assets/wireframe/MOU.pdf";
 
 const Overview = () => {
   const location = useLocation();
+  const [pdfModel, setPdfModel] = useState({
+    open: false,
+    numPages: 0,
+    pageNo: 1,
+  });
+
+  const openPdfView = () => {
+    setPdfModel((prev) => ({ ...prev, open: true }));
+  };
+
+  const downloadPdf = () => {
+    const link = document.createElement("a");
+    link.setAttribute("href", pdf);
+    link.setAttribute("download", "true");
+    link.click();
+  };
+
+  useEffect(() => {
+    pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+  }, []);
+
+  useEffect(() => {
+    console.log("pdfModal: ", pdfModel);
+  }, [pdfModel]);
 
   return (
     <TabContent>
@@ -80,7 +108,11 @@ const Overview = () => {
         </div>
         <div className={styles.map}>
           <div className={styles.pdfDownloadBtnWrapper}>
-            <Button className={styles.pdfDownloadBtn} shape="round">
+            <Button
+              className={styles.pdfDownloadBtn}
+              shape="round"
+              onClick={openPdfView}
+            >
               MOU <FileWordOutlined />
             </Button>
           </div>
@@ -107,6 +139,64 @@ const Overview = () => {
           </Collapse.Panel>
         </Collapse>
       </section>
+
+      {pdfModel.open && (
+        <EmptyModal
+          open={pdfModel.open}
+          onCancel={() => {
+            setPdfModel({ open: false, numPages: 0, pageNo: 0 });
+          }}
+        >
+          <React.Fragment>
+            <div className={styles.modalHeading}>
+              <h4>Memorandom of understanding</h4>
+              <button onClick={downloadPdf}>
+                <DownloadOutlined />
+              </button>
+            </div>
+            <div className={styles.modalContent}>
+              <Document
+                file={pdf}
+                onLoadSuccess={(pdf) =>
+                  setPdfModel((prev) => ({ ...prev, numPages: pdf.numPages }))
+                }
+              >
+                <Page
+                  pageNumber={pdfModel.pageNo}
+                  renderAnnotationLayer={false}
+                />
+              </Document>
+              <div className={styles.modalBtnWrapper}>
+                <Button
+                  disabled={pdfModel.pageNo <= 1}
+                  onClick={() =>
+                    setPdfModel((prev) => ({
+                      ...prev,
+                      pageNo: prev.pageNo - 1,
+                    }))
+                  }
+                >
+                  Prev
+                </Button>
+                <Button
+                  disabled={pdfModel.pageNo >= pdfModel.numPages}
+                  onClick={() =>
+                    setPdfModel((prev) => ({
+                      ...prev,
+                      pageNo: prev.pageNo + 1,
+                    }))
+                  }
+                >
+                  Next
+                </Button>
+              </div>
+              <p>
+                Page {pdfModel.pageNo}/{pdfModel.numPages}
+              </p>
+            </div>
+          </React.Fragment>
+        </EmptyModal>
+      )}
     </TabContent>
   );
 };
