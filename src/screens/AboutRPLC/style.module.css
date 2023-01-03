@@ -109,3 +109,10 @@
 .section5{
   margin-top: 5rem;
 }
+
+.cardsWrapperMain{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 2rem;
+}

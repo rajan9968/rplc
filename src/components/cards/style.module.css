@@ -118,8 +118,16 @@
 
 .userCardWrapper img {
   border-radius: 50%;
-  height: 100px;
-  width: 100px;
+  height: 200px;
+  width: 200px;
+  box-shadow: 0 0 5px -2px black;
+  object-fit: contain;
+}
+
+.userCardWrapper .name{
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 0.2rem;
 }
 
 .brocureCardWrapper {

@@ -57,6 +57,9 @@ const ReportsPageContent = () => {
           architecto pariatur deserunt. Reiciendis dolore s"
         />
       </section>
+        <div className={styles.successStoriesCardsBtnWrapper}>
+          <Button>Show more</Button>
+        </div>
       <section className={styles.successStories}>
         <Collapse expandIconPosition="end">
           <Collapse.Panel header="Success Stories" key="1">
