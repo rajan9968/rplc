@@ -1,4 +1,4 @@
-import { Button, Divider, Modal } from "antd";
+import { Button, Modal } from "antd";
 import {
   AreaChartOutlined,
   UsergroupAddOutlined,
@@ -10,6 +10,7 @@ import {
 import { MapInfoModelProps } from "../../types/map";
 import styles from "./styles.module.css";
 import ModelContent from "./ModelContent";
+import Divider from "../divider";
 
 const MapInfoModel = ({ open, name, onOk, onCancel }: MapInfoModelProps) => {
   return (
@@ -20,51 +21,53 @@ const MapInfoModel = ({ open, name, onOk, onCancel }: MapInfoModelProps) => {
       footer={null}
       width={400}
     >
-      <ModelContent
-        icon={<AreaChartOutlined className={styles.icon} />}
-        txt="Area(s):"
-        title="61,461 Ha."
-      />
-      <Divider />
-      <ModelContent
-        icon={<UsergroupAddOutlined className={styles.icon} />}
-        txt="Population:"
-        title="126,561"
-        info="According to 2020 data of the GSO of the Vietnam"
-      />
-      <Divider />
-      <ModelContent
-        icon={<TrophyOutlined className={styles.icon} />}
-        txt="Coffe:"
-        title="31,964 Ha."
-        info="According to 2020 data from the DCP Dak Lak"
-      />
-      <Divider />
-      <ModelContent
-        icon={<FireOutlined className={styles.icon} />}
-        txt="Forrest:"
-        title="5,673 Ha."
-        info="According to 2020 data of the GSO of the Vietnam"
-      />
-      <Divider />
-      <ModelContent
-        icon={<FileWordOutlined className={styles.icon} />}
-        txt="Projects:"
-        title="12"
-        info="Total projects implemented up to now"
-      />
-      <Divider />
-      <ModelContent
-        icon={<BlockOutlined className={styles.icon} />}
-        txt="Partners:"
-        title="10"
-        info="Total partners involved in the projects in the region"
-      />
-      <Divider />
-      <div className={styles.btnWrapper}>
-        <Button type="text" onClick={() => onOk(name)}>
-          View Details
-        </Button>
+      <div className={styles.mapInfoContainer}>
+        <ModelContent
+          icon={<AreaChartOutlined className={styles.icon} />}
+          txt="Area(s):"
+          title="61,461 Ha."
+        />
+        <Divider />
+        <ModelContent
+          icon={<UsergroupAddOutlined className={styles.icon} />}
+          txt="Population:"
+          title="126,561"
+          info="According to 2020 data of the GSO of the Vietnam"
+        />
+        <Divider />
+        <ModelContent
+          icon={<TrophyOutlined className={styles.icon} />}
+          txt="Coffe:"
+          title="31,964 Ha."
+          info="According to 2020 data from the DCP Dak Lak"
+        />
+        <Divider />
+        <ModelContent
+          icon={<FireOutlined className={styles.icon} />}
+          txt="Forrest:"
+          title="5,673 Ha."
+          info="According to 2020 data of the GSO of the Vietnam"
+        />
+        <Divider />
+        <ModelContent
+          icon={<FileWordOutlined className={styles.icon} />}
+          txt="Projects:"
+          title="12"
+          info="Total projects implemented up to now"
+        />
+        <Divider />
+        <ModelContent
+          icon={<BlockOutlined className={styles.icon} />}
+          txt="Partners:"
+          title="10"
+          info="Total partners involved in the projects in the region"
+        />
+        <Divider />
+        <div className={styles.btnWrapper}>
+          <Button type="text" onClick={() => onOk(name)}>
+            View Details
+          </Button>
+        </div>
       </div>
     </Modal>
   );

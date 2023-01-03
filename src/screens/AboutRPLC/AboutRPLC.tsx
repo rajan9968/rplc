@@ -6,6 +6,9 @@ import Slider from "react-slick";
 import image1 from "../../assets/wireframe/AKRSPIeng.png";
 import image2 from "../../assets/wireframe/COFE.jpg";
 import image3 from "../../assets/wireframe/mp.jpg";
+import memberImage1 from "../../assets/wireframe/Founding members/IDH logo.jpeg";
+import memberImage2 from "../../assets/wireframe/Founding members/Laudes Foundation.png";
+import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
 import ImageTitleDescCard from "../../components/cards/ImageTitleDescCard";
@@ -95,45 +98,22 @@ const AboutRPLC = () => {
 
         <section className={styles.section4}>
           <h3 className={styles.sectionHeading}>Founding Members</h3>
-          <div className={styles.cardsWrapper}>
-            <Slider
-              infinite
-              speed={500}
-              slidesToShow={5}
-              arrows={true}
-              className={styles.slider}
-            >
-              <UserCard
-                imgUrl={image3}
-                name="Rajesh Kumar"
-                designation="Founding Member"
-              />
-              <UserCard
-                imgUrl={image3}
-                name="Rajesh Kumar"
-                designation="Founding Member"
-              />
-              <UserCard
-                imgUrl={image3}
-                name="Rajesh Kumar"
-                designation="Founding Member"
-              />
-              <UserCard
-                imgUrl={image3}
-                name="Elham"
-                designation="Software Developer"
-              />
-              <UserCard
-                imgUrl={image3}
-                name="Rajesh Kumar"
-                designation="Founding Member"
-              />
-              <UserCard
-                imgUrl={image3}
-                name="Elham"
-                designation="Software Developer"
-              />
-            </Slider>
+          <div className={styles.cardsWrapperMain}>
+            <UserCard
+              imgUrl={memberImage1}
+              name="IDH"
+              designation="Founding Member"
+            />
+            <UserCard
+              imgUrl={memberImage2}
+              name="Laudes Foundation"
+              designation="Founding Member"
+            />
+            <UserCard
+              imgUrl={memberImag3}
+              name="WWF"
+              designation="Founding Member"
+            />
           </div>
         </section>
 

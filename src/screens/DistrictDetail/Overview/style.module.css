@@ -53,6 +53,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid #adadad;
+  padding-bottom: 0.2rem;
 }
 
 .modalHeading button {
@@ -69,6 +71,9 @@
 .modalContent {
   padding: 1rem 0;
   width: fit-content;
+  height: 75vh;
+  overflow-y: auto;
+  
 }
 
 .modalBtnWrapper {

@@ -48,10 +48,6 @@ const Overview = () => {
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
   }, []);
 
-  useEffect(() => {
-    console.log("pdfModal: ", pdfModel);
-  }, [pdfModel]);
-
   return (
     <TabContent>
       <section className={styles.regionOvervie}>
@@ -144,7 +140,7 @@ const Overview = () => {
         <EmptyModal
           open={pdfModel.open}
           onCancel={() => {
-            setPdfModel({ open: false, numPages: 0, pageNo: 0 });
+            setPdfModel({ open: false, numPages: 0, pageNo: 1 });
           }}
         >
           <React.Fragment>
@@ -164,6 +160,7 @@ const Overview = () => {
                 <Page
                   pageNumber={pdfModel.pageNo}
                   renderAnnotationLayer={false}
+                  width={1000}
                 />
               </Document>
               <div className={styles.modalBtnWrapper}>
