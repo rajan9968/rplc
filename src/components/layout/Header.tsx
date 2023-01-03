@@ -2,7 +2,7 @@ import { Layout, Menu } from "antd";
 import { useNavigate } from "react-router-dom";
 import type { MenuProps } from "antd";
 import styles from "./styles/header.module.css";
-import logo from "../../assets/wireframe/RPLC_Logo_6-dec-2022.jpg";
+import logo from "../../assets/wireframe/RPLCLogo.svg";
 
 type MenuItem = Required<MenuProps>["items"][number];
 
