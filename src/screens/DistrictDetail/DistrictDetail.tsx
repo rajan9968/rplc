@@ -2,14 +2,15 @@ import React from "react";
 import { HomeOutlined } from "@ant-design/icons";
 import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 
 const DitrictDetail = () => {
   const navigate = useNavigate();
-  const district = useSelector((state: RootState) => state.district);
-
+  const location = useLocation();
+  const pathName = location.pathname.split("/");
+  const district: any = useSelector((state: RootState) => state.district);
   const handleTabChange = (key: string) => {
     navigate(`${key}`);
   };
@@ -25,7 +26,8 @@ const DitrictDetail = () => {
       </div>
       {district.name ? (
         <Tabs
-          defaultActiveKey="1"
+          defaultActiveKey="overview"
+          activeKey={pathName[pathName.length - 1]}
           onChange={handleTabChange}
           items={[
             {

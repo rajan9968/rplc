@@ -1,1 +1,3 @@
-export const name = "";
+export interface DistrictState {
+  name: string;
+}

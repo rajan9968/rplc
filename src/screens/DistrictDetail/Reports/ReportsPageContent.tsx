@@ -2,11 +2,13 @@ import React from "react";
 import { FilterOutlined } from "@ant-design/icons";
 import { Button, Collapse, DatePicker, DatePickerProps, Input } from "antd";
 import styles from "./style.module.css";
-import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
-import image4 from "../../../assets/wireframe/COFE.jpg";
-import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
-import image6 from "../../../assets/wireframe/Srijan.jpg";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
+import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
+import waterImage from "../../../assets/wireframe/Card_Photos/water.png";
+import womenAndLaptop from "../../../assets/wireframe/Card_Photos/womenAndLaptop.png";
+import frutesImage from "../../../assets/wireframe/Card_Photos/fruitesAndVeg.png";
+import oldWomenWithLaptop from "../../../assets/wireframe/Card_Photos/oldWomenWithLaptop.png";
+import teacherImg from "../../../assets/wireframe/Card_Photos/teacher.png";
 
 const list = [
   "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
@@ -25,7 +27,7 @@ const ReportsPageContent = () => {
   };
 
   return (
-    <div>
+    <React.Fragment>
       <div className={styles.titleWrapper}>
         <h4>Total 3 Reports</h4>
         <div className={styles.filtersWrapper}>
@@ -43,21 +45,21 @@ const ReportsPageContent = () => {
 
       <section className={styles.cardsSection}>
         <ImageTitleDescCard
-          imgUrl={image4}
+          imgUrl={waterImage}
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. ."
           onClick={handleCardClick}
         />
         <ImageTitleDescCard
-          imgUrl={image6}
+          imgUrl={frutesImage}
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. Reiciendis dolore esse,"
           onClick={handleCardClick}
         />
         <ImageTitleDescCard
-          imgUrl={image5}
+          imgUrl={womenAndLaptop}
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. Reiciendis dolore s"
@@ -72,19 +74,19 @@ const ReportsPageContent = () => {
           <Collapse.Panel header="Success Stories" key="1">
             <div className={styles.successStoriesCardsWrapper}>
               <TextOverlayCard
-                imgUrl={image4}
+                imgUrl={oldWomenWithLaptop}
                 title="Success story 1"
                 description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
                 list={list}
               />
               <TextOverlayCard
-                imgUrl={image5}
+                imgUrl={teacherImg}
                 title="Success story 2"
                 description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
                 list={list}
               />
               <TextOverlayCard
-                imgUrl={image6}
+                imgUrl={womenAndLaptop}
                 title="Success story 2"
                 description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
                 list={list}
@@ -96,7 +98,7 @@ const ReportsPageContent = () => {
           </Collapse.Panel>
         </Collapse>
       </section>
-    </div>
+    </React.Fragment>
   );
 };
 

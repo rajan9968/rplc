@@ -1,9 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-
-export interface DistrictState {
-  name: string;
-}
+import { DistrictState } from "../../types/redux";
 
 const initialState: DistrictState = {
   name: "",

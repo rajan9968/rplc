@@ -4,12 +4,13 @@ import { Button, Input } from "antd";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
 import HorizontalCard from "../../../components/cards/HorizontalCard";
-import image4 from "../../../assets/wireframe/COFE.jpg";
-import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
-import image6 from "../../../assets/wireframe/Srijan.jpg";
+import womenAndGrass from "../../../assets/wireframe/Card_Photos/womenAndGrass.png";
+import womenAndLaptop from "../../../assets/wireframe/Card_Photos/womenAndLaptop.png";
+import womenGathering from "../../../assets/wireframe/Card_Photos/womenGathering.png";
 
 const Projects = () => {
   const onSearch = (value: string) => console.log(value);
+  
   return (
     <TabContent>
       <div className={styles.titleWrapper}>
@@ -23,19 +24,19 @@ const Projects = () => {
       </div>
       <section className={styles.mainSection}>
         <HorizontalCard
-          imgUrl={image4}
+          imgUrl={womenAndGrass}
           title="Project A"
           desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
           date={new Date()}
         />
         <HorizontalCard
-          imgUrl={image5}
+          imgUrl={womenAndLaptop}
           title="Project B"
           desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
           date={new Date()}
         />
         <HorizontalCard
-          imgUrl={image6}
+          imgUrl={womenGathering}
           title="Project C"
           desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
           date={new Date()}

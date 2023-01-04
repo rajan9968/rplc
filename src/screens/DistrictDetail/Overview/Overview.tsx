@@ -31,7 +31,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 
 const Overview = () => {
-  const district = useSelector((state: RootState) => state.district);
+  const district: any = useSelector((state: RootState) => state.district);
   const [pdfModel, setPdfModel] = useState({
     open: false,
     numPages: 0,
