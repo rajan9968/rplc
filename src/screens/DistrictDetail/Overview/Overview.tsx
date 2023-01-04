@@ -10,7 +10,6 @@ import {
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
 import { Button, Collapse, Divider } from "antd";
-import { useLocation } from "react-router-dom";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
@@ -28,9 +27,11 @@ import Jayanti from "../../../assets/wireframe/LogosForMultiCoalition/JayantiLog
 import Neutral from "../../../assets/wireframe/LogosForMultiCoalition/NeutralLogo.jpg";
 import Pepsico from "../../../assets/wireframe/LogosForMultiCoalition/pepsicologo2.png";
 import Srijian from "../../../assets/wireframe/LogosForMultiCoalition/Srijan.jpg";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../redux/store";
 
 const Overview = () => {
-  const location = useLocation();
+  const district = useSelector((state: RootState) => state.district);
   const [pdfModel, setPdfModel] = useState({
     open: false,
     numPages: 0,
@@ -58,7 +59,7 @@ const Overview = () => {
         <div className={styles.district}>
           <h3>Region Overview</h3>
           <div className={styles.districtContainer}>
-            <h2>{location.state.name}</h2>
+            <h2>{district.name}</h2>
             <span>Madhya Pradesh</span>
             <p>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui
@@ -116,7 +117,7 @@ const Overview = () => {
               MOU <FileWordOutlined />
             </Button>
           </div>
-          <OverviewMap name={location.state.name} />
+          <OverviewMap name={district.name} />
         </div>
       </section>
       <section className={styles.multistakeholderSection}>

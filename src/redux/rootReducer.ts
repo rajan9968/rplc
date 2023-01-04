@@ -1,9 +1,9 @@
-// import cartReducer from "./reducers/cartReducer";
-// import productReducer from "./reducers/productReducer";
+import counterReducer from "./reducers/counterSlice";
+import districtReducer from "./reducers/districtSlice";
 
 const rootReducer: any = {
-  // product: productReducer,
-  // cart: cartReducer,
+  counter: counterReducer,
+  district: districtReducer,
 };
 
 export default rootReducer;

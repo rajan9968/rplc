@@ -1,3 +1,4 @@
+import React from "react";
 import { Button, Modal } from "antd";
 import {
   AreaChartOutlined,
@@ -12,7 +13,7 @@ import styles from "./styles.module.css";
 import ModelContent from "./ModelContent";
 import Divider from "../divider";
 
-const MapInfoModel = ({ open, name, onOk, onCancel }: MapInfoModelProps) => {
+const MapInfoModel = ({ open,  onOk, onCancel }: MapInfoModelProps) => {
   return (
     <Modal
       open={open}
@@ -64,7 +65,7 @@ const MapInfoModel = ({ open, name, onOk, onCancel }: MapInfoModelProps) => {
         />
         <Divider />
         <div className={styles.btnWrapper}>
-          <Button type="text" onClick={() => onOk(name)}>
+          <Button type="text" onClick={onOk}>
             View Details
           </Button>
         </div>

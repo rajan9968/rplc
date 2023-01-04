@@ -7,7 +7,6 @@ import image4 from "../../../assets/wireframe/COFE.jpg";
 import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
 import image6 from "../../../assets/wireframe/Srijan.jpg";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
-import { ReportsPageContentProps } from "../../../types/reports";
 
 const list = [
   "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",

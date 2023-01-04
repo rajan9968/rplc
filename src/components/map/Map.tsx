@@ -1,3 +1,4 @@
+import React from "react";
 import { boundaries } from "../../assets/json/states";
 import { MapContainer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -6,6 +7,8 @@ import styles from "./styles.module.css";
 import { useState } from "react";
 import MapInfoModel from "./MapInfoModel";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setName } from "../../redux/reducers/districtSlice";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -23,11 +26,9 @@ const blueDistricts = ["Chhindwara"];
 
 const Map = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const [infoModel, setInfoModel] = useState({
-    open: false,
-    name: "",
-  });
+  const [infoModel, setInfoModel] = useState<boolean>(false);
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
     if (
@@ -37,14 +38,12 @@ const Map = () => {
     ) {
       layer.bindPopup(feature.properties.DISTRICT);
       layer.on({
-        click: (e: any) => {
-          setInfoModel({
-            open: true,
-            name: feature.properties.DISTRICT,
-          });
+        click: () => {
+          dispatch(setName(feature.properties.DISTRICT));
+          setInfoModel(true);
         },
 
-        mouseover: (e: any) => {
+        mouseover: () => {
           layer.openPopup();
         },
       });
@@ -74,9 +73,9 @@ const Map = () => {
     };
   };
 
-  const handleOnOk = (name: string) => {
-    setInfoModel({ open: false, name: "" });
-    navigate("/district-detail", { state: { name } });
+  const handleOnOk = () => {
+    setInfoModel(false);
+    navigate("/district-detail/overview");
   };
 
   return (
@@ -99,12 +98,11 @@ const Map = () => {
           style={style}
         />
       </MapContainer>
-      {infoModel.open && (
+      {infoModel && (
         <MapInfoModel
-          open={infoModel.open}
-          name={infoModel.name}
+          open={infoModel}
           onOk={handleOnOk}
-          onCancel={() => setInfoModel({ open: false, name: "" })}
+          onCancel={() => setInfoModel(false)}
         />
       )}
     </div>

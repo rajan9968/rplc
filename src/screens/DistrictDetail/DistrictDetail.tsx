@@ -2,16 +2,16 @@ import React from "react";
 import { HomeOutlined } from "@ant-design/icons";
 import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
-import Overview from "./Overview";
-import Outputs from "./Outputs";
-import Reports from "./Reports";
-import Projects from "./Projects";
-import { useLocation } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const DitrictDetail = () => {
-  const location = useLocation();
+  const navigate = useNavigate();
+  const district = useSelector((state: RootState) => state.district);
+
   const handleTabChange = (key: string) => {
-    console.log(key);
+    navigate(`${key}`);
   };
   return (
     <div className={styles.mainWrapper}>
@@ -23,35 +23,35 @@ const DitrictDetail = () => {
           <Breadcrumb.Item>Chindwara</Breadcrumb.Item>
         </Breadcrumb>
       </div>
-      {location.state ? (
+      {district.name ? (
         <Tabs
           defaultActiveKey="1"
           onChange={handleTabChange}
           items={[
             {
               label: `Overview`,
-              key: "1",
-              children: <Overview />,
+              key: "overview",
+              children: <Outlet />,
             },
             {
               label: `Outputs`,
-              key: "2",
-              children: <Outputs />,
+              key: "outputs",
+              children: <Outlet />,
             },
             {
               label: `Outcomes`,
-              key: "3",
-              children: <Outputs />,
+              key: "outcomes",
+              children: <Outlet />,
             },
             {
               label: `Reports`,
-              key: "4",
-              children: <Reports />,
+              key: "reports",
+              children: <Outlet />,
             },
             {
               label: `Projects`,
-              key: "5",
-              children: <Projects />,
+              key: "projects",
+              children: <Outlet />,
             },
           ]}
         />
