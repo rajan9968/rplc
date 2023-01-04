@@ -9,13 +9,10 @@
 .headerTitle {
   float: left;
   display: flex;
-  gap: 0.5rem;
   align-items: center;
-  margin-top: -0.5rem;
 }
 
 .headerTitle img {
-  width: 80px;
-  height: 80px;
+  width: 100px;
   cursor: pointer;
 }
