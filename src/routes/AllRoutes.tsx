@@ -11,9 +11,9 @@ const AllRoutes = () => {
     <Routes>
       <Route path="/" element={<MainLayout />}>
         <Route index element={<Home />} />
-        <Route path="/district-detail" element={<DistrictDetail />}></Route>
-        <Route path="/common-reports" element={<CommonReports />}></Route>
-        <Route path="/about-rplc" element={<AboutRPLC />}></Route>
+        <Route path="/district-detail" element={<DistrictDetail />} />
+        <Route path="/common-reports" element={<CommonReports />} />
+        <Route path="/about-rplc" element={<AboutRPLC />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

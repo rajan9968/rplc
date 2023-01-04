@@ -7,6 +7,7 @@ import image4 from "../../../assets/wireframe/COFE.jpg";
 import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
 import image6 from "../../../assets/wireframe/Srijan.jpg";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
+import { ReportsPageContentProps } from "../../../types/reports";
 
 const list = [
   "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
@@ -18,6 +19,10 @@ const ReportsPageContent = () => {
   const onSearch = (value: string) => console.log(value);
   const onChange: DatePickerProps["onChange"] = (date, dateString) => {
     console.log(date, dateString);
+  };
+
+  const handleCardClick = () => {
+    // setShowDetail(true);
   };
 
   return (
@@ -43,23 +48,26 @@ const ReportsPageContent = () => {
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. ."
+          onClick={handleCardClick}
         />
         <ImageTitleDescCard
           imgUrl={image6}
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. Reiciendis dolore esse,"
+          onClick={handleCardClick}
         />
         <ImageTitleDescCard
           imgUrl={image5}
           title="Lawn management report"
           description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
           architecto pariatur deserunt. Reiciendis dolore s"
+          onClick={handleCardClick}
         />
       </section>
-        <div className={styles.successStoriesCardsBtnWrapper}>
-          <Button>Show more</Button>
-        </div>
+      <div className={styles.successStoriesCardsBtnWrapper}>
+        <Button>Show more</Button>
+      </div>
       <section className={styles.successStories}>
         <Collapse expandIconPosition="end">
           <Collapse.Panel header="Success Stories" key="1">

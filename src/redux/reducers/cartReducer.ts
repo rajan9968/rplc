@@ -1,17 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState: any = { cart: [] };
+// const initialState: any = { cart: [] };
 
-const cartSlice = createSlice({
-  name: "cart",
-  initialState,
-  reducers: {
-    add: (state, action) => {
-      state.cart.push(action.payload);
-    },
-    remove: () => {},
-  },
-});
+// const cartSlice = createSlice({
+//   name: "cart",
+//   initialState,
+//   reducers: {
+//     add: (state, action) => {
+//       state.cart.push(action.payload);
+//     },
+//     remove: () => {},
+//   },
+// });
 
-export const {add, remove }= cartSlice.actions;
-export default cartSlice.reducer;
+// export const {add, remove }= cartSlice.actions;
+// export default cartSlice.reducer;

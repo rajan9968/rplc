@@ -9,21 +9,25 @@ import {
   UsergroupAddOutlined,
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
+import { Button, Collapse, Divider } from "antd";
+import { useLocation } from "react-router-dom";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
-import { Button, Collapse, Divider } from "antd";
-import { useLocation } from "react-router-dom";
-import OverviewMap from "../../../components/map/OverviewMap";
-import TitleImageCard from "../../../components/cards/TitleImageCard";
-import image1 from "../../../assets/wireframe/AKRSPIeng.png";
-import image2 from "../../../assets/wireframe/COFE.jpg";
-import image3 from "../../../assets/wireframe/fruitfallogo.jpg";
-import image4 from "../../../assets/wireframe/GF_logo.jpg";
-import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
-import image6 from "../../../assets/wireframe/LF_Symbol_RGB_300dpi_Orange.png";
 import EmptyModal from "../../../components/modals/EmptyModal";
 import pdf from "../../../assets/wireframe/MOU.pdf";
+import OverviewMap from "../../../components/map/OverviewMap";
+import TitleImageCard from "../../../components/cards/TitleImageCard";
+import AKRSPIeng from "../../../assets/wireframe/LogosForMultiCoalition/AKRSPIeng.png";
+import ASALogo from "../../../assets/wireframe/LogosForMultiCoalition/ASALOGO_Highresolution_Dec2012.jpg";
+import Coffee from "../../../assets/wireframe/LogosForMultiCoalition/COFE.jpg";
+import Fruitfal from "../../../assets/wireframe/LogosForMultiCoalition/fruitfallogo.jpg";
+import GreenFoundation from "../../../assets/wireframe/LogosForMultiCoalition/GF_logo.jpg";
+import Inditex from "../../../assets/wireframe/LogosForMultiCoalition/inditex.png";
+import Jayanti from "../../../assets/wireframe/LogosForMultiCoalition/JayantiLogo.jpg";
+import Neutral from "../../../assets/wireframe/LogosForMultiCoalition/NeutralLogo.jpg";
+import Pepsico from "../../../assets/wireframe/LogosForMultiCoalition/pepsicologo2.png";
+import Srijian from "../../../assets/wireframe/LogosForMultiCoalition/Srijan.jpg";
 
 const Overview = () => {
   const location = useLocation();
@@ -122,15 +126,19 @@ const Overview = () => {
         >
           <Collapse.Panel header="Multistakeholder Coalition" key="1">
             <div className={styles.cardsWrapper}>
-              <TitleImageCard imgUrl={image1} title="Anchor Partneres" />
-              <TitleImageCard imgUrl={image2} title="Implementing Partneres" />
-              <TitleImageCard imgUrl={image3} title="Government & Social 1" />
+              <TitleImageCard imgUrl={AKRSPIeng} title="AGA Khan RSP India" />
+              <TitleImageCard imgUrl={ASALogo} title="ASA" />
+              <TitleImageCard imgUrl={Coffee} title="Cofe" />
+              <TitleImageCard imgUrl={Fruitfal} title="Fruitfal" />
               <TitleImageCard
-                imgUrl={image4}
-                title="Implementation Partners 3"
+                imgUrl={GreenFoundation}
+                title="Green Foundation"
               />
-              <TitleImageCard imgUrl={image5} title="Support Partners 1" />
-              <TitleImageCard imgUrl={image6} title="Another Partners 1" />
+              <TitleImageCard imgUrl={Inditex} title="Inditex" />
+              <TitleImageCard imgUrl={Jayanti} title="Jayanti" />
+              <TitleImageCard imgUrl={Neutral} title="Neutral" />
+              <TitleImageCard imgUrl={Pepsico} title="Pepsico" />
+              <TitleImageCard imgUrl={Srijian} title="Srijan" />
             </div>
           </Collapse.Panel>
         </Collapse>
