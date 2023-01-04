@@ -14,6 +14,9 @@ import BrochureCard from "../../components/cards/BrochureCard";
 import ImageTitleDescCard from "../../components/cards/ImageTitleDescCard";
 
 const AboutRPLC = () => {
+  const handleRedirect = () => {
+    console.log("redirect");
+  };
   return (
     <React.Fragment>
       <div className={styles.wrapper}>
@@ -149,21 +152,25 @@ const AboutRPLC = () => {
                 imgUrl={image3}
                 title="PPI framework A"
                 description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
+                onClick={handleRedirect}
               />
               <ImageTitleDescCard
                 imgUrl={image3}
                 title="PPI framework B"
                 description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit,"
+                onClick={handleRedirect}
               />
               <ImageTitleDescCard
                 imgUrl={image3}
                 title="PPI framework C"
                 description="Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
+                onClick={handleRedirect}
               />
               <ImageTitleDescCard
                 imgUrl={image3}
                 title="PPI framework D"
                 description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
+                onClick={handleRedirect}
               />
             </Slider>
           </div>

@@ -1,5 +1,5 @@
-import moment from "moment";
 import React from "react";
+import moment from "moment";
 import { HorizontalCardProps } from "../../types/cards";
 import styles from "./style.module.css";
 

@@ -6,9 +6,10 @@ const ImageTitleDescCard = ({
   imgUrl,
   title,
   description,
+  onClick,
 }: ImageTitleDescCardProps) => {
   return (
-    <div className={styles.imgTitleDescCardWrapper}>
+    <div className={styles.imgTitleDescCardWrapper} onClick={onClick}>
       <img src={imgUrl} alt="Photo" loading="lazy" />
       <div className={styles.imgTitleDescCardContent}>
         <h4>{title}</h4>
