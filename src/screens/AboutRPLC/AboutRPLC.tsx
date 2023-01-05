@@ -3,20 +3,16 @@ import styles from "./style.module.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-import image1 from "../../assets/wireframe/AKRSPIeng.png";
 import image2 from "../../assets/wireframe/COFE.jpg";
-import image3 from "../../assets/wireframe/mp.jpg";
+import image3 from "../../assets/wireframe/Card_Photos/pamphlates.png";
 import memberImage1 from "../../assets/wireframe/Founding members/IDH logo.jpeg";
 import memberImage2 from "../../assets/wireframe/Founding members/Laudes Foundation.png";
 import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
-import ImageTitleDescCard from "../../components/cards/ImageTitleDescCard";
+import RPLCLogo from "../../assets/wireframe/RPLCLogo.jpg";
 
 const AboutRPLC = () => {
-  const handleRedirect = () => {
-    console.log("redirect");
-  };
   return (
     <React.Fragment>
       <div className={styles.wrapper}>
@@ -32,7 +28,6 @@ const AboutRPLC = () => {
               ecosystems which conserve and enhance natural resources and build
               community resellience whilest enabling businesses to source
               responsibility.
-              <br />
               <br />
               Originally founded by Laudes Foundation. IDH The Sustainable Trade
               Initiative and WWF India, the Collaborative aims to invite other
@@ -56,7 +51,7 @@ const AboutRPLC = () => {
               </li>
             </ul>
           </div>
-          <img src={image1} alt="image 1" />
+          <img src={RPLCLogo} alt="RPLC Logo" loading="lazy" />
         </section>
       </div>
       <section className={styles.section2}>
@@ -100,22 +95,22 @@ const AboutRPLC = () => {
         </section>
 
         <section className={styles.section4}>
-          <h3 className={styles.sectionHeading}>Founding Members</h3>
+          <h3 className={styles.sectionHeading}>Founding Partners</h3>
           <div className={styles.cardsWrapperMain}>
-            <UserCard
-              imgUrl={memberImage1}
-              name="IDH"
-              designation="Founding Member"
-            />
             <UserCard
               imgUrl={memberImage2}
               name="Laudes Foundation"
-              designation="Founding Member"
+              designation="Founding Partner"
+            />
+            <UserCard
+              imgUrl={memberImage1}
+              name="IDH"
+              designation="Founding Partner"
             />
             <UserCard
               imgUrl={memberImag3}
               name="WWF"
-              designation="Founding Member"
+              designation="Founding Partner"
             />
           </div>
         </section>
@@ -138,7 +133,7 @@ const AboutRPLC = () => {
           </div>
         </section>
 
-        <section className={styles.section5}>
+        {/* <section className={styles.section5}>
           <h3 className={styles.sectionHeading}>PPI framework</h3>
           <div className={styles.cardsWrapper}>
             <Slider
@@ -174,7 +169,7 @@ const AboutRPLC = () => {
               />
             </Slider>
           </div>
-        </section>
+        </section> */}
       </div>
     </React.Fragment>
   );

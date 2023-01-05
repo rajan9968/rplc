@@ -1,14 +1,14 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import Overview from "../screens/DistrictDetail/Overview";
-import MainLayout from "../components/layout/MainLayout";
-import AboutRPLC from "../screens/AboutRPLC";
-import CommonReports from "../screens/CommonReporst";
-import DistrictDetail from "../screens/DistrictDetail";
-import Home from "../screens/Home/Home";
-import Outputs from "../screens/DistrictDetail/Outputs";
-import Reports from "../screens/DistrictDetail/Reports";
-import Projects from "../screens/DistrictDetail/Projects";
+const Overview = React.lazy(() => import("../screens/DistrictDetail/Overview"));
+const MainLayout = React.lazy(() => import("../components/layout/MainLayout"));
+const AboutRPLC = React.lazy(() => import("../screens/AboutRPLC"));
+const CommonReports = React.lazy(() => import("../screens/CommonReporst"));
+const DistrictDetail = React.lazy(() => import("../screens/DistrictDetail"));
+const Home = React.lazy(() => import("../screens/Home"));
+const Outputs = React.lazy(() => import("../screens/DistrictDetail/Outputs"));
+const Reports = React.lazy(() => import("../screens/DistrictDetail/Reports"));
+const Projects = React.lazy(() => import("../screens/DistrictDetail/Projects"));
 
 const AllRoutes = () => {
   return (

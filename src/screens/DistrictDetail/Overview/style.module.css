@@ -70,15 +70,21 @@
 
 .modalContent {
   padding: 1rem 0;
-  width: fit-content;
+  min-width: 1000px;
   height: 75vh;
   overflow-y: auto;
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pageNo {
+  align-self: flex-start;
 }
 
 .modalBtnWrapper {
   display: flex;
   justify-content: center;
   margin-top: 2rem;
-  gap: 0.2rem
+  gap: 0.2rem;
 }

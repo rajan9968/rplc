@@ -1,5 +1,4 @@
 import React from "react";
-import { DatePicker } from "antd";
 import { MapContainer, GeoJSON } from "react-leaflet";
 import { boundaries } from "../../assets/json/states";
 import { OverviewMapProps } from "../../types/map";
@@ -7,7 +6,7 @@ import styles from "./styles.module.css";
 import { CheckCircleOutlined, PauseCircleOutlined } from "@ant-design/icons";
 import { westernMPDistricts } from "./Map";
 
-let center = { lat: 21.8388, lng: 76.7378 };
+let center = { lat: 20.8388, lng: 76.7378 };
 
 const MapContent = () => {
   return (
@@ -81,7 +80,7 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
   };
 
   if (name === "Chhindwara") {
-    center = { lat: 21.8388, lng: 78.7378 };
+    center = { lat: 21.5388, lng: 78.7378 };
   }
   return (
     <div className={styles.overviewMap}>
@@ -100,10 +99,10 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
           zoomControl={false}
           scrollWheelZoom={false}
         >
-          <div className={styles.overviewMapTitle}>
+          {/* <div className={styles.overviewMapTitle}>
             <h3>Phase Target</h3>
             <DatePicker.RangePicker picker="year" />
-          </div>
+          </div> */}
           <MapContent />
           <GeoJSON
             data={boundaries}

@@ -6,7 +6,7 @@ const CommonReports = () => {
   return (
     <div className={styles.wrapper}>
       <h3>Resources</h3>
-      <ReportsPageContent />
+      <ReportsPageContent source="Resources" />
     </div>
   );
 };

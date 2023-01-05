@@ -39,7 +39,7 @@
   user-select: none;
 }
 
-.imgTitleDescCardContent p{
+.imgTitleDescCardContent p {
   font-size: 0.8rem;
   line-height: 1rem;
   color: #000000d5;
@@ -117,14 +117,14 @@
 }
 
 .userCardWrapper img {
-  border-radius: 50%;
+  border-radius: 0.5rem;
   height: 200px;
   width: 200px;
   box-shadow: 0 0 5px -2px black;
   object-fit: contain;
 }
 
-.userCardWrapper .name{
+.userCardWrapper .name {
   font-size: 1rem;
   font-weight: bold;
   margin-top: 0.2rem;
@@ -149,7 +149,6 @@
 
 .brocureCardWrapper .imageContainer img {
   width: 160px;
-  height: 120px;
 }
 
 .brocureCardWrapper .imageContainer span {

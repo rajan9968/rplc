@@ -21,7 +21,9 @@ const DitrictDetail = () => {
           <Breadcrumb.Item href="/">
             <HomeOutlined />
           </Breadcrumb.Item>
-          <Breadcrumb.Item>{district.name}</Breadcrumb.Item>
+          <Breadcrumb.Item>
+            {district.name === "Chhindwara" ? district.name : "Western MP"}
+          </Breadcrumb.Item>
         </Breadcrumb>
       </div>
       {district.name ? (

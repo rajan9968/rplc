@@ -9,7 +9,7 @@ import {
   UsergroupAddOutlined,
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
-import { Button, Collapse } from "antd";
+import { Button, Collapse, Spin } from "antd";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
@@ -169,11 +169,13 @@ const Overview = () => {
                 onLoadSuccess={(pdf) =>
                   setPdfModel((prev) => ({ ...prev, numPages: pdf.numPages }))
                 }
+                loading={<Spin size="large" />}
               >
                 <Page
                   pageNumber={pdfModel.pageNo}
                   renderAnnotationLayer={false}
                   width={1000}
+                  loading={<Spin size="large" />}
                 />
               </Document>
               <div className={styles.modalBtnWrapper}>
@@ -200,7 +202,7 @@ const Overview = () => {
                   Next
                 </Button>
               </div>
-              <p>
+              <p className={styles.pageNo}>
                 Page {pdfModel.pageNo}/{pdfModel.numPages}
               </p>
             </div>

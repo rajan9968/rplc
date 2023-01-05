@@ -9,6 +9,7 @@ import MapInfoModel from "./MapInfoModel";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setName } from "../../redux/reducers/districtSlice";
+import mpImage from "../../assets/wireframe/mp.png";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -36,7 +37,11 @@ const Map = () => {
         feature.properties.DISTRICT
       )
     ) {
-      layer.bindPopup(feature.properties.DISTRICT);
+      layer.bindPopup(
+        westernMPDistricts.includes(feature.properties.DISTRICT)
+          ? "Western MP"
+          : feature.properties.DISTRICT
+      );
       layer.on({
         click: () => {
           dispatch(setName(feature.properties.DISTRICT));
@@ -88,7 +93,7 @@ const Map = () => {
         attributionControl={false}
       >
         <div className={styles.mapTitle}>
-          <img src="src/assets/wireframe/mp.png" alt="mp" />
+          <img src={mpImage} alt="mp" loading="lazy" />
           <h4>Madhya Pradesh</h4>
         </div>
         <GeoJSON

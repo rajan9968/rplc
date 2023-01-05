@@ -10,7 +10,11 @@ const Reports = () => {
 
   return (
     <TabContent>
-      {showDetail ? <PDFDetail goBack={goBack} /> : <ReportsPageContent />}
+      {showDetail ? (
+        <PDFDetail goBack={goBack} />
+      ) : (
+        <ReportsPageContent source="Reports" />
+      )}
     </TabContent>
   );
 };

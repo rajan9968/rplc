@@ -23,8 +23,8 @@
 }
 
 .section1 img {
-  width: 250px;
-  height: 200px;
+  width: 40vw;
+  /* height: 200px; */
   box-shadow: 0 0 5px -2px var(--primary-dark);
   border-radius: 0.5rem;
 }
@@ -95,7 +95,7 @@
 }
 
 .cardsWrapper {
-  margin: 2rem;
+  margin: 1rem;
 }
 
 .slider {
@@ -114,5 +114,5 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  margin-top: 2rem;
+  margin-top: 1rem;
 }
