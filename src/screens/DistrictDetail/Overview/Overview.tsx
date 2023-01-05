@@ -9,7 +9,7 @@ import {
   UsergroupAddOutlined,
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
-import { Button, Collapse, Divider } from "antd";
+import { Button, Collapse } from "antd";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
@@ -29,6 +29,7 @@ import Pepsico from "../../../assets/wireframe/LogosForMultiCoalition/pepsicolog
 import Srijian from "../../../assets/wireframe/LogosForMultiCoalition/Srijan.jpg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
+import Divider from "../../../components/divider";
 
 const Overview = () => {
   const district: any = useSelector((state: RootState) => state.district);
@@ -126,7 +127,7 @@ const Overview = () => {
       <section className={styles.multistakeholderSection}>
         <Collapse
           expandIconPosition="end"
-          style={{ fontWeight: "bold", fontSize: "1rem" }}
+          style={{ fontWeight: "bold", fontSize: "1rem", marginTop: "10rem" }}
         >
           <Collapse.Panel header="Multistakeholder Coalition" key="1">
             <div className={styles.cardsWrapper}>

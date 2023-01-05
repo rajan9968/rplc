@@ -60,7 +60,7 @@
 }
 
 .overviewMap {
-  min-height: calc(100vh - 200px);
+  height: calc(100vh - 200px);
   padding: 1rem;
 }
 
