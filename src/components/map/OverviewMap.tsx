@@ -5,6 +5,9 @@ import { boundaries } from "../../assets/json/states";
 import { OverviewMapProps } from "../../types/map";
 import styles from "./styles.module.css";
 import { CheckCircleOutlined, PauseCircleOutlined } from "@ant-design/icons";
+import { westernMPDistricts } from "./Map";
+
+let center = { lat: 21.8388, lng: 76.7378 };
 
 const MapContent = () => {
   return (
@@ -43,16 +46,32 @@ const MapContent = () => {
 };
 
 const OverviewMap = ({ name }: OverviewMapProps) => {
-  const center = boundaries.features.find(
-    (f) => f.properties?.DISTRICT === name
-  )?.geometry?.coordinates[0][50];
+  const onEachFeature = (feature: any, layer: L.Layer) => {
+    if (westernMPDistricts.includes(feature.properties.DISTRICT)) {
+      layer.bindPopup(feature.properties.DISTRICT);
+      layer.on({
+        mouseover: () => {
+          layer.openPopup();
+        },
+      });
+    }
+  };
 
-  const filters = (featur: any) => featur.properties.DISTRICT === name;
-  //   const filters = (featur: any) => featur.properties.ST_NM === "Madhya Pradesh";
+  const filters = (featur: any) => {
+    if (name === "Chhindwara") return featur.properties.DISTRICT === name;
+    else if (westernMPDistricts.includes(featur.properties.DISTRICT))
+      return true;
+    return false;
+  };
+
   const style = (featur: any) => {
-    let weight = 2;
+    const weight = 2;
     let color = "#254A5D";
     let fillColor = "#254A5D";
+    if (featur.properties.DISTRICT === "Chhindwara") {
+      color = "#00C7B1";
+      fillColor = "#00C7B1";
+    }
     return {
       weight,
       color,
@@ -61,6 +80,9 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
     };
   };
 
+  if (name === "Chhindwara") {
+    center = { lat: 21.8388, lng: 78.7378 };
+  }
   return (
     <div className={styles.overviewMap}>
       {center ? (
@@ -73,8 +95,8 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
             width: "100%",
             backgroundColor: "transparent",
           }}
-          center={{ lat: center[1], lng: center[0] }}
-          zoom={8}
+          center={center}
+          zoom={name === "Chhindwara" ? 8 : 7}
           zoomControl={false}
           scrollWheelZoom={false}
         >
@@ -83,7 +105,12 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
             <DatePicker.RangePicker picker="year" />
           </div>
           <MapContent />
-          <GeoJSON data={boundaries} filter={filters} style={style} />
+          <GeoJSON
+            data={boundaries}
+            filter={filters}
+            style={style}
+            onEachFeature={onEachFeature}
+          />
         </MapContainer>
       ) : null}
     </div>

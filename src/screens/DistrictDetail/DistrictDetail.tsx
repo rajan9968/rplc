@@ -21,7 +21,7 @@ const DitrictDetail = () => {
           <Breadcrumb.Item href="/">
             <HomeOutlined />
           </Breadcrumb.Item>
-          <Breadcrumb.Item>Chindwara</Breadcrumb.Item>
+          <Breadcrumb.Item>{district.name}</Breadcrumb.Item>
         </Breadcrumb>
       </div>
       {district.name ? (

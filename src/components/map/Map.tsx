@@ -12,7 +12,7 @@ import { setName } from "../../redux/reducers/districtSlice";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
-const yellowDistricts: string[] = [
+export const westernMPDistricts: string[] = [
   "Alirajpur",
   "Barwani",
   "Burhanpur",
@@ -32,7 +32,7 @@ const Map = () => {
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
     if (
-      [...yellowDistricts, ...blueDistricts].includes(
+      [...westernMPDistricts, ...blueDistricts].includes(
         feature.properties.DISTRICT
       )
     ) {
@@ -55,7 +55,7 @@ const Map = () => {
     let weight = 1;
     let color = "gray";
     let fillColor = "white";
-    if (yellowDistricts.includes(featur.properties.DISTRICT)) {
+    if (westernMPDistricts.includes(featur.properties.DISTRICT)) {
       weight = 2;
       color = "#254A5D";
       fillColor = "#254A5D";
@@ -88,7 +88,7 @@ const Map = () => {
         attributionControl={false}
       >
         <div className={styles.mapTitle}>
-          <img src="src/assets/wireframe/mp.jpg" alt="mp" />
+          <img src="src/assets/wireframe/mp.png" alt="mp" />
           <h4>Madhya Pradesh</h4>
         </div>
         <GeoJSON

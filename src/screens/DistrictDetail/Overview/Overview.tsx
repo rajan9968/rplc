@@ -53,20 +53,23 @@ const Overview = () => {
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
   }, []);
 
+  const districtContents =
+    district?.name === "Chhindwara"
+      ? "Chhindwara is a city in India and a Municipal Corporation in Chhindwara district in the Indian state of Madhya Pradesh. The city is the administrative  of Chhindwara District. Chhindwara is reachable by rail or road from adjacent cities Betul, Jabalpur and Nagpur."
+      : "Western MP is the western region of Madhya Pradesh with 8 districts i.e. Alirajpur, Barwani, Burhanpur, Dhar, Khandwa, Khargone, Jhabua, and Ratlam.";
+
+  const districtName =
+    district?.name === "Chhindwara" ? district.name : "Western MP";
+
   return (
     <TabContent>
       <section className={styles.regionOvervie}>
         <div className={styles.district}>
           <h3>Region Overview</h3>
           <div className={styles.districtContainer}>
-            <h2>{district.name}</h2>
+            <h2>{districtName}</h2>
             <span>Madhya Pradesh</span>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui
-              quibusdam quasi quod dolorum. Exercitationem provident, maxime
-              unde molestias aspernatur vel. Officiis totam labore reprehenderit
-              rem impedit cumque quia officia illo.
-            </p>
+            <p>{districtContents}</p>
             <ModelContent
               icon={<AreaChartOutlined className={styles.icon} />}
               txt="Area(s):"
