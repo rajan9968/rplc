@@ -1,17 +1,15 @@
 import React from "react";
 import { boundaries } from "../../assets/json/states";
 import { MapContainer, GeoJSON } from "react-leaflet";
-import axios from "axios";
 import L from "leaflet";
 import styles from "./styles.module.css";
 import { useState } from "react";
 import MapInfoModel from "./MapInfoModel";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
 import { setName } from "../../redux/reducers/districtSlice";
 import mpImage from "../../assets/wireframe/mp.png";
-import { GET_CLUSTER_DETAILS } from "../../utils/endpoints";
-import { ClusterApiResponseType } from "../../types/api";
+import { fetchClusters } from "../../redux/actions/clusterAction";
+import { useAppDispatch } from "../../redux/store";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -29,21 +27,13 @@ const blueDistricts = ["Chhindwara"];
 
 const Map = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [infoModel, setInfoModel] = useState<boolean>(false);
-  const [clusterData, setClusterData] = useState<ClusterApiResponseType | null>(
-    null
-  );
 
   const getDistrictDetails = async (name: string) => {
     name = name === "Chhindwara" ? name : "Western MP";
-    try {
-      const { data } = await axios.get(`${GET_CLUSTER_DETAILS}?name=${name}`);
-      setClusterData(data?.data[0] || null);
-    } catch (err) {
-      console.log("err: ", err.message);
-    }
+    dispatch(fetchClusters({ name }));
   };
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
@@ -96,7 +86,7 @@ const Map = () => {
 
   const handleRedirect = () => {
     setInfoModel(false);
-    navigate("/district-detail/overview", { state: clusterData });
+    navigate("/district-detail/overview");
   };
 
   return (
@@ -123,7 +113,6 @@ const Map = () => {
         <MapInfoModel
           open={infoModel}
           onOk={handleRedirect}
-          data={clusterData}
           onCancel={() => setInfoModel(false)}
         />
       )}

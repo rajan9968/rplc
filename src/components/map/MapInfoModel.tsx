@@ -12,8 +12,14 @@ import { MapInfoModelProps } from "../../types/map";
 import styles from "./styles.module.css";
 import ModelContent from "./ModelContent";
 import Divider from "../divider";
+import { useAppSelector } from "../../redux/store";
+import { ClusterApiResponseType } from "../../types/api";
+import { DistrictState } from "../../types/redux";
 
-const MapInfoModel = ({ open, data, onOk, onCancel }: MapInfoModelProps) => {
+const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
+  const district = useAppSelector((state) => state.district) as DistrictState;
+  const data: ClusterApiResponseType | null = district.clusterData;
+
   return (
     <Modal
       open={open}
