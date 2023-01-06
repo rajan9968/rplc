@@ -1,8 +1,10 @@
 import React from "react";
+import { ClusterApiResponseType } from "./api";
 
 export interface MapInfoModelProps {
   open: boolean;
   onOk: () => void;
+  data: ClusterApiResponseType | null;
   onCancel: () => void;
 }
 

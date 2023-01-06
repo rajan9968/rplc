@@ -44,8 +44,8 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
         <ImageTitleDescCard
           imgUrl={waterImage}
           title="Report 1"
-          description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
-          architecto pariatur deserunt. ."
+          description="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
+          architecto pariatur deserunt."
           onClick={handleCardClick}
         />
         <ImageTitleDescCard

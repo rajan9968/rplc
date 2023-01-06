@@ -1,7 +1,7 @@
 import React from "react";
 import { boundaries } from "../../assets/json/states";
 import { MapContainer, GeoJSON } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
+import axios from "axios";
 import L from "leaflet";
 import styles from "./styles.module.css";
 import { useState } from "react";
@@ -10,6 +10,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setName } from "../../redux/reducers/districtSlice";
 import mpImage from "../../assets/wireframe/mp.png";
+import { GET_CLUSTER_DETAILS } from "../../utils/endpoints";
+import { ClusterApiResponseType } from "../../types/api";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -30,6 +32,19 @@ const Map = () => {
   const dispatch = useDispatch();
 
   const [infoModel, setInfoModel] = useState<boolean>(false);
+  const [clusterData, setClusterData] = useState<ClusterApiResponseType | null>(
+    null
+  );
+
+  const getDistrictDetails = async (name: string) => {
+    name = name === "Chhindwara" ? name : "Western MP";
+    try {
+      const { data } = await axios.get(`${GET_CLUSTER_DETAILS}?name=${name}`);
+      setClusterData(data?.data[0] || null);
+    } catch (err) {
+      console.log("err: ", err.message);
+    }
+  };
 
   const onEachFeature = (feature: any, layer: L.Layer) => {
     if (
@@ -44,6 +59,7 @@ const Map = () => {
       );
       layer.on({
         click: () => {
+          getDistrictDetails(feature.properties.DISTRICT);
           dispatch(setName(feature.properties.DISTRICT));
           setInfoModel(true);
         },
@@ -78,9 +94,9 @@ const Map = () => {
     };
   };
 
-  const handleOnOk = () => {
+  const handleRedirect = () => {
     setInfoModel(false);
-    navigate("/district-detail/overview");
+    navigate("/district-detail/overview", { state: clusterData });
   };
 
   return (
@@ -106,7 +122,8 @@ const Map = () => {
       {infoModel && (
         <MapInfoModel
           open={infoModel}
-          onOk={handleOnOk}
+          onOk={handleRedirect}
+          data={clusterData}
           onCancel={() => setInfoModel(false)}
         />
       )}

@@ -18,6 +18,5 @@ const store = configureStore({
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-export const BASE_URL = import.meta.env.VITE_BASE_URL;
 export const persistor = persistStore(store);
 export default store;
