@@ -74,25 +74,25 @@ const Overview = () => {
             <ModelContent
               icon={<AreaChartOutlined className={styles.icon} />}
               txt="Area(s):"
-              title="61,461 Ha."
+              title={`${district.clusterData?.area || ""} Ha.`}
             />
             <ModelContent
               icon={<UsergroupAddOutlined className={styles.icon} />}
               txt="Population:"
-              title="126,561"
+              title={district.clusterData?.population || ""}
               info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />
             <ModelContent
               icon={<TrophyOutlined className={styles.icon} />}
               txt="Coffe:"
-              title="31,964 Ha."
+              title={`${district.clusterData?.coffee || ""} Ha.`}
               info="According to 2020 data from the DCP Dak Lak"
             />
             <ModelContent
               icon={<FireOutlined className={styles.icon} />}
               txt="Forrest:"
-              title="5,673 Ha."
+              title={`${district.clusterData?.forest || ""} Ha.`}
               info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />

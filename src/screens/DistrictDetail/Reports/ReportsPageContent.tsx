@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Collapse, DatePicker, DatePickerProps, Input } from "antd";
 import styles from "./style.module.css";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
@@ -9,6 +9,8 @@ import frutesImage from "../../../assets/wireframe/Card_Photos/fruitesAndVeg.png
 import oldWomenWithLaptop from "../../../assets/wireframe/Card_Photos/oldWomenWithLaptop.png";
 import teacherImg from "../../../assets/wireframe/Card_Photos/teacher.png";
 import { ReportsPageContentProps } from "../../../types/reports";
+import axios from "axios";
+import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
 
 const list = [
   "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
@@ -17,6 +19,41 @@ const list = [
 ];
 
 const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
+  const [reports, setReports] = useState({ loading: false, data: null });
+  const [successStories, setSuccessStories] = useState({
+    loading: false,
+    data: null,
+  });
+
+  const getReports = async () => {
+    setReports((prev) => ({ ...prev, loading: true }));
+    try {
+      const { data } = await axios.get(GET_REPORTS);
+      setReports((prev) => ({ ...prev, data: data.data }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setReports((prev) => ({ ...prev, loading: false }));
+    }
+  };
+
+  const getSuccessStories = async () => {
+    setSuccessStories((prev) => ({ ...prev, loading: true }));
+    try {
+      const { data } = await axios.get(GET_SUCCESS_STORIES);
+      setSuccessStories((prev) => ({ ...prev, data: data.data }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setSuccessStories((prev) => ({ ...prev, loading: false }));
+    }
+  };
+
+  useEffect(() => {
+    getReports();
+    source === "Reports" && getSuccessStories();
+  }, []);
+
   const onSearch = (value: string) => console.log(value);
   const onChange: DatePickerProps["onChange"] = (date, dateString) => {
     console.log(date, dateString);
