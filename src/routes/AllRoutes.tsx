@@ -1,5 +1,6 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import PDFDetail from "../components/pdfDetail";
 const Overview = React.lazy(() => import("../screens/DistrictDetail/Overview"));
 const MainLayout = React.lazy(() => import("../components/layout/MainLayout"));
 const AboutRPLC = React.lazy(() => import("../screens/AboutRPLC"));
@@ -24,6 +25,7 @@ const AllRoutes = () => {
           <Route path="projects" element={<Projects />} />
         </Route>
         <Route path="/common-reports" element={<CommonReports />} />
+        <Route path="/detail" element={<PDFDetail />} />
         <Route path="/file-upload" element={<Forms />} />
         <Route path="/about-rplc" element={<AboutRPLC />} />
       </Route>

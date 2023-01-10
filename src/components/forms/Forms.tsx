@@ -32,12 +32,7 @@ const formTypeOptions = [
   { value: "Partners", label: "Partners" },
 ];
 
-const formDataInitialValues: FormDataType = {
-  title: "",
-  description: "",
-  image: "",
-  pdf: "",
-};
+const formDataInitialValues: FormDataType = {};
 
 const Forms = () => {
   const [formData, setFormData] = useState<FormDataType>(formDataInitialValues);
@@ -78,7 +73,6 @@ const Forms = () => {
     const file = e.target.files && e.target.files[0];
     const formFile = new FormData();
     formFile.append("image", file || "", file?.name.replaceAll(/-/g, ""));
-    console.log("file: ", file);
     const payload: any = [
       {
         file_name: file?.name,
@@ -142,8 +136,6 @@ const Forms = () => {
       setLoading((prev) => ({ ...prev, formSubmit: false }));
     }
   };
-
-  useEffect(() => console.log("formData: ", formData), [formData]);
 
   useEffect(() => {
     if (
@@ -248,12 +240,10 @@ const Forms = () => {
               )}
             </React.Fragment>
           )}
-          {formType !== "Brochures" && (
-            <div className={styles.inputWrapper}>
-              <p>Select Image: </p>
-              <Input type="file" name="image" onChange={handleUpload} />
-            </div>
-          )}
+          <div className={styles.inputWrapper}>
+            <p>Select Image: </p>
+            <Input type="file" name="image" onChange={handleUpload} />
+          </div>
           {formType !== "Partners" && (
             <div className={styles.inputWrapper}>
               <p>PDF: </p>

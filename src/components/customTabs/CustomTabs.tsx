@@ -9,7 +9,6 @@ const CustomTabs = ({ elements }: CustomTabsProps) => {
   const navigate = useNavigate();
 
   const handleTabChange = (key: string) => {
-    console.log(key);
     navigate(key);
   };
 

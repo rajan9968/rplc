@@ -1,19 +1,23 @@
 import React, { useEffect, useState } from "react";
+import moment from "moment";
+import axios from "axios";
 import { SortAscendingOutlined } from "@ant-design/icons";
 import { Button, Empty, Input } from "antd";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
 import HorizontalCard from "../../../components/cards/HorizontalCard";
-import axios from "axios";
 import { GET_PROJECTS } from "../../../utils/endpoints";
 import { RootState, useAppSelector } from "../../../redux/store";
-import moment from "moment";
+import { ResponseDataType } from "../../../types/reports";
+import RequestLoader from "../../../components/loader/RequestLoader";
 
 const Projects = () => {
   const district: any = useAppSelector((state: RootState) => state.district);
-  const [projects, setProjects] = useState<{ loading: boolean; data: any }>({
+  const [limit, setLimit] = useState<number | string>(3);
+  const [projects, setProjects] = useState<ResponseDataType>({
     loading: false,
     data: null,
+    total: 0,
   });
 
   const getProjects = async () => {
@@ -21,9 +25,9 @@ const Projects = () => {
     setProjects((prev) => ({ ...prev, loading: true }));
     try {
       const { data } = await axios.get(
-        `${GET_PROJECTS}?cluster_id=${clusterId}&limit=3`
+        `${GET_PROJECTS}?cluster_id=${clusterId}&limit=${limit}`
       );
-      setProjects((prev) => ({ ...prev, data: data.data }));
+      setProjects((prev) => ({ ...prev, data: data.data, total: data.total }));
     } catch (err) {
       console.log(err);
     } finally {
@@ -35,7 +39,7 @@ const Projects = () => {
 
   useEffect(() => {
     getProjects();
-  }, []);
+  }, [limit]);
 
   return (
     <TabContent>
@@ -59,13 +63,20 @@ const Projects = () => {
               date={moment(project.created_at).format("DD-MM-YYYY")}
             />
           ))
+        ) : projects.loading ? (
+          <RequestLoader />
         ) : (
           <Empty />
         )}
       </section>
       {projects.data?.length ? (
         <div className={styles.shoMoreBtnWrapper}>
-          <Button>Show more</Button>
+          <Button
+            onClick={() => setLimit((prev) => Number(prev) + 3)}
+            disabled={projects.data?.length <= Number(projects.total)}
+          >
+            Show more
+          </Button>
         </div>
       ) : null}
     </TabContent>

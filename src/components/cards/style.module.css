@@ -71,6 +71,14 @@
   color: #fff;
 }
 
+.txtOverlayCardContent p {
+  display: block;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  overflow: hidden;
+  max-height: 4.2rem;
+}
+
 .txtOverlayCardContent ul {
   margin-left: 1.5rem;
   font-size: 0.8rem;
