@@ -1,0 +1,37 @@
+.wrapper {
+  padding: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header button {
+  background-color: var(--primary-blue);
+  color: #fff;
+}
+
+.header button:hover {
+  color: #fff !important;
+}
+
+.header > div{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pdfWrapper{
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+}
+
+.btnWrapper{
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}

@@ -9,6 +9,9 @@ const Home = React.lazy(() => import("../screens/Home"));
 const Outputs = React.lazy(() => import("../screens/DistrictDetail/Outputs"));
 const Reports = React.lazy(() => import("../screens/DistrictDetail/Reports"));
 const Projects = React.lazy(() => import("../screens/DistrictDetail/Projects"));
+const Forms = React.lazy(() => import("../components/forms"));
+const PDFDetail = React.lazy(() => import("../components/pdfDetail"));
+const Outcomes = React.lazy(() => import("../screens/DistrictDetail/Outcomes"));
 
 const AllRoutes = () => {
   return (
@@ -18,11 +21,13 @@ const AllRoutes = () => {
         <Route path="/district-detail" element={<DistrictDetail />}>
           <Route path="overview" element={<Overview />} />
           <Route path="outputs" element={<Outputs />} />
-          <Route path="outcomes" element={<Outputs />} />
+          <Route path="outcomes" element={<Outcomes />} />
           <Route path="reports" element={<Reports />} />
           <Route path="projects" element={<Projects />} />
         </Route>
         <Route path="/common-reports" element={<CommonReports />} />
+        <Route path="/detail" element={<PDFDetail />} />
+        <Route path="/file-upload" element={<Forms />} />
         <Route path="/about-rplc" element={<AboutRPLC />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

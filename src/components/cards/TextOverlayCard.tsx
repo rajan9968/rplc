@@ -6,19 +6,19 @@ const TextOverlayCard = ({
   imgUrl,
   title,
   description,
-  list,
+  onClick,
 }: TextOverlayCardProps) => {
   return (
-    <div className={styles.txtOverlayCardWrapper}>
+    <div className={styles.txtOverlayCardWrapper} onClick={onClick}>
       <img src={imgUrl} alt="photo" />
       <div className={styles.txtOverlayCardContent}>
         <h4>{title}</h4>
         <p>{description}</p>
-        <ul>
+        {/* <ul>
           {list?.map((item) => (
             <li key={item}>{item}</li>
           ))}
-        </ul>
+        </ul> */}
       </div>
     </div>
   );

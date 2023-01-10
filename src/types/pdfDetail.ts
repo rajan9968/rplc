@@ -1,3 +1,4 @@
 export interface PDFDetailProps {
-  goBack: () => void;
+  pdfUrl: string;
+  title: string;
 }

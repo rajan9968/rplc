@@ -12,8 +12,14 @@ import { MapInfoModelProps } from "../../types/map";
 import styles from "./styles.module.css";
 import ModelContent from "./ModelContent";
 import Divider from "../divider";
+import { useAppSelector } from "../../redux/store";
+import { ClusterApiResponseType } from "../../types/api";
+import { DistrictState } from "../../types/redux";
 
-const MapInfoModel = ({ open,  onOk, onCancel }: MapInfoModelProps) => {
+const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
+  const district = useAppSelector((state) => state.district) as DistrictState;
+  const data: ClusterApiResponseType | null = district.clusterData;
+
   return (
     <Modal
       open={open}
@@ -26,27 +32,27 @@ const MapInfoModel = ({ open,  onOk, onCancel }: MapInfoModelProps) => {
         <ModelContent
           icon={<AreaChartOutlined className={styles.icon} />}
           txt="Area(s):"
-          title="61,461 Ha."
+          title={data?.area || ""}
         />
         <Divider />
         <ModelContent
           icon={<UsergroupAddOutlined className={styles.icon} />}
           txt="Population:"
-          title="126,561"
+          title={data?.population || ""}
           info="According to 2020 data of the GSO of the Vietnam"
         />
         <Divider />
         <ModelContent
           icon={<TrophyOutlined className={styles.icon} />}
           txt="Coffe:"
-          title="31,964 Ha."
+          title={data?.coffee || ""}
           info="According to 2020 data from the DCP Dak Lak"
         />
         <Divider />
         <ModelContent
           icon={<FireOutlined className={styles.icon} />}
           txt="Forrest:"
-          title="5,673 Ha."
+          title={data?.forest || ""}
           info="According to 2020 data of the GSO of the Vietnam"
         />
         <Divider />

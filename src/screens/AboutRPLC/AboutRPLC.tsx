@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./style.module.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -11,8 +11,28 @@ import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
 import RPLCLogo from "../../assets/wireframe/RPLCLogo.jpg";
+import axios from "axios";
+import { GET_BROCHURE } from "../../utils/endpoints";
 
 const AboutRPLC = () => {
+  const [brochures, setBrochures] = useState({ loading: false, data: null });
+
+  const getBrochures = async () => {
+    setBrochures((prev) => ({ ...prev, loading: true }));
+    try {
+      const { data } = await axios.get(GET_BROCHURE);
+      setBrochures((prev) => ({ ...prev, data: data.data }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setBrochures((prev) => ({ ...prev, loading: false }));
+    }
+  };
+
+  useEffect(() => {
+    getBrochures();
+  }, []);
+
   return (
     <React.Fragment>
       <div className={styles.wrapper}>

@@ -1,16 +1,46 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import moment from "moment";
+import axios from "axios";
 import { SortAscendingOutlined } from "@ant-design/icons";
-import { Button, Input } from "antd";
+import { Button, Empty, Input } from "antd";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
 import HorizontalCard from "../../../components/cards/HorizontalCard";
-import womenAndGrass from "../../../assets/wireframe/Card_Photos/womenAndGrass.png";
-import womenAndLaptop from "../../../assets/wireframe/Card_Photos/womenAndLaptop.png";
-import womenGathering from "../../../assets/wireframe/Card_Photos/womenGathering.png";
+import { GET_PROJECTS } from "../../../utils/endpoints";
+import { RootState, useAppSelector } from "../../../redux/store";
+import { ResponseDataType } from "../../../types/reports";
+import RequestLoader from "../../../components/loader/RequestLoader";
 
 const Projects = () => {
+  const district: any = useAppSelector((state: RootState) => state.district);
+  const [limit, setLimit] = useState<number | string>(3);
+  const [projects, setProjects] = useState<ResponseDataType>({
+    loading: false,
+    data: null,
+    total: 0,
+  });
+
+  const getProjects = async () => {
+    const clusterId = district.name === "Chhindwara" ? 3 : 2;
+    setProjects((prev) => ({ ...prev, loading: true }));
+    try {
+      const { data } = await axios.get(
+        `${GET_PROJECTS}?cluster_id=${clusterId}&limit=${limit}`
+      );
+      setProjects((prev) => ({ ...prev, data: data.data, total: data.total }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setProjects((prev) => ({ ...prev, loading: false }));
+    }
+  };
+
   const onSearch = (value: string) => console.log(value);
-  
+
+  useEffect(() => {
+    getProjects();
+  }, [limit]);
+
   return (
     <TabContent>
       <div className={styles.titleWrapper}>
@@ -23,25 +53,32 @@ const Projects = () => {
         </div>
       </div>
       <section className={styles.mainSection}>
-        <HorizontalCard
-          imgUrl={womenAndGrass}
-          title="Project A"
-          desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
-          date={new Date()}
-        />
-        <HorizontalCard
-          imgUrl={womenAndLaptop}
-          title="Project B"
-          desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
-          date={new Date()}
-        />
-        <HorizontalCard
-          imgUrl={womenGathering}
-          title="Project C"
-          desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos aut accusantium velit autem nihil dolor ab soluta eaque facilis. Corrupti debitis exercitationem aliquam, illum natus architecto nihil totam temporibus tempora."
-          date={new Date()}
-        />
+        {projects.data?.length ? (
+          projects.data.map((project: any) => (
+            <HorizontalCard
+              key={project.id}
+              imgUrl={project.image}
+              title={project.title}
+              desc={project.description}
+              date={moment(project.created_at).format("DD-MM-YYYY")}
+            />
+          ))
+        ) : projects.loading ? (
+          <RequestLoader />
+        ) : (
+          <Empty />
+        )}
       </section>
+      {projects.data?.length ? (
+        <div className={styles.shoMoreBtnWrapper}>
+          <Button
+            onClick={() => setLimit((prev) => Number(prev) + 3)}
+            disabled={projects.data?.length <= Number(projects.total)}
+          >
+            Show more
+          </Button>
+        </div>
+      ) : null}
     </TabContent>
   );
 };

@@ -13,6 +13,7 @@ export interface TextOverlayCardProps {
   title: string;
   description: string;
   list?: string[];
+  onClick: () => void;
 }
 
 export interface HorizontalCardProps {
