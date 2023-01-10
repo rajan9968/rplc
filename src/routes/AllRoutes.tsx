@@ -1,6 +1,5 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import PDFDetail from "../components/pdfDetail";
 const Overview = React.lazy(() => import("../screens/DistrictDetail/Overview"));
 const MainLayout = React.lazy(() => import("../components/layout/MainLayout"));
 const AboutRPLC = React.lazy(() => import("../screens/AboutRPLC"));
@@ -11,6 +10,8 @@ const Outputs = React.lazy(() => import("../screens/DistrictDetail/Outputs"));
 const Reports = React.lazy(() => import("../screens/DistrictDetail/Reports"));
 const Projects = React.lazy(() => import("../screens/DistrictDetail/Projects"));
 const Forms = React.lazy(() => import("../components/forms"));
+const PDFDetail = React.lazy(() => import("../components/pdfDetail"));
+const Outcomes = React.lazy(() => import("../screens/DistrictDetail/Outcomes"));
 
 const AllRoutes = () => {
   return (
@@ -20,7 +21,7 @@ const AllRoutes = () => {
         <Route path="/district-detail" element={<DistrictDetail />}>
           <Route path="overview" element={<Overview />} />
           <Route path="outputs" element={<Outputs />} />
-          <Route path="outcomes" element={<Outputs />} />
+          <Route path="outcomes" element={<Outcomes />} />
           <Route path="reports" element={<Reports />} />
           <Route path="projects" element={<Projects />} />
         </Route>
