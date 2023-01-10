@@ -5,6 +5,7 @@ import {
   GET_BROCHURE,
   GET_CLUSTER_DETAILS,
   GET_DISTRICT_DETAILS,
+  GET_PARTNERS,
   GET_PROJECTS,
   GET_REPORTS,
   GET_ST3_URL,
@@ -13,10 +14,11 @@ import {
 import styles from "./style.module.css";
 
 interface FormDataType {
-  title: string;
+  title?: string;
+  name?: string;
   description?: string;
   image?: string;
-  pdf: string;
+  pdf?: string;
   cluster_id?: string | number;
   district_id?: string | number;
 }
@@ -126,6 +128,9 @@ const Forms = () => {
       case "Porjects":
         url = GET_PROJECTS;
         break;
+      case "Partners":
+        url = GET_PARTNERS;
+        break;
     }
 
     try {
@@ -141,9 +146,13 @@ const Forms = () => {
   useEffect(() => console.log("formData: ", formData), [formData]);
 
   useEffect(() => {
-    if (formType === "Reports" || formType === "Porjects") {
+    if (
+      formType === "Reports" ||
+      formType === "Porjects" ||
+      formType === "Partners"
+    ) {
       getClusters();
-      if (formType !== "Porjects") getDistricts();
+      if (formType !== "Porjects" && formType !== "Partners") getDistricts();
     } else {
       setClusters(null);
       setDistricts(null);
@@ -164,16 +173,31 @@ const Forms = () => {
       {formType && (
         <div className={styles.formWrapper}>
           <h1>Create {formType}</h1>
-          <div className={styles.inputWrapper}>
-            <p>Title</p>
-            <Input
-              type="text"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-            />
-          </div>
-          {formType !== "Brochures" && (
+          {formType === "Partners" && (
+            <React.Fragment>
+              <div className={styles.inputWrapper}>
+                <p>Name</p>
+                <Input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                />
+              </div>
+            </React.Fragment>
+          )}
+          {formType !== "Partners" && (
+            <div className={styles.inputWrapper}>
+              <p>Title</p>
+              <Input
+                type="text"
+                name="title"
+                value={formData.title}
+                onChange={handleChange}
+              />
+            </div>
+          )}
+          {formType !== "Brochures" && formType !== "Partners" && (
             <div className={styles.inputWrapper}>
               <p>Description</p>
               <Input
@@ -184,7 +208,9 @@ const Forms = () => {
               />
             </div>
           )}
-          {(formType === "Reports" || formType === "Porjects") && (
+          {(formType === "Reports" ||
+            formType === "Porjects" ||
+            formType === "Partners") && (
             <React.Fragment>
               <div className={styles.inputWrapper}>
                 <p>Cluster</p>
@@ -228,10 +254,12 @@ const Forms = () => {
               <Input type="file" name="image" onChange={handleUpload} />
             </div>
           )}
-          <div className={styles.inputWrapper}>
-            <p>PDF: </p>
-            <Input type="file" name="pdf" onChange={handleUpload} />
-          </div>
+          {formType !== "Partners" && (
+            <div className={styles.inputWrapper}>
+              <p>PDF: </p>
+              <Input type="file" name="pdf" onChange={handleUpload} />
+            </div>
+          )}
           <Button
             loading={loading.formSubmit}
             type="primary"
