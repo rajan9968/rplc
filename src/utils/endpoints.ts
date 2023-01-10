@@ -6,3 +6,4 @@ export const GET_REPORTS = `${BASE_URL}web/api/master/report`;
 export const GET_SUCCESS_STORIES = `${BASE_URL}web/api/master/stories`;
 export const GET_PROJECTS = `${BASE_URL}web/api/master/project`;
 export const GET_BROCHURE = `${BASE_URL}web/api/master/brochure`;
+export const GET_ST3_URL = `${BASE_URL}web/api/getS3Url`;

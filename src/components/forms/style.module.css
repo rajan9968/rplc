@@ -1,0 +1,35 @@
+.wrapper {
+  padding: 2rem;
+}
+
+.formTypeWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.formWrapper {
+  background-color: #fff;
+  padding: 1rem;
+  margin-top: 2rem;
+  border-radius: 0.5rem;
+  max-height: calc(100vh - 170px);
+  overflow-y: auto;
+}
+
+.formWrapper h1 {
+  margin-bottom: 1rem;
+}
+
+.inputWrapper {
+  margin-bottom: 1rem;
+}
+
+.inputWrapper p {
+  margin-bottom: 0.1rem;
+}
+
+.inputWrapper input,
+.inputWrapper > div {
+  width: 500px;
+}
