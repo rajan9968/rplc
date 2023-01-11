@@ -31,4 +31,5 @@ export interface UserCardProps {
 export interface BrochureCardProps {
   imgUrl: string;
   name: string;
+  onClick: () => void;
 }

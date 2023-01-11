@@ -5,5 +5,5 @@ export interface ReportsPageContentProps {
 export interface ResponseDataType {
   loading: boolean;
   data: any;
-  total: number;
+  total?: number;
 }

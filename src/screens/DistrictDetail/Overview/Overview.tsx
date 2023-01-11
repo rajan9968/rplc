@@ -9,7 +9,7 @@ import {
   UsergroupAddOutlined,
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
-import { Button, Collapse, Spin } from "antd";
+import { Button, Collapse, Empty, Spin } from "antd";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
@@ -17,19 +17,13 @@ import EmptyModal from "../../../components/modals/EmptyModal";
 import pdf from "../../../assets/wireframe/MOU.pdf";
 import OverviewMap from "../../../components/map/OverviewMap";
 import TitleImageCard from "../../../components/cards/TitleImageCard";
-import AKRSPIeng from "../../../assets/wireframe/LogosForMultiCoalition/AKRSPIeng.png";
-import ASALogo from "../../../assets/wireframe/LogosForMultiCoalition/ASALOGO_Highresolution_Dec2012.jpg";
-import Coffee from "../../../assets/wireframe/LogosForMultiCoalition/COFE.jpg";
-import Fruitfal from "../../../assets/wireframe/LogosForMultiCoalition/fruitfallogo.jpg";
-import GreenFoundation from "../../../assets/wireframe/LogosForMultiCoalition/GF_logo.jpg";
-import Inditex from "../../../assets/wireframe/LogosForMultiCoalition/inditex.png";
-import Jayanti from "../../../assets/wireframe/LogosForMultiCoalition/JayantiLogo.jpg";
-import Neutral from "../../../assets/wireframe/LogosForMultiCoalition/NeutralLogo.jpg";
-import Pepsico from "../../../assets/wireframe/LogosForMultiCoalition/pepsicologo2.png";
-import Srijian from "../../../assets/wireframe/LogosForMultiCoalition/Srijan.jpg";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import Divider from "../../../components/divider";
+import { ResponseDataType } from "../../../types/reports";
+import axios from "axios";
+import { GET_PARTNERS } from "../../../utils/endpoints";
+import RequestLoader from "../../../components/loader/RequestLoader";
 
 const Overview = () => {
   const district: any = useSelector((state: RootState) => state.district);
@@ -38,6 +32,25 @@ const Overview = () => {
     numPages: 0,
     pageNo: 1,
   });
+  const [partners, setPartners] = useState<ResponseDataType>({
+    loading: false,
+    data: null,
+  });
+
+  const getPartners = async () => {
+    setPartners((prev) => ({ ...prev, loading: true }));
+    const clusterId = district.name === "Chhindwara" ? 3 : 2;
+    try {
+      const { data } = await axios.get(
+        `${GET_PARTNERS}?cluster_id=${clusterId}`
+      );
+      setPartners((prev) => ({ ...prev, data: data?.data }));
+    } catch (err) {
+      console.log("error: ", err);
+    } finally {
+      setPartners((prev) => ({ ...prev, loading: false }));
+    }
+  };
 
   const openPdfView = () => {
     setPdfModel((prev) => ({ ...prev, open: true }));
@@ -52,6 +65,7 @@ const Overview = () => {
 
   useEffect(() => {
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+    getPartners();
   }, []);
 
   const districtContents =
@@ -127,24 +141,24 @@ const Overview = () => {
       <section className={styles.multistakeholderSection}>
         <Collapse
           expandIconPosition="end"
-          style={{ fontWeight: "bold", fontSize: "1rem", marginTop: "10rem" }}
+          style={{ fontWeight: "bold", fontSize: "1rem", marginTop: "2rem" }}
         >
           <Collapse.Panel header="Multistakeholder Coalition" key="1">
-            <div className={styles.cardsWrapper}>
-              <TitleImageCard imgUrl={AKRSPIeng} title="AGA Khan RSP India" />
-              <TitleImageCard imgUrl={ASALogo} title="ASA" />
-              <TitleImageCard imgUrl={Coffee} title="Cofe" />
-              <TitleImageCard imgUrl={Fruitfal} title="Fruitfal" />
-              <TitleImageCard
-                imgUrl={GreenFoundation}
-                title="Green Foundation"
-              />
-              <TitleImageCard imgUrl={Inditex} title="Inditex" />
-              <TitleImageCard imgUrl={Jayanti} title="Jayanti" />
-              <TitleImageCard imgUrl={Neutral} title="Neutral" />
-              <TitleImageCard imgUrl={Pepsico} title="Pepsico" />
-              <TitleImageCard imgUrl={Srijian} title="Srijan" />
-            </div>
+            {partners.loading ? (
+              <RequestLoader />
+            ) : partners.data?.length ? (
+              <div className={styles.cardsWrapper}>
+                {partners.data.map((pa: any) => (
+                  <TitleImageCard
+                    key={pa.id}
+                    imgUrl={pa.image}
+                    title={pa.name}
+                  />
+                ))}
+              </div>
+            ) : (
+              <Empty />
+            )}
           </Collapse.Panel>
         </Collapse>
       </section>

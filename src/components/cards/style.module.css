@@ -140,6 +140,7 @@
 
 .brocureCardWrapper {
   margin: 1rem;
+  cursor: pointer;
 }
 
 .brocureCardWrapper .imageContainer {
