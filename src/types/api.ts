@@ -10,4 +10,6 @@ export interface ClusterApiResponseType {
   created_at: string;
   updated_at: string;
   stateId?: string;
+  total_projects?: string;
+  total_partners?: string;
 }

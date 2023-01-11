@@ -11,6 +11,8 @@ import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
 import RPLCLogo from "../../assets/wireframe/RPLCLogo.jpg";
+import ImpactAreasPhoto from "../../assets/wireframe/impactArea.png";
+import GoalsImage from "../../assets/wireframe/goals.png";
 import axios from "axios";
 import { GET_BROCHURE } from "../../utils/endpoints";
 
@@ -41,18 +43,21 @@ const AboutRPLC = () => {
           <div>
             <p>
               <span>
-                Regenerative Production Landscape Collaborative: People, Nature,
-                Economy{" "}
+                Regenerative Production Landscape Collaborative (RPLC){" "}
               </span>
-              is an innovative jurisdictional model to foster agricultural
-              ecosystems which conserve and enhance natural resources and build
-              community resellience whilest enabling businesses to source
-              responsibility.
-              <br />
-              Originally founded by Laudes Foundation. IDH The Sustainable Trade
-              Initiative and WWF India, the Collaborative aims to invite other
-              partners and stakeholders to create systems level shift to
-              catalyse and scale a model where:
+              being implemented in Madhya Pradesh, India aims to foster
+              agricultural ecosystems that conserve and enhance natural
+              resources and build community resilience whilst enabling
+              businesses to source responsibly The RPL Collaborative will work
+              towards forming and strengthening two Compacts by 2026. A Compact
+              is a local multi-stakeholder coalition in a sourcing region with
+              an agreement to address sustainability challenges in a
+              coordinated, timebound, and resource-committed manner. The main
+              stakeholders are the local government, local civil society
+              organisations, producer groups/cooperatives, and traders. Members
+              of a Compact work together to enhance the sustainability and
+              productivity of land and secure community livelihoods in exchange
+              for protection and regeneration of natural resources
             </p>
             <ul>
               <li>
@@ -76,26 +81,10 @@ const AboutRPLC = () => {
       </div>
       <section className={styles.section2}>
         <div className={styles.left}>
-          <p className={styles.heading1}>Lorem ipsum, dolor</p>
-          <h3>Lorem ipsum, dolor</h3>
-          <p className={styles.details}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima,
-            nihil, optio, deserunt perspiciatis id totam itaque ut rerum
-            quisquam accusamus fugiat reprehenderit quam iusto eligendi
-            praesentium excepturi! Expedita, exercitationem labore!
-          </p>
-          <p className={styles.readMore}>Learn more</p>
+          <img src={ImpactAreasPhoto} />
         </div>
         <div className={styles.right}>
-          <p className={styles.heading1}>Lorem ipsum, dolor</p>
-          <h3>Lorem ipsum, dolor</h3>
-          <p className={styles.details}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima,
-            nihil, optio, deserunt perspiciatis id totam itaque ut rerum
-            quisquam accusamus fugiat reprehenderit quam iusto eligendi
-            praesentium excepturi! Expedita, exercitationem labore!
-          </p>
-          <p className={styles.readMore}>Learn more</p>
+          <img src={GoalsImage} />
         </div>
       </section>
       <div className={styles.wrapper}>
