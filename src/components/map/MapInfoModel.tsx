@@ -59,14 +59,14 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
         <ModelContent
           icon={<FileWordOutlined className={styles.icon} />}
           txt="Projects:"
-          title="12"
+          title={data?.total_projects || ""}
           info="Total projects implemented up to now"
         />
         <Divider />
         <ModelContent
           icon={<BlockOutlined className={styles.icon} />}
           txt="Partners:"
-          title="10"
+          title={data?.total_partners || ""}
           info="Total partners involved in the projects in the region"
         />
         <Divider />
