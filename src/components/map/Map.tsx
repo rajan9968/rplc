@@ -10,6 +10,7 @@ import { setName } from "../../redux/reducers/districtSlice";
 import mpImage from "../../assets/wireframe/mp.png";
 import { fetchClusters } from "../../redux/actions/clusterAction";
 import { useAppDispatch } from "../../redux/store";
+import MapBG from "../../assets/wireframe/bgImage2.jpg";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -98,16 +99,26 @@ const Map = () => {
         zoomControl={false}
         attributionControl={false}
       >
-        <div className={styles.mapTitle}>
-          <img src={mpImage} alt="mp" loading="lazy" />
-          <h4>Madhya Pradesh</h4>
+        <div
+          style={{
+            backgroundImage: `url(${MapBG})`,
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+            height: "calc(100vh - 64px)",
+            paddingTop: "1rem",
+          }}
+        >
+          <div className={styles.mapTitle}>
+            <img src={mpImage} alt="mp" loading="lazy" />
+            <h4>Madhya Pradesh</h4>
+          </div>
+          <GeoJSON
+            data={boundaries}
+            onEachFeature={onEachFeature}
+            filter={filters}
+            style={style}
+          />
         </div>
-        <GeoJSON
-          data={boundaries}
-          onEachFeature={onEachFeature}
-          filter={filters}
-          style={style}
-        />
       </MapContainer>
       {infoModel && (
         <MapInfoModel
