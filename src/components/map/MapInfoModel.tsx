@@ -32,41 +32,41 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
         <ModelContent
           icon={<AreaChartOutlined className={styles.icon} />}
           txt="Area(s):"
-          title={data?.area || ""}
+          title={data?.area || "0"}
         />
         <Divider />
         <ModelContent
           icon={<UsergroupAddOutlined className={styles.icon} />}
           txt="Population:"
-          title={data?.population || ""}
+          title={data?.population || "0"}
           info="According to 2020 data of the GSO of the Vietnam"
         />
         <Divider />
         <ModelContent
           icon={<TrophyOutlined className={styles.icon} />}
           txt="Coffe:"
-          title={data?.coffee || ""}
+          title={data?.coffee || "0"}
           info="According to 2020 data from the DCP Dak Lak"
         />
         <Divider />
         <ModelContent
           icon={<FireOutlined className={styles.icon} />}
           txt="Forrest:"
-          title={data?.forest || ""}
+          title={data?.forest || "0"}
           info="According to 2020 data of the GSO of the Vietnam"
         />
         <Divider />
         <ModelContent
           icon={<FileWordOutlined className={styles.icon} />}
           txt="Projects:"
-          title={data?.total_projects || ""}
+          title={data?.total_projects || "0"}
           info="Total projects implemented up to now"
         />
         <Divider />
         <ModelContent
           icon={<BlockOutlined className={styles.icon} />}
           txt="Partners:"
-          title={data?.total_partners || ""}
+          title={data?.total_partners || "0"}
           info="Total partners involved in the projects in the region"
         />
         <Divider />

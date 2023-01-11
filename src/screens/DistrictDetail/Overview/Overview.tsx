@@ -99,13 +99,13 @@ const Overview = () => {
             <ModelContent
               icon={<FileWordOutlined className={styles.icon} />}
               txt="Projects:"
-              title="12"
+              title={district.clusterData?.total_projects}
               info="Total projects implemented up to now"
             />
             <ModelContent
               icon={<BlockOutlined className={styles.icon} />}
               txt="Partners:"
-              title="10"
+              title={district.clusterData?.total_partners}
               info="Total partners involved in the projects in the region"
             />
             <Divider />

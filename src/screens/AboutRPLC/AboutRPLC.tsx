@@ -11,6 +11,8 @@ import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
 import RPLCLogo from "../../assets/wireframe/RPLCLogo.jpg";
+import ImpactAreasPhoto from "../../assets/wireframe/impactArea.png";
+import GoalsImage from "../../assets/wireframe/goals.png";
 import axios from "axios";
 import { GET_BROCHURE } from "../../utils/endpoints";
 
@@ -79,26 +81,10 @@ const AboutRPLC = () => {
       </div>
       <section className={styles.section2}>
         <div className={styles.left}>
-          <p className={styles.heading1}>Lorem ipsum, dolor</p>
-          <h3>Lorem ipsum, dolor</h3>
-          <p className={styles.details}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima,
-            nihil, optio, deserunt perspiciatis id totam itaque ut rerum
-            quisquam accusamus fugiat reprehenderit quam iusto eligendi
-            praesentium excepturi! Expedita, exercitationem labore!
-          </p>
-          <p className={styles.readMore}>Learn more</p>
+          <img src={ImpactAreasPhoto} />
         </div>
         <div className={styles.right}>
-          <p className={styles.heading1}>Lorem ipsum, dolor</p>
-          <h3>Lorem ipsum, dolor</h3>
-          <p className={styles.details}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima,
-            nihil, optio, deserunt perspiciatis id totam itaque ut rerum
-            quisquam accusamus fugiat reprehenderit quam iusto eligendi
-            praesentium excepturi! Expedita, exercitationem labore!
-          </p>
-          <p className={styles.readMore}>Learn more</p>
+          <img src={GoalsImage} />
         </div>
       </section>
       <div className={styles.wrapper}>
