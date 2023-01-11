@@ -69,12 +69,12 @@ const Map = () => {
     let fillColor = "white";
     if (westernMPDistricts.includes(featur.properties.DISTRICT)) {
       weight = 2;
-      color = "#254A5D";
+      color = "#326781";
       fillColor = "#254A5D";
     }
     if (blueDistricts.includes(featur.properties.DISTRICT)) {
       weight = 2;
-      color = "#00C7B1";
+      color = "#007466";
       fillColor = "#00C7B1";
     }
     return {
