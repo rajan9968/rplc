@@ -88,38 +88,55 @@ const Overview = () => {
             <ModelContent
               icon={<AreaChartOutlined className={styles.icon} />}
               txt="Area(s):"
-              title={`${district.clusterData?.area || ""} Ha.`}
+              title={`${
+                Number(district.clusterData?.area)?.toLocaleString() || "0"
+              } Ha.`}
             />
             <ModelContent
               icon={<UsergroupAddOutlined className={styles.icon} />}
               txt="Population:"
-              title={district.clusterData?.population || ""}
+              title={
+                Number(district.clusterData?.population)?.toLocaleString() ||
+                "0"
+              }
               info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />
             <ModelContent
               icon={<TrophyOutlined className={styles.icon} />}
               txt="Coffe:"
-              title={`${district.clusterData?.coffee || ""} Ha.`}
+              title={`${
+                Number(district.clusterData?.coffee)?.toLocaleString() || "0"
+              } Ha.`}
               info="According to 2020 data from the DCP Dak Lak"
             />
             <ModelContent
               icon={<FireOutlined className={styles.icon} />}
               txt="Forrest:"
-              title={`${district.clusterData?.forest || ""} Ha.`}
+              title={`${
+                Number(district.clusterData?.forest)?.toLocaleString() || "0"
+              } Ha.`}
               info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />
             <ModelContent
               icon={<FileWordOutlined className={styles.icon} />}
               txt="Projects:"
-              title={district.clusterData?.total_projects}
+              title={
+                Number(
+                  district.clusterData?.total_projects
+                )?.toLocaleString() || "0"
+              }
               info="Total projects implemented up to now"
             />
             <ModelContent
               icon={<BlockOutlined className={styles.icon} />}
               txt="Partners:"
-              title={district.clusterData?.total_partners}
+              title={
+                Number(
+                  district.clusterData?.total_partners
+                )?.toLocaleString() || "0"
+              }
               info="Total partners involved in the projects in the region"
             />
             <Divider />
