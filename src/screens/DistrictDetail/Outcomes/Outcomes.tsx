@@ -73,8 +73,7 @@ const data: OutcomesTableDataTypes[] = [
   {
     key: 1,
     serialNo: 1,
-    indicator:
-      "Retrieving data. Wait a few seconds and try to cut or copy again.",
+    indicator: "Percent increase in area under regenerative practices",
     unit: "%",
     yearKpi: "",
     result: "",

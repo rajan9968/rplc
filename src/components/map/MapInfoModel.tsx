@@ -32,42 +32,37 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
         <ModelContent
           icon={<AreaChartOutlined className={styles.icon} />}
           txt="Area(s):"
-          title={Number(data?.area)?.toLocaleString() || "0"}
+          title={Number(data?.area)?.toLocaleString() + " Ha" || "0"}
         />
         <Divider />
         <ModelContent
           icon={<UsergroupAddOutlined className={styles.icon} />}
           txt="Population:"
           title={Number(data?.population)?.toLocaleString() || "0"}
-          info="According to 2020 data of the GSO of the Vietnam"
         />
         <Divider />
         <ModelContent
           icon={<TrophyOutlined className={styles.icon} />}
-          txt="Coffe:"
-          title={Number(data?.coffee)?.toLocaleString() || "0"}
-          info="According to 2020 data from the DCP Dak Lak"
+          txt="Cropland:"
+          title={Number(data?.coffee)?.toLocaleString() + " Ha" || "0"}
         />
         <Divider />
         <ModelContent
           icon={<FireOutlined className={styles.icon} />}
-          txt="Forrest:"
-          title={Number(data?.forest)?.toLocaleString() || "0"}
-          info="According to 2020 data of the GSO of the Vietnam"
-        />
-        <Divider />
-        <ModelContent
-          icon={<FileWordOutlined className={styles.icon} />}
-          txt="Projects:"
-          title={Number(data?.total_projects)?.toLocaleString() || "0"}
-          info="Total projects implemented up to now"
+          txt="Forest:"
+          title={Number(data?.forest)?.toLocaleString() + " Ha" || "0"}
         />
         <Divider />
         <ModelContent
           icon={<BlockOutlined className={styles.icon} />}
           txt="Partners:"
           title={Number(data?.total_partners)?.toLocaleString() || "0"}
-          info="Total partners involved in the projects in the region"
+        />
+        <Divider />
+        <ModelContent
+          icon={<FileWordOutlined className={styles.icon} />}
+          txt="Projects:"
+          title={Number(data?.total_projects)?.toLocaleString() || "0"}
         />
         <Divider />
         <div className={styles.btnWrapper}>

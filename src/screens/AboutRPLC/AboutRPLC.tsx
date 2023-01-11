@@ -8,7 +8,7 @@ import memberImage2 from "../../assets/wireframe/Founding members/Laudes Foundat
 import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
-import RPLCLogo from "../../assets/wireframe/RPLCLogo.jpg";
+import RPLCLogo from "../../assets/wireframe/logo.png";
 import ImpactAreasPhoto from "../../assets/wireframe/impactArea.png";
 import GoalsImage from "../../assets/wireframe/goals.png";
 import PPIApproach from "../../assets/wireframe/ppiApproach.png";
