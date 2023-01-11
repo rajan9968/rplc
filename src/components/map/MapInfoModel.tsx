@@ -3,7 +3,6 @@ import { Button, Modal } from "antd";
 import {
   AreaChartOutlined,
   UsergroupAddOutlined,
-  TrophyOutlined,
   FireOutlined,
   FileWordOutlined,
   BlockOutlined,
@@ -15,6 +14,7 @@ import Divider from "../divider";
 import { useAppSelector } from "../../redux/store";
 import { ClusterApiResponseType } from "../../types/api";
 import { DistrictState } from "../../types/redux";
+import icon from "../../assets/wireframe/cropland.svg";
 
 const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
   const district = useAppSelector((state) => state.district) as DistrictState;
@@ -42,7 +42,16 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
         />
         <Divider />
         <ModelContent
-          icon={<TrophyOutlined className={styles.icon} />}
+          icon={
+            <img
+              style={{
+                width: "15px",
+                marginTop: "-0.4rem",
+                marginRight: "0.4rem",
+              }}
+              src={icon}
+            />
+          }
           txt="Cropland:"
           title={Number(data?.coffee)?.toLocaleString() + " Ha" || "0"}
         />

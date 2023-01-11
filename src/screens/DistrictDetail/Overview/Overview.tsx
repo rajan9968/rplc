@@ -5,7 +5,6 @@ import {
   DownloadOutlined,
   FileWordOutlined,
   FireOutlined,
-  TrophyOutlined,
   UsergroupAddOutlined,
 } from "@ant-design/icons";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -24,6 +23,7 @@ import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
 import { GET_PARTNERS } from "../../../utils/endpoints";
 import RequestLoader from "../../../components/loader/RequestLoader";
+import icon from "../../../assets/wireframe/cropland.svg";
 
 const Overview = () => {
   const district: any = useSelector((state: RootState) => state.district);
@@ -102,7 +102,16 @@ const Overview = () => {
             />
             <Divider />
             <ModelContent
-              icon={<TrophyOutlined className={styles.icon} />}
+              icon={
+                <img
+                  style={{
+                    width: "15px",
+                    marginTop: "-0.4rem",
+                    marginRight: "0.4rem",
+                  }}
+                  src={icon}
+                />
+              }
               txt="Cropland:"
               title={`${
                 Number(district.clusterData?.coffee)?.toLocaleString() || "0"

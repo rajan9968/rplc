@@ -17,7 +17,7 @@ export interface ModalContentInfoRightProps {
 }
 
 export interface ModalContentProps {
-  icon: React.ReactNode;
+  icon: any;
   txt: string;
   title: string;
   info?: string;
