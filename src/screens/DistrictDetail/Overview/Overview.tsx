@@ -99,36 +99,23 @@ const Overview = () => {
                 Number(district.clusterData?.population)?.toLocaleString() ||
                 "0"
               }
-              info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />
             <ModelContent
               icon={<TrophyOutlined className={styles.icon} />}
-              txt="Coffe:"
+              txt="Cropland:"
               title={`${
                 Number(district.clusterData?.coffee)?.toLocaleString() || "0"
               } Ha.`}
-              info="According to 2020 data from the DCP Dak Lak"
             />
             <ModelContent
               icon={<FireOutlined className={styles.icon} />}
-              txt="Forrest:"
+              txt="Forest:"
               title={`${
                 Number(district.clusterData?.forest)?.toLocaleString() || "0"
               } Ha.`}
-              info="According to 2020 data of the GSO of the Vietnam"
             />
             <Divider />
-            <ModelContent
-              icon={<FileWordOutlined className={styles.icon} />}
-              txt="Projects:"
-              title={
-                Number(
-                  district.clusterData?.total_projects
-                )?.toLocaleString() || "0"
-              }
-              info="Total projects implemented up to now"
-            />
             <ModelContent
               icon={<BlockOutlined className={styles.icon} />}
               txt="Partners:"
@@ -137,7 +124,15 @@ const Overview = () => {
                   district.clusterData?.total_partners
                 )?.toLocaleString() || "0"
               }
-              info="Total partners involved in the projects in the region"
+            />
+            <ModelContent
+              icon={<FileWordOutlined className={styles.icon} />}
+              txt="Projects:"
+              title={
+                Number(
+                  district.clusterData?.total_projects
+                )?.toLocaleString() || "0"
+              }
             />
             <Divider />
           </div>
