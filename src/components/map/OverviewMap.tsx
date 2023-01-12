@@ -43,7 +43,7 @@ const MapContent = ({ area }: { area: string }) => {
   return (
     <React.Fragment>
       {area === "Chhindwara" ? (
-        <div className={styles.overviewMapFooter}>
+        <div className={styles.overviewMapFooter} style={{top: "450px"}}>
           <ul className={styles.overviewMapList}>
             <li>70% of farmers increase their icome by 15%</li>
             <li>70% of coffee area has medium and high intercopping density</li>
@@ -135,10 +135,13 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
           dragging={false}
           doubleClickZoom={false}
           style={{
-            height: `${name === "Chhindwara" ? "110vh" : "92vh"}`,
+            // height: "600px",
+            height: `${name === "Chhindwara" ? "700px" : "600px"}`,
             width: "100%",
             backgroundColor: "transparent",
-            overflowY: "auto",
+            // backgroundColor: "orange",
+            // overflowY: "auto",
+            position: "static",
           }}
           center={center}
           zoom={name === "Chhindwara" ? 8 : 7}
