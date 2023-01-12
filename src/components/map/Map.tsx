@@ -10,7 +10,6 @@ import { setName } from "../../redux/reducers/districtSlice";
 import mpImage from "../../assets/wireframe/mp.png";
 import { fetchClusters } from "../../redux/actions/clusterAction";
 import { useAppDispatch } from "../../redux/store";
-import MapBG from "../../assets/wireframe/bgImage2.jpg";
 
 export const center = { lat: 23.8388, lng: 78.7378 };
 
@@ -101,7 +100,7 @@ const Map = () => {
       >
         <div
           style={{
-            backgroundImage: `url(${MapBG})`,
+            backgroundImage: `url(/bgImage.jpg)`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
             height: "calc(100vh - 64px)",
