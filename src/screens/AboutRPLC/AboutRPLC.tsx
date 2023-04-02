@@ -4,20 +4,26 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import memberImage1 from "../../assets/wireframe/Founding members/IDH logo.jpeg";
-import memberImage2 from "../../assets/wireframe/Founding members/Laudes Foundation.png";
+import Laudes_Foundation from "../../assets/wireframe/Founding members/Laudes_Foundation.png";
 import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
 import BrochureCard from "../../components/cards/BrochureCard";
-import RPLCLogo from "../../assets/wireframe/logo.png";
-import ImpactAreasPhoto from "../../assets/wireframe/impactArea.png";
-import GoalsImage from "../../assets/wireframe/goals.png";
-import PPIApproach from "../../assets/wireframe/ppiApproach.png";
+import RPLCLogo from "../../assets/wireframe/rplc.jpg";
+import PlantIcon from "../../assets/wireframe/plantIcon.svg";
+import LivingIncome from "../../assets/wireframe/livingIncom.svg";
+import happyCloud from "../../assets/wireframe/happyCloud.svg";
+import waterDrop from "../../assets/wireframe/waterDrop.svg";
+import biodiversity from "../../assets/wireframe/biodiversity.svg";
+import gender from "../../assets/wireframe/gender.svg";
+import weat from "../../assets/wireframe/weat.svg";
+import hands from "../../assets/wireframe/hands.svg";
 import axios from "axios";
 import { GET_BROCHURE } from "../../utils/endpoints";
 import { ResponseDataType } from "../../types/reports";
 import RequestLoader from "../../components/loader/RequestLoader";
-import { Empty, message } from "antd";
+import { Col, Empty, Row, message } from "antd";
 import { useNavigate } from "react-router-dom";
+import Footer from "../../components/Footer";
 
 const AboutRPLC = () => {
   const navigate = useNavigate();
@@ -54,7 +60,7 @@ const AboutRPLC = () => {
         <section className={styles.section1}>
           <div>
             <p>
-              <span>
+              <span className={styles.rplcTxt}>
                 Regenerative Production Landscape Collaborative (RPLC){" "}
               </span>
               being implemented in Madhya Pradesh, India aims to foster
@@ -71,60 +77,195 @@ const AboutRPLC = () => {
               productivity of land and secure community livelihoods in exchange
               for protection and regeneration of natural resources
             </p>
-            <ul>
-              <li>
-                producers grow agri-commodities using natural and regenerative
-                farming principles that restore natural resources and reduce
-                emissions from farming systems; and
-              </li>
-              <li>
-                smallholder farmers and communities thrive, through improved
-                economice stability, enhanced livelihoods and greater
-                participation in decision making
-              </li>
-              <li>
-                businesses can source responsibility while creating inclusive
-                supply chain relationship
-              </li>
-            </ul>
           </div>
           <img src={RPLCLogo} alt="RPLC Logo" loading="lazy" />
         </section>
       </div>
       <section className={styles.section2}>
-        <div className={styles.left}>
-          <img src={ImpactAreasPhoto} />
-        </div>
-        <div className={styles.right}>
-          <img src={GoalsImage} />
+        <h3>Impact Areas</h3>
+        <div className={styles.cardsWrapper}>
+          <IconTextCard
+            icon={PlantIcon}
+            text={
+              <p>
+                Restoring and revitalizing <strong>soil helth</strong> and soil
+                carbon content
+              </p>
+            }
+          />
+          <IconTextCard
+            icon={LivingIncome}
+            text={
+              <p>
+                Improving smallholder incomes towards a
+                <strong> living income</strong>.
+              </p>
+            }
+          />
+          <IconTextCard
+            icon={happyCloud}
+            text={
+              <p>
+                Reducing greenhouse gas emissions from agricultural and allied
+                activities.
+              </p>
+            }
+          />
+          <IconTextCard
+            icon={waterDrop}
+            text={
+              <p>
+                Improving access to and<strong> management of water</strong> as
+                a resource.
+              </p>
+            }
+          />
+          <IconTextCard
+            icon={biodiversity}
+            text={
+              <p>
+                Preserving and enhancing<strong> biodiversity </strong>through
+                natural based-based solutions.
+              </p>
+            }
+          />
+          <IconTextCard
+            icon={gender}
+            text={
+              <p>
+                Improving<strong> gender equality </strong>and impowerment of
+                woment in the community in social economic spaces.
+              </p>
+            }
+          />
         </div>
       </section>
-      <div className={styles.wrapper}>
-        <section className={styles.section3}>
-          <img src={PPIApproach} alt="Image" loading="lazy" />
-        </section>
-
-        <section className={styles.section4}>
-          <h3 className={styles.sectionHeading}>Founding Partners</h3>
-          <div className={styles.cardsWrapperMain}>
-            <UserCard
-              imgUrl={memberImage2}
-              name="Laudes Foundation"
-              designation="Founding Partner"
-            />
-            <UserCard
-              imgUrl={memberImage1}
-              name="IDH"
-              designation="Founding Partner"
-            />
-            <UserCard
-              imgUrl={memberImag3}
-              name="WWF"
-              designation="Founding Partner"
-            />
-          </div>
-        </section>
-
+      <section className={styles.section3}>
+        <h3>2021-2026 Goals</h3>
+        <p>Outputs towards System Change and Landscape Governance</p>
+        <Row gutter={[12, 12]} className={styles.gridsContainer}>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              1 state level multistakeholder council
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              2 regional public-private compacts
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              300,000+ hectares under landscape governance
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              120,000+ farmers with access to capacity building credit inputs
+              that adopt regenerative practices
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              15+ companies and traders working towards business cases befitting
+              people, nature and economy.
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              At least 50% co-funding leveraged from private sector and
+              financial sector
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              100,000+ hectares of cropland where sustainable land management
+              practices are applied
+            </p>
+          </Col>
+          <Col span={6}>
+            <p className={styles.hoverableParagraph}>
+              Model for Incentivizing ecosystem services
+            </p>
+          </Col>
+          <Col span={12}>
+            <p className={styles.hoverableParagraph}>
+              Private sector has increased access to sustainably produced
+              commodities
+            </p>
+          </Col>
+          <Col span={12}>
+            <p className={styles.hoverableParagraph}>
+              Improved access to finance and leverage of investment across the
+              value chain from smallholders to makers
+            </p>
+          </Col>
+        </Row>
+      </section>
+      <section className={styles.ppiSection}>
+        <p>
+          The collaborative applies IDH's
+          <strong> Production, Protection and Inclusion (PPI) approach </strong>
+          to achieve an inclusion goal and inspire sustainable landscape
+          management.
+        </p>
+        <Row gutter={40}>
+          <Col span={8}>
+            <div className={styles.verticleCard}>
+              <div className={styles.iconContainer}>
+                <img src={weat} alt="icpn" />
+              </div>
+              <p>
+                Agriculture products are grown sustainably, nature can flourish,
+                and communities prosper
+              </p>
+            </div>
+          </Col>
+          <Col span={8}>
+            <div className={styles.verticleCard}>
+              <div className={styles.iconContainer}>
+                <img src={hands} alt="icpn" />
+              </div>
+              <p>
+                Long-lasting and stable partnership and cooperation that outlast
+                political cycles
+              </p>
+            </div>
+          </Col>
+          <Col span={8}>
+            <div className={styles.verticleCard}>
+              <div className={styles.iconContainer}>
+                <img src={weat} alt="icpn" />
+              </div>
+              <p>
+                Private and financial sectors enable and finance change towards
+                enhanced sustainability
+              </p>
+            </div>
+          </Col>
+        </Row>
+      </section>
+      <section className={styles.section4}>
+        <h3 className={styles.sectionHeading}>Founding Partners</h3>
+        <div className={styles.cardsWrapperMain}>
+          <UserCard
+            imgUrl={Laudes_Foundation}
+            name="Laudes Foundation"
+            designation="Founding Partner"
+          />
+          <UserCard
+            imgUrl={memberImage1}
+            name="IDH"
+            designation="Founding Partner"
+          />
+          <UserCard
+            imgUrl={memberImag3}
+            name="WWF"
+            designation="Founding Partner"
+          />
+        </div>
+      </section>
+      {/* <div className={styles.wrapper}>
         <section className={styles.section5}>
           <h3 className={styles.sectionHeading}>Brochure</h3>
           <div className={styles.cardsWrapper}>
@@ -151,9 +292,9 @@ const AboutRPLC = () => {
               <Empty />
             )}
           </div>
-        </section>
+        </section> </div> */}
 
-        {/* <section className={styles.section5}>
+      {/* <section className={styles.section5}>
           <h3 className={styles.sectionHeading}>PPI framework</h3>
           <div className={styles.cardsWrapper}>
             <Slider
@@ -190,9 +331,26 @@ const AboutRPLC = () => {
             </Slider>
           </div>
         </section> */}
-      </div>
+      <Footer />
     </React.Fragment>
   );
 };
 
 export default AboutRPLC;
+
+function IconTextCard({
+  icon,
+  text,
+}: {
+  icon: string;
+  text: React.ReactElement;
+}) {
+  return (
+    <div className={styles.iconTitleCard}>
+      <div className={styles.iconContainer}>
+        <img src={icon} alt="icon" />
+      </div>
+      {text}
+    </div>
+  );
+}
