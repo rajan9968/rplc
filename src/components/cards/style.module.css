@@ -147,6 +147,7 @@
 .brocureCardWrapper {
   margin: 1rem;
   cursor: pointer;
+  flex-basis: 33.33333%;
 }
 
 .brocureCardWrapper .imageContainer {

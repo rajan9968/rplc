@@ -6,3 +6,11 @@
 .wrapper h3 {
   margin-bottom: 2rem;
 }
+
+.sectionHeading {
+  text-align: center;
+}
+
+.cardsWrapper {
+  display: flex;
+}

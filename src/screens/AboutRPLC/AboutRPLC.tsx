@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styles from "./style.module.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
 import memberImage1 from "../../assets/wireframe/Founding members/IDH logo.jpeg";
 import Laudes_Foundation from "../../assets/wireframe/Founding members/Laudes_Foundation.png";
 import memberImag3 from "../../assets/wireframe/Founding members/wwf logo.jpg";
 import UserCard from "../../components/cards/UserCard";
-import BrochureCard from "../../components/cards/BrochureCard";
 import RPLCLogo from "../../assets/wireframe/rplc.jpg";
 import PlantIcon from "../../assets/wireframe/plantIcon.svg";
 import LivingIncome from "../../assets/wireframe/livingIncom.svg";
@@ -17,42 +13,10 @@ import biodiversity from "../../assets/wireframe/biodiversity.svg";
 import gender from "../../assets/wireframe/gender.svg";
 import weat from "../../assets/wireframe/weat.svg";
 import hands from "../../assets/wireframe/hands.svg";
-import axios from "axios";
-import { GET_BROCHURE } from "../../utils/endpoints";
-import { ResponseDataType } from "../../types/reports";
-import RequestLoader from "../../components/loader/RequestLoader";
-import { Col, Empty, Row, message } from "antd";
-import { useNavigate } from "react-router-dom";
+import { Col, Row } from "antd";
 import Footer from "../../components/Footer";
 
 const AboutRPLC = () => {
-  const navigate = useNavigate();
-  const [brochures, setBrochures] = useState<ResponseDataType>({
-    loading: false,
-    data: null,
-  });
-
-  const getBrochures = async () => {
-    setBrochures((prev) => ({ ...prev, loading: true }));
-    try {
-      const { data } = await axios.get(GET_BROCHURE);
-      setBrochures((prev) => ({ ...prev, data: data.data }));
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setBrochures((prev) => ({ ...prev, loading: false }));
-    }
-  };
-
-  const handleCardClick = (pdf: string, title: string) => {
-    if (pdf) navigate("/detail", { state: { pdf, title } });
-    else message.error("No Pdf attached!");
-  };
-
-  useEffect(() => {
-    getBrochures();
-  }, []);
-
   return (
     <React.Fragment>
       <div className={styles.wrapper}>
@@ -265,72 +229,6 @@ const AboutRPLC = () => {
           />
         </div>
       </section>
-      {/* <div className={styles.wrapper}>
-        <section className={styles.section5}>
-          <h3 className={styles.sectionHeading}>Brochure</h3>
-          <div className={styles.cardsWrapper}>
-            {brochures.loading ? (
-              <RequestLoader />
-            ) : brochures.data?.length ? (
-              <Slider
-                infinite
-                speed={500}
-                slidesToShow={3}
-                arrows={true}
-                className={styles.slider}
-              >
-                {brochures.data.map((br: any) => (
-                  <BrochureCard
-                    key={br.id}
-                    imgUrl={br.image}
-                    name={br.title}
-                    onClick={() => handleCardClick(br.pdf, br.title)}
-                  />
-                ))}
-              </Slider>
-            ) : (
-              <Empty />
-            )}
-          </div>
-        </section> </div> */}
-
-      {/* <section className={styles.section5}>
-          <h3 className={styles.sectionHeading}>PPI framework</h3>
-          <div className={styles.cardsWrapper}>
-            <Slider
-              infinite
-              speed={500}
-              slidesToShow={3}
-              arrows={true}
-              className={styles.slider}
-            >
-              <ImageTitleDescCard
-                imgUrl={image3}
-                title="PPI framework A"
-                description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
-                onClick={handleRedirect}
-              />
-              <ImageTitleDescCard
-                imgUrl={image3}
-                title="PPI framework B"
-                description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit,"
-                onClick={handleRedirect}
-              />
-              <ImageTitleDescCard
-                imgUrl={image3}
-                title="PPI framework C"
-                description="Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
-                onClick={handleRedirect}
-              />
-              <ImageTitleDescCard
-                imgUrl={image3}
-                title="PPI framework D"
-                description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, animi quae, asperiores quod tempore ullam eveniet blanditiis impedit, et explicabo autem odit laudantium sit laborum esse omnis atque debitis quidem?"
-                onClick={handleRedirect}
-              />
-            </Slider>
-          </div>
-        </section> */}
       <Footer />
     </React.Fragment>
   );
