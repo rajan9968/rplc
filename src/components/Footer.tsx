@@ -1,0 +1,54 @@
+import React from "react";
+import { Col, Layout, Row } from "antd";
+import { MailOutlined, PhoneOutlined } from "@ant-design/icons";
+
+const Footer = () => {
+  return (
+    <Layout.Footer
+      style={{
+        textAlign: "center",
+        padding: "2rem 4rem",
+        paddingBottom: "1rem",
+      }}
+    >
+      <Row align="middle">
+        <Col span={12}>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <p>To Learn More Contact: </p>
+            <div>
+              <p
+                style={{
+                  textAlign: "left",
+                }}
+              >
+                TManvendra Pratap Singh Lead
+              </p>
+              <p style={{ fontSize: "12px", color: "#575757" }}>
+                Secretariat Regenerative Production Landscape Collaborative
+              </p>
+            </div>
+          </div>
+        </Col>
+        <Col span={6}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <PhoneOutlined style={{ fontSize: "20px" }} />
+            <p style={{ fontSize: "14px" }}>+91 9755596914</p>
+          </div>
+        </Col>
+        <Col span={6}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <MailOutlined style={{ fontSize: "20px" }} />
+            <a
+              href="mailto:manvendrasingh@idhtrade.org"
+              style={{ fontSize: "14px" }}
+            >
+              manvendrasingh@idhtrade.org
+            </a>
+          </div>
+        </Col>
+      </Row>
+    </Layout.Footer>
+  );
+};
+
+export default Footer;

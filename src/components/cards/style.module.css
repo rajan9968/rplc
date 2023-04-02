@@ -125,11 +125,8 @@
 }
 
 .userCardWrapper img {
-  border-radius: 0.5rem;
-  height: 200px;
-  width: 200px;
-  box-shadow: 0 0 5px -2px black;
   object-fit: contain;
+  height: 100%;
 }
 
 .userCardWrapper .name {
@@ -138,9 +135,19 @@
   margin-top: 0.2rem;
 }
 
+.userCardWrapper {
+  border-radius: 0.5rem;
+  height: 200px;
+  box-shadow: 0 0 5px -2px black;
+  overflow: hidden;
+  flex: 1;
+  background-color: #fff;
+}
+
 .brocureCardWrapper {
   margin: 1rem;
   cursor: pointer;
+  flex-basis: 33.33333%;
 }
 
 .brocureCardWrapper .imageContainer {

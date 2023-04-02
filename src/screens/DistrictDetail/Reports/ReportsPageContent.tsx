@@ -19,6 +19,7 @@ import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
 import { RootState, useAppSelector } from "../../../redux/store";
 import RequestLoader from "../../../components/loader/RequestLoader";
 import { useNavigate } from "react-router-dom";
+import Footer from "../../../components/Footer";
 
 const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   const district: any = useAppSelector((state: RootState) => state.district);
@@ -95,7 +96,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   }, [limit.reports]);
 
   useEffect(() => {
-    source === "Reports" && getSuccessStories();
+    source === "Resources" && getSuccessStories();
   }, [limit.storeis]);
 
   return (
@@ -139,7 +140,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
           </Button>
         </div>
       ) : null}
-      {source === "Reports" && (
+      {source === "Resources" && (
         <section className={styles.successStories}>
           <Collapse expandIconPosition="end">
             <Collapse.Panel header="Success Stories" key="1">

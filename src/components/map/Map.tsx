@@ -7,11 +7,11 @@ import { useState } from "react";
 import MapInfoModel from "./MapInfoModel";
 import { useNavigate } from "react-router-dom";
 import { setName } from "../../redux/reducers/districtSlice";
-import mpImage from "../../assets/wireframe/mp.png";
 import { fetchClusters } from "../../redux/actions/clusterAction";
 import { useAppDispatch } from "../../redux/store";
+import { EnvironmentFilled } from "@ant-design/icons";
 
-export const center = { lat: 23.8388, lng: 78.7378 };
+export const center = { lat: 23.9388, lng: 78.7378 };
 
 export const westernMPDistricts: string[] = [
   "Alirajpur",
@@ -91,26 +91,31 @@ const Map = () => {
 
   return (
     <div className={styles.mapWrapper}>
+      <div className={styles.mapTitle}>
+        <EnvironmentFilled className={styles.locationIcon} />
+        <h4>Madhya Pradesh</h4>
+      </div>
+      <p className={styles.mapDescription}>
+        Regenerative Production Landscape Collaborative: People, Nature, Economy
+      </p>
       <MapContainer
         style={{ height: "100%", width: "100vw" }}
         center={center}
-        zoom={7}
+        zoom={6}
         zoomControl={false}
         attributionControl={false}
+        scrollWheelZoom={false}
       >
         <div
           style={{
-            backgroundImage: `url(/bgImage.jpg)`,
+            backgroundImage: `url(/woman.jpg)`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
+            opacity: "0.2",
             height: "calc(100vh - 64px)",
             paddingTop: "1rem",
           }}
         >
-          <div className={styles.mapTitle}>
-            <img src={mpImage} alt="mp" loading="lazy" />
-            <h4>Madhya Pradesh</h4>
-          </div>
           <GeoJSON
             data={boundaries}
             onEachFeature={onEachFeature}
