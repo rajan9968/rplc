@@ -1,21 +1,43 @@
 .mapWrapper {
   height: calc(100vh - 64px);
+  position: relative;
 }
 
 .mapTitle {
   background-color: white;
   width: fit-content;
   display: flex;
+  top: 10px;
+  left: 10px;
   align-items: center;
-  margin-left: 2rem;
+  /* margin-left: 2rem; */
   /* margin-top: 1rem; */
+  position: absolute;
+  z-index: 10;
   box-shadow: 1px 1px 10px -5px black;
   padding-right: 1rem;
+  padding: 0.5rem;
+}
+
+.mapDescription {
+  position: absolute;
+  bottom: 50px;
+  z-index: 10;
+  left: 50%;
+  color: var(--primary-dark);
+  font-size: 1rem;
+  transform: translateX(-50%);
 }
 
 .mapTitle img {
   height: 3rem;
   margin-right: 0.5rem;
+}
+
+.locationIcon{
+  font-size: 26px;
+  color: var(--primary-dark);
+  margin-right: 0.3rem;
 }
 
 .modalContent {
