@@ -25,20 +25,14 @@ const MapInfoModel = ({ open, onOk, onCancel }: MapInfoModelProps) => {
       footer={null}
       width={400}
     >
-      <MapModalContents />
-      <Divider />
-      <div className={styles.btnWrapper}>
-        <Button type="text" onClick={onOk}>
-          View Details
-        </Button>
-      </div>
+      <MapModalContents onOk={onOk} />
     </Modal>
   );
 };
 
 export default MapInfoModel;
 
-export function MapModalContents() {
+export function MapModalContents({ onOk }: { onOk: () => void }) {
   const district = useAppSelector((state) => state.district) as DistrictState;
   const data: ClusterApiResponseType | null = district.clusterData;
 
@@ -88,6 +82,12 @@ export function MapModalContents() {
         txt="Projects:"
         title={Number(data?.total_projects)?.toLocaleString() || "0"}
       />
+      <Divider />
+      <div className={styles.btnWrapper}>
+        <Button type="text" onClick={onOk}>
+          View Details
+        </Button>
+      </div>
     </div>
   );
 }

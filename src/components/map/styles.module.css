@@ -133,11 +133,11 @@
   left: 3rem;
   top: 4rem;
   z-index: 11;
-  width: 50vw;
-  height: 63vh;
+  width: 25vw;
+  height: 55vh;
   overflow-x: hidden;
   overflow-y: auto;
-  background-color: #fff;
+  background-color: #ffffff7e;
   padding: 1rem;
   border-radius: 1rem;
 }
