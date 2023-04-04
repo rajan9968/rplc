@@ -5,6 +5,7 @@ import { MapModalContents } from "./MapInfoModel";
 import { useAppDispatch } from "../../redux/store";
 import { fetchClusters } from "../../redux/actions/clusterAction";
 import { useNavigate } from "react-router-dom";
+import { setName } from "../../redux/reducers/districtSlice";
 
 const MapTabs = () => {
   const dispatch = useAppDispatch();
@@ -15,7 +16,8 @@ const MapTabs = () => {
     dispatch(fetchClusters({ name }));
   };
 
-  const handleRedirect = () => {
+  const handleRedirect = (name: string) => {
+    dispatch(setName(name));
     navigate("/district-detail/overview");
   };
 
@@ -30,12 +32,16 @@ const MapTabs = () => {
           {
             key: "Chhindwara",
             label: "Chindwara",
-            children: <MapModalContents onOk={handleRedirect} />,
+            children: (
+              <MapModalContents onOk={() => handleRedirect("Chhindwara")} />
+            ),
           },
           {
             key: "western",
             label: "Western MP",
-            children: <MapModalContents onOk={handleRedirect} />,
+            children: (
+              <MapModalContents onOk={() => handleRedirect("western")} />
+            ),
           },
         ]}
         onChange={(acitveKey: string) => getDistrictDetails(acitveKey)}
