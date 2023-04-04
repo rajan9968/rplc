@@ -18,11 +18,9 @@ import axios from "axios";
 import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
 import { RootState, useAppSelector } from "../../../redux/store";
 import RequestLoader from "../../../components/loader/RequestLoader";
-import { useNavigate } from "react-router-dom";
 
 const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   const district: any = useAppSelector((state: RootState) => state.district);
-  const navigate = useNavigate();
 
   const [limit, setLimit] = useState<{
     reports: number | string;
@@ -80,7 +78,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
     console.log(date, dateString);
   };
 
-  const handleCardClick = (pdf: string, title: string) => {
+  const handleCardClick = (pdf: string) => {
     if (!pdf) return message.error("No pdf found!");
     window.open(pdf, "_blank");
   };
@@ -122,7 +120,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
               imgUrl={report.image}
               title={report.title}
               description={report.description}
-              onClick={() => handleCardClick(report.pdf, report.title)}
+              onClick={() => handleCardClick(report.pdf)}
             />
           ))
         ) : reports.loading ? (
@@ -151,7 +149,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
                   imgUrl={story.image}
                   title={story.title}
                   description={story.description}
-                  onClick={() => handleCardClick(story.pdf, story.title)}
+                  onClick={() => handleCardClick(story.pdf)}
                 />
               ))
             ) : successStories.loading ? (

@@ -26,7 +26,7 @@ const CommonReports = () => {
     }
   };
 
-  const handleCardClick = (pdf: string, title: string) => {
+  const handleCardClick = (pdf: string) => {
     if (pdf) window.open(pdf);
     else message.error("No Pdf attached!");
   };
@@ -51,7 +51,7 @@ const CommonReports = () => {
                   key={br.id}
                   imgUrl={br.image}
                   name={br.title}
-                  onClick={() => handleCardClick(br.pdf, br.title)}
+                  onClick={() => handleCardClick(br.pdf)}
                 />
               ))
             ) : (

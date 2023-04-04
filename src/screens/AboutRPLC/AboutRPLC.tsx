@@ -167,7 +167,7 @@ const AboutRPLC = () => {
       </section>
       <section className={styles.ppiSection}>
         <p>
-          The collaborative applies IDH's
+          The collaborative applies IDH&apos;s
           <strong> Production, Protection and Inclusion (PPI) approach </strong>
           to achieve an inclusion goal and inspire sustainable landscape
           management.
