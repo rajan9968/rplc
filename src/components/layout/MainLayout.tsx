@@ -2,6 +2,7 @@ import { Layout, Breadcrumb } from "antd";
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import styles from "./styles/mainLayout.module.css";
+import Footer from "./Footer";
 
 const MainLayout = () => {
   return (
@@ -12,6 +13,7 @@ const MainLayout = () => {
           <Outlet />
         </Layout.Content>
       </Layout>
+      <Footer />
     </Layout>
   );
 };

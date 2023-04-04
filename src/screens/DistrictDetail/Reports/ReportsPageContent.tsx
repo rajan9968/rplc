@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
   Button,
-  Collapse,
   DatePicker,
   DatePickerProps,
   Empty,
   Input,
+  message,
 } from "antd";
 import styles from "./style.module.css";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
@@ -19,7 +19,6 @@ import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
 import { RootState, useAppSelector } from "../../../redux/store";
 import RequestLoader from "../../../components/loader/RequestLoader";
 import { useNavigate } from "react-router-dom";
-import Footer from "../../../components/Footer";
 
 const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   const district: any = useAppSelector((state: RootState) => state.district);
@@ -81,8 +80,10 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
     console.log(date, dateString);
   };
 
-  const handleCardClick = (pdf: string, title: string) =>
-    navigate("/detail", { state: { pdf, title } });
+  const handleCardClick = (pdf: string, title: string) => {
+    if (!pdf) return message.error("No pdf found!");
+    window.open(pdf, "_blank");
+  };
 
   const handleShowMore = (type: "reports" | "stories") => {
     if (type === "reports")
@@ -142,40 +143,35 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
       ) : null}
       {source === "Resources" && (
         <section className={styles.successStories}>
-          <Collapse expandIconPosition="end">
-            <Collapse.Panel header="Success Stories" key="1">
-              <div className={styles.successStoriesCardsWrapper}>
-                {successStories.data?.length ? (
-                  successStories.data.map((story: any) => (
-                    <TextOverlayCard
-                      key={story.id}
-                      imgUrl={story.image}
-                      title={story.title}
-                      description={story.description}
-                      onClick={() => handleCardClick(story.pdf, story.title)}
-                    />
-                  ))
-                ) : successStories.loading ? (
-                  <RequestLoader />
-                ) : (
-                  <Empty />
-                )}
-              </div>
-              {successStories.data?.length ? (
-                <div className={styles.successStoriesCardsBtnWrapper}>
-                  <Button
-                    onClick={() => handleShowMore("stories")}
-                    disabled={
-                      successStories.data?.length <=
-                      (successStories?.total || 0)
-                    }
-                  >
-                    Show more
-                  </Button>
-                </div>
-              ) : null}
-            </Collapse.Panel>
-          </Collapse>
+          <div className={styles.successStoriesCardsWrapper}>
+            {successStories.data?.length ? (
+              successStories.data.map((story: any) => (
+                <TextOverlayCard
+                  key={story.id}
+                  imgUrl={story.image}
+                  title={story.title}
+                  description={story.description}
+                  onClick={() => handleCardClick(story.pdf, story.title)}
+                />
+              ))
+            ) : successStories.loading ? (
+              <RequestLoader />
+            ) : (
+              <Empty />
+            )}
+          </div>
+          {successStories.data?.length ? (
+            <div className={styles.successStoriesCardsBtnWrapper}>
+              <Button
+                onClick={() => handleShowMore("stories")}
+                disabled={
+                  successStories.data?.length <= (successStories?.total || 0)
+                }
+              >
+                Show more
+              </Button>
+            </div>
+          ) : null}
         </section>
       )}
     </React.Fragment>

@@ -7,7 +7,7 @@ const Footer = () => {
     <Layout.Footer
       style={{
         textAlign: "center",
-        padding: "2rem 4rem",
+        padding: "0rem 4rem",
         paddingBottom: "1rem",
       }}
     >

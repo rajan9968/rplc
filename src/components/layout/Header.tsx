@@ -17,7 +17,9 @@ const Header = () => {
         <div className={styles.imgWrapper} onClick={goToHome}>
           <img src={logo} alt="mp" loading="lazy" />
         </div>
-        <h4 onClick={goToHome}>RPLC Dashboard</h4>
+        <h4 onClick={goToHome}>
+          Regenerative Production Landscape Collaborative
+        </h4>
       </div>
       <div className={styles.navWrapper}>
         <ul>
