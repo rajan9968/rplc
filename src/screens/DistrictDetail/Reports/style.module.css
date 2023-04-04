@@ -34,11 +34,15 @@
   justify-content: center;
 }
 
-.successStoriesCardsBtnWrapper button{
+.successStoriesCardsBtnWrapper button {
   background-color: var(--primary-dark);
   color: #fff;
 }
 
-.successStoriesCardsBtnWrapper button:hover{
+.successStoriesCardsBtnWrapper button:hover {
   color: #fff !important;
+}
+
+.sectionHeading {
+  text-align: center;
 }

@@ -141,6 +141,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
       ) : null}
       {source === "Resources" && (
         <section className={styles.successStories}>
+          <h3 className={styles.sectionHeading}>Success Stories</h3>
           <div className={styles.successStoriesCardsWrapper}>
             {successStories.data?.length ? (
               successStories.data.map((story: any) => (

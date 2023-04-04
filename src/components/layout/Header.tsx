@@ -18,7 +18,8 @@ const Header = () => {
           <img src={logo} alt="mp" loading="lazy" />
         </div>
         <h4 onClick={goToHome}>
-          Regenerative Production Landscape Collaborative
+          Regenerative Production Landscape Collaborative: People, Nature,
+          Economy
         </h4>
       </div>
       <div className={styles.navWrapper}>
