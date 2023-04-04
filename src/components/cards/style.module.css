@@ -127,6 +127,7 @@
 .userCardWrapper img {
   object-fit: contain;
   height: 100%;
+  width: 100%;
 }
 
 .userCardWrapper .name {

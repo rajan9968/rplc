@@ -7,7 +7,7 @@ import { CheckCircleOutlined, PauseCircleOutlined } from "@ant-design/icons";
 import { westernMPDistricts } from "./Map";
 import TitleListCard from "../cards/TitleListCard";
 
-let center = { lat: 20.8388, lng: 76.7378 };
+let center = { lat: 20.8, lng: 76.7378 };
 
 const dataOnMap: { title: string; list: string[] }[] = [
   {
@@ -43,7 +43,7 @@ const MapContent = ({ area }: { area: string }) => {
   return (
     <React.Fragment>
       {area === "Chhindwara" ? (
-        <div className={styles.overviewMapFooter} style={{top: "450px"}}>
+        <div className={styles.overviewMapFooter} style={{ top: "450px" }}>
           <ul className={styles.overviewMapList}>
             <li>70% of farmers increase their icome by 15%</li>
             <li>70% of coffee area has medium and high intercopping density</li>
@@ -135,12 +135,9 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
           dragging={false}
           doubleClickZoom={false}
           style={{
-            // height: "600px",
-            height: `${name === "Chhindwara" ? "700px" : "600px"}`,
+            height: `${name === "Chhindwara" ? "700px" : "680px"}`,
             width: "100%",
             backgroundColor: "transparent",
-            // backgroundColor: "orange",
-            // overflowY: "auto",
             position: "static",
           }}
           center={center}

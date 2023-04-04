@@ -92,7 +92,7 @@
 .overviewMapFooter {
   position: absolute;
   left: 0;
-  top: 280px;
+  top: 350px;
 }
 
 .overviewMapList li {
@@ -130,11 +130,14 @@
 
 .mapTabsWrapper {
   position: absolute;
-  left: 0.6rem;
+  left: 3rem;
   top: 4rem;
   z-index: 11;
-  width: 60vw;
-  height: 73vh;
+  width: 50vw;
+  height: 63vh;
   overflow-x: hidden;
   overflow-y: auto;
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 1rem;
 }
