@@ -1,6 +1,7 @@
 .mapWrapper {
-  height: calc(100vh - 64px);
+  height: calc(100vh - 128px);
   position: relative;
+  overflow: hidden;
 }
 
 .mapTitle {
@@ -10,8 +11,6 @@
   top: 10px;
   left: 10px;
   align-items: center;
-  /* margin-left: 2rem; */
-  /* margin-top: 1rem; */
   position: absolute;
   z-index: 10;
   box-shadow: 1px 1px 10px -5px black;
@@ -21,7 +20,7 @@
 
 .mapDescription {
   position: absolute;
-  bottom: 50px;
+  bottom: 10px;
   z-index: 10;
   left: 50%;
   color: var(--primary-dark);
@@ -34,7 +33,7 @@
   margin-right: 0.5rem;
 }
 
-.locationIcon{
+.locationIcon {
   font-size: 26px;
   color: var(--primary-dark);
   margin-right: 0.3rem;
@@ -127,4 +126,15 @@
 
 .mapInfoContainer {
   margin-top: 2rem;
+}
+
+.mapTabsWrapper {
+  position: absolute;
+  left: 0.6rem;
+  top: 4rem;
+  z-index: 11;
+  width: 60vw;
+  height: 73vh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }

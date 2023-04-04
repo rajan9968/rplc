@@ -10,8 +10,9 @@ import { setName } from "../../redux/reducers/districtSlice";
 import { fetchClusters } from "../../redux/actions/clusterAction";
 import { useAppDispatch } from "../../redux/store";
 import { EnvironmentFilled } from "@ant-design/icons";
+import MapTabs from "./MapTabs";
 
-export const center = { lat: 23.9388, lng: 78.7378 };
+export const center = { lat: 22.9388, lng: 68.7378 };
 
 export const westernMPDistricts: string[] = [
   "Alirajpur",
@@ -98,6 +99,7 @@ const Map = () => {
       <p className={styles.mapDescription}>
         Regenerative Production Landscape Collaborative: People, Nature, Economy
       </p>
+      <MapTabs />
       <MapContainer
         style={{ height: "100%", width: "100vw" }}
         center={center}

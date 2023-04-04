@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ReportsPageContent from "../DistrictDetail/Reports/ReportsPageContent";
 import styles from "./style.module.css";
-import Footer from "../../components/Footer";
 import { ResponseDataType } from "../../types/reports";
 import axios from "axios";
 import { GET_BROCHURE } from "../../utils/endpoints";
@@ -61,7 +60,6 @@ const CommonReports = () => {
           </div>
         </section>
       </div>
-      <Footer />
     </React.Fragment>
   );
 };

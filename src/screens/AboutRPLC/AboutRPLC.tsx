@@ -14,7 +14,6 @@ import gender from "../../assets/wireframe/gender.svg";
 import weat from "../../assets/wireframe/weat.svg";
 import hands from "../../assets/wireframe/hands.svg";
 import { Col, Row } from "antd";
-import Footer from "../../components/Footer";
 
 const AboutRPLC = () => {
   return (
@@ -229,7 +228,6 @@ const AboutRPLC = () => {
           />
         </div>
       </section>
-      <Footer />
     </React.Fragment>
   );
 };
