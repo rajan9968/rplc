@@ -53,7 +53,8 @@ const Overview = () => {
   };
 
   const openPdfView = () => {
-    setPdfModel((prev) => ({ ...prev, open: true }));
+    // setPdfModel((prev) => ({ ...prev, open: true }));
+    window.open(pdf, "_blank");
   };
 
   const downloadPdf = () => {
@@ -84,7 +85,9 @@ const Overview = () => {
           <div className={styles.districtContainer}>
             <h2>{districtName}</h2>
             <span>Madhya Pradesh</span>
-            <p>{districtContents}</p>
+            <p style={{ textAlign: "justify", marginBottom: "1rem" }}>
+              {districtContents}
+            </p>
             <ModelContent
               icon={<AreaChartOutlined className={styles.icon} />}
               txt="Area(s):"
