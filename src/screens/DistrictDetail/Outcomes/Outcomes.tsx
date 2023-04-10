@@ -29,6 +29,7 @@ const columns: ColumnsType<OutcomesTableDataTypes> = [
         title: "KPI - 2026",
         dataIndex: "yearKpi",
         key: "yearKpi",
+        width: 100,
       },
     ],
   },

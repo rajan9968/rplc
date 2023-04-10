@@ -26,6 +26,7 @@ const columns1: ColumnsType<OutputsTableDataTypes> = [
         title: "KPI - 2026",
         dataIndex: "yearKpi",
         key: "yearKpi",
+        width: 100,
       },
       {
         title: "Progress",
@@ -41,21 +42,25 @@ const columns1: ColumnsType<OutputsTableDataTypes> = [
         title: "Quarter 1",
         dataIndex: "qrtr1",
         key: "qrtr1",
+        width: 100,
       },
       {
         title: "Quarter 2",
         dataIndex: "qrtr2",
         key: "qrtr2",
+        width: 100,
       },
       {
         title: "Quarter 3",
         dataIndex: "qrtr3",
         key: "qrtr3",
+        width: 100,
       },
       {
         title: "Quarter 4",
         dataIndex: "qrtr4",
         key: "qrtr4",
+        width: 100,
       },
     ],
   },
