@@ -35,6 +35,7 @@ const columns: ColumnsType<OutcomesTableDataTypes> = [
   },
   {
     title: "2022-2026",
+    width: 120,
     children: [
       {
         title: "Result",
