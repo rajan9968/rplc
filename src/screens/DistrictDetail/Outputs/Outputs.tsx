@@ -879,7 +879,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
       {
         key: 14,
@@ -914,7 +914,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
       {
         key: 15,
@@ -949,7 +949,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
     ],
   },
@@ -1067,7 +1067,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
       {
         key: 24,
@@ -1102,7 +1102,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
       {
         key: 25,
@@ -1137,7 +1137,7 @@ const data2: OutputsTableDataTypes[] = [
             qrtr3: "",
             qrtr4: "",
           },
-        ]
+        ],
       },
     ],
   },
@@ -1363,7 +1363,7 @@ const Outputs = () => {
       <div className={styles.headerWrapper}>
         <DatePicker onChange={onChange} picker="year" />
         <Button shape="round" className={styles.downloadBtn}>
-          Downlaod
+          Download
         </Button>
       </div>
       <CommonTable

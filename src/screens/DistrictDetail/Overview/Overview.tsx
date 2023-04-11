@@ -7,12 +7,11 @@ import {
   FireOutlined,
   UsergroupAddOutlined,
 } from "@ant-design/icons";
-import { Document, Page, pdfjs } from "react-pdf";
-import { Button, Collapse, Empty, Spin } from "antd";
+import { pdfjs } from "react-pdf";
+import { Button, Collapse, Empty } from "antd";
 import ModelContent from "../../../components/map/ModelContent";
 import TabContent from "../../../components/TabContent/TabContent";
 import styles from "./style.module.css";
-import EmptyModal from "../../../components/modals/EmptyModal";
 import pdf from "../../../assets/wireframe/MOU.pdf";
 import OverviewMap from "../../../components/map/OverviewMap";
 import TitleImageCard from "../../../components/cards/TitleImageCard";
@@ -57,12 +56,12 @@ const Overview = () => {
     window.open(pdf, "_blank");
   };
 
-  const downloadPdf = () => {
-    const link = document.createElement("a");
-    link.setAttribute("href", pdf);
-    link.setAttribute("download", "true");
-    link.click();
-  };
+  // const downloadPdf = () => {
+  //   const link = document.createElement("a");
+  //   link.setAttribute("href", pdf);
+  //   link.setAttribute("download", "true");
+  //   link.click();
+  // };
 
   useEffect(() => {
     pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
@@ -187,7 +186,7 @@ const Overview = () => {
         </Collapse>
       </section>
 
-      {pdfModel.open && (
+      {/* {pdfModel.open && (
         <EmptyModal
           open={pdfModel.open}
           onCancel={() => {
@@ -246,7 +245,7 @@ const Overview = () => {
             </div>
           </React.Fragment>
         </EmptyModal>
-      )}
+      )} */}
     </TabContent>
   );
 };

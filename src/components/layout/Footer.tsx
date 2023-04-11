@@ -7,28 +7,35 @@ const Footer = () => {
     <Layout.Footer
       style={{
         textAlign: "center",
-        padding: "0rem 4rem",
-        paddingBottom: "1rem",
+        padding: "0.7rem",
+        paddingBottom: "0.3rem",
       }}
     >
       <Row align="middle">
+        <Col span={24}>
+          <p
+            style={{ fontWeight: "bold", borderBottom: "1px solid lightgray" }}
+          >
+            To Learn More Contact
+          </p>
+        </Col>
         <Col span={12}>
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <p>To Learn More Contact: </p>
-            <div>
-              <p
-                style={{
-                  textAlign: "left",
-                }}
-              >
-                Manvendra Pratap Singh
-              </p>
-              <p style={{ fontSize: "12px", color: "#575757" }}>
-                Lead, Secretariat Regenerative Production Landscape
-                Collaborative
-              </p>
-            </div>
-          </div>
+          <p
+            style={{
+              textAlign: "left",
+            }}
+          >
+            Manvendra Pratap Singh <br />
+            <p
+              style={{
+                color: "gray",
+                fontSize: "0.8rem",
+                marginTop: "-0.5rem",
+              }}
+            >
+              Lead, Secretariat Regenerative Production Landscape Collaborative
+            </p>
+          </p>
         </Col>
         <Col span={6}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>

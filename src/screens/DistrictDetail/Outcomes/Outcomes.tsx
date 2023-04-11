@@ -194,7 +194,7 @@ const Outcomes = () => {
       <div className={styles.headerWrapper}>
         <DatePicker onChange={onChange} picker="year" />
         <Button shape="round" className={styles.downloadBtn}>
-          Downlaod
+          Download
         </Button>
       </div>
       <CommonTable columns={columns} data={data} />

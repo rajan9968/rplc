@@ -27,7 +27,7 @@ const CommonReports = () => {
   };
 
   const handleCardClick = (pdf: string) => {
-    if (pdf) window.open(pdf);
+    if (pdf) window.open(pdf, "_blank");
     else message.error("No Pdf attached!");
   };
 
