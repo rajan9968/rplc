@@ -13,7 +13,7 @@ const ImageTitleDescCard = ({
       <img src={imgUrl} alt="Photo" loading="lazy" />
       <div className={styles.imgTitleDescCardContent}>
         <h4>{title}</h4>
-        <p>{description}</p>
+        {/* <p>{description}</p> */}
       </div>
     </div>
   );

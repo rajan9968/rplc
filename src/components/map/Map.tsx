@@ -12,7 +12,7 @@ import { useAppDispatch } from "../../redux/store";
 import { EnvironmentFilled } from "@ant-design/icons";
 import MapTabs from "./MapTabs";
 
-export const center = { lat: 22.9388, lng: 70.7378 };
+export const center = { lat: 22.9388, lng: 68.4978 };
 
 export const westernMPDistricts: string[] = [
   "Alirajpur",
@@ -104,6 +104,7 @@ const Map = () => {
         zoomControl={false}
         attributionControl={false}
         scrollWheelZoom={false}
+        dragging={false}
       >
         <div
           style={{
