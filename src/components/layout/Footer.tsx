@@ -21,10 +21,11 @@ const Footer = () => {
                   textAlign: "left",
                 }}
               >
-                TManvendra Pratap Singh Lead
+                Manvendra Pratap Singh
               </p>
               <p style={{ fontSize: "12px", color: "#575757" }}>
-                Secretariat Regenerative Production Landscape Collaborative
+                Lead, Secretariat Regenerative Production Landscape
+                Collaborative
               </p>
             </div>
           </div>

@@ -96,9 +96,6 @@ const Map = () => {
         <EnvironmentFilled className={styles.locationIcon} />
         <h4>Madhya Pradesh</h4>
       </div>
-      <p className={styles.mapDescription}>
-        Regenerative Production Landscape Collaborative: People, Nature, Economy
-      </p>
       <MapTabs />
       <MapContainer
         style={{ height: "100%", width: "100vw" }}
@@ -113,7 +110,7 @@ const Map = () => {
             backgroundImage: `url(/woman.jpg)`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
-            opacity: "0.2",
+            opacity: "0.5",
             height: "calc(100vh - 64px)",
             paddingTop: "1rem",
           }}
