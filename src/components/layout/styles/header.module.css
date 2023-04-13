@@ -24,15 +24,12 @@
   font-size: 1rem;
 }
 
-.imgWrapper {
-  background-color: #fff;
-  margin: 0.5rem;
+.logoWrapper img {
   cursor: pointer;
   border-radius: 0.2rem;
-}
-
-.imgWrapper img {
-  width: 80px;
+  width: 70px;
+  margin: 0.5rem;
+  object-fit: cover;
 }
 
 .navWrapper {
