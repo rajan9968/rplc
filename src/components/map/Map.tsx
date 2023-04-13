@@ -12,7 +12,7 @@ import { useAppDispatch } from "../../redux/store";
 import { EnvironmentFilled } from "@ant-design/icons";
 import MapTabs from "./MapTabs";
 
-export const center = { lat: 22.9388, lng: 68.4978 };
+export const center = { lat: 23.9388, lng: 71.4978 };
 
 export const westernMPDistricts: string[] = [
   "Alirajpur",
@@ -108,7 +108,7 @@ const Map = () => {
       >
         <div
           style={{
-            backgroundImage: `url(/woman.jpg)`,
+            backgroundImage: `url(/WomanOnGrass1.png)`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
             opacity: "0.5",
