@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styles from "./styles/header.module.css";
-import logo from "../../assets/wireframe/logo.png";
+import logo from "../../assets/wireframe/WomanOnGrass.png";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -14,9 +14,7 @@ const Header = () => {
   return (
     <header className={styles.headerWrapper}>
       <div className={styles.logoWrapper}>
-        <div className={styles.imgWrapper} onClick={goToHome}>
-          <img src={logo} alt="mp" loading="lazy" />
-        </div>
+        <img src={logo} alt="mp" loading="lazy" onClick={goToHome} />
         <h4 onClick={goToHome}>
           Regenerative Production Landscape Collaborative: People, Nature,
           Economy

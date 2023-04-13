@@ -18,7 +18,7 @@ const Footer = () => {
           borderBottom: "1px solid lightgray",
         }}
       >
-        To Learn More Contact
+        Contact Us
       </p>
       <div
         style={{
@@ -37,7 +37,7 @@ const Footer = () => {
               marginTop: "-0.5rem",
             }}
           >
-            Lead, Secretariat Regenerative Production Landscape Collaborative
+            Lead, Secretariat, Regenerative Production Landscape Collaborative
           </p>
         </p>
         <div
