@@ -22,7 +22,7 @@ const rowSelection: TableRowSelection<OutputsTableDataTypes> = {
 
 const CommonTable: React.FC<CommonTableProps> = ({ columns, data }) => {
   return (
-    <Table columns={columns} rowSelection={rowSelection} dataSource={data} />
+    <Table columns={columns} rowSelection={rowSelection} dataSource={data} size="small" />
   );
 };
 

@@ -21,7 +21,7 @@ const Projects = () => {
   });
 
   const getProjects = async () => {
-    const clusterId = district.name === "Chhindwara" ? 3 : 2;
+    const clusterId = district.name === "Chindwara" ? 3 : 2;
     setProjects((prev) => ({ ...prev, loading: true }));
     try {
       const { data } = await axios.get(

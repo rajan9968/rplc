@@ -42324,7 +42324,7 @@ export const boundaries: GeoJSON.FeatureCollection<any> = {
         ]
       },
       "properties": {
-        "DISTRICT": "Chhindwara",
+        "DISTRICT": "Chindwara",
         "ST_NM": "Madhya Pradesh",
         "ST_CEN_CD": 23,
         "DT_CEN_CD": 38,

@@ -41,7 +41,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   });
 
   const getReports = async () => {
-    const clusterId = district.name === "Chhindwara" ? 3 : 2;
+    const clusterId = district.name === "Chindwara" ? 3 : 2;
     setReports((prev) => ({ ...prev, loading: true }));
     let url = `${GET_REPORTS}?limit=${limit.reports}`;
     if (source === "Reports") url += `&cluster_id=${clusterId}`;
