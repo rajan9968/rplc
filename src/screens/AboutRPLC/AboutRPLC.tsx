@@ -22,7 +22,7 @@ const AboutRPLC = () => {
         <h3>About RPLC</h3>
         <section className={styles.section1}>
           <div>
-            <p>
+            <p style={{ textAlign: "justify" }}>
               <span className={styles.rplcTxt}>
                 Regenerative Production Landscape Collaborative (RPLC){" "}
               </span>
@@ -51,7 +51,7 @@ const AboutRPLC = () => {
             icon={PlantIcon}
             text={
               <p>
-                Restoring and revitalizing <strong>soil helth</strong> and soil
+                Restoring and revitalizing <strong>soil health</strong> and soil
                 carbon content
               </p>
             }

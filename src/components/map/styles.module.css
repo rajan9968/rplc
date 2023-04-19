@@ -93,24 +93,21 @@
   position: absolute;
   left: 0;
   top: 350px;
+  padding-bottom: 2rem;
+}
+
+.overviewMapList {
+  margin-left: 2rem;
 }
 
 .overviewMapList li {
-  padding: 0.2rem 0;
   font-size: 0.8rem;
-}
-
-.overviewMapList li:before {
-  content: "\25C9"; /* FontAwesome Unicode */
-  display: inline-block;
-  width: 1rem;
 }
 
 .overviewMapListTitle {
   margin-top: 1rem;
   display: flex;
   align-items: center;
-  margin-bottom: 0.5rem;
 }
 
 .overviewMapListIcon {

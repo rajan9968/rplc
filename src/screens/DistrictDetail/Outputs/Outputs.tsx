@@ -1368,7 +1368,7 @@ const Outputs = () => {
       </div>
       <CommonTable
         columns={columns1}
-        data={district.name === "Chhindwara" ? data1 : data2}
+        data={district.name === "Chindwara" ? data1 : data2}
       />
     </TabContent>
   );

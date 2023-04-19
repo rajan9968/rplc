@@ -38,7 +38,7 @@ const Overview = () => {
 
   const getPartners = async () => {
     setPartners((prev) => ({ ...prev, loading: true }));
-    const clusterId = district.name === "Chhindwara" ? 3 : 2;
+    const clusterId = district.name === "Chindwara" ? 3 : 2;
     try {
       const { data } = await axios.get(
         `${GET_PARTNERS}?cluster_id=${clusterId}`
@@ -69,12 +69,12 @@ const Overview = () => {
   }, []);
 
   const districtContents =
-    district?.name === "Chhindwara"
-      ? "Chhindwara district located in the Satpura range of the Central Indian Highlands is spread over an area of 1,181,500 Hectares in the state of Madhya Pradesh. Overlapping an ecologically sensitive area, Chhindwara lies adjacent to some of country's oldest nature reserves which are strongholds of biodiversity and ecosystem services. Its forests and agriculture mosaics sustain some of the most excluded and marginal indigenous communities as well. The district is divided into 11 development blocks and the Chhindwara Compact focuses on three of these viz. Sausar, Pandhurna and Mohkhed. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation and WWF-India with other local partners and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem"
+    district?.name === "Chindwara"
+      ? "Chindwara district located in the Satpura range of the Central Indian Highlands is spread over an area of 1,181,500 Hectares in the state of Madhya Pradesh. Overlapping an ecologically sensitive area, Chindwara lies adjacent to some of country's oldest nature reserves which are strongholds of biodiversity and ecosystem services. Its forests and agriculture mosaics sustain some of the most excluded and marginal indigenous communities as well. The district is divided into 11 development blocks and the Chindwara Compact focuses on three of these viz. Sausar, Pandhurna and Mohkhed. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation and WWF-India with other local partners and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem"
       : "Western MP Compact comprises of eight districts namely Alirajpur, Barwani, Burhanpur, Dhar, Khandwa, Khargone, Ratlam and Jhabua. These districts are spread over an area of 4,402,700 Ha. and come into 5 distinct Agro-climactic zones. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation with local partners like ASA, AKRSPI and others, and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem.";
 
   const districtName =
-    district?.name === "Chhindwara" ? district.name : "Western MP";
+    district?.name === "Chindwara" ? district.name : "Western MP";
 
   return (
     <TabContent>

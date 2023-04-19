@@ -1,5 +1,5 @@
 .wrapper {
-  max-height: calc(100vh - 266px);
+  max-height: calc(100vh - 284px);
   overflow-y: auto;
   padding: 0 1rem;
 }

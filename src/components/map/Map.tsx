@@ -24,7 +24,7 @@ export const westernMPDistricts: string[] = [
   "Jhabua",
   "Ratlam",
 ];
-const blueDistricts = ["Chhindwara"];
+const blueDistricts = ["Chindwara"];
 
 const Map = () => {
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ const Map = () => {
   const [infoModel, setInfoModel] = useState<boolean>(false);
 
   const getDistrictDetails = async (name: string) => {
-    name = name === "Chhindwara" ? name : "Western MP";
+    name = name === "Chindwara" ? name : "Western MP";
     dispatch(fetchClusters({ name }));
   };
 
