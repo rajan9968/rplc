@@ -172,7 +172,7 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
             width: "100%",
             backgroundColor: "transparent",
             position: "static",
-            overflowY: 'auto',
+            // overflowY: 'auto',
           }}
           center={center}
           zoom={name === "Chindwara" ? 8 : 7}

@@ -131,7 +131,7 @@
   top: 4rem;
   z-index: 11;
   width: 25vw;
-  height: 55vh;
+  height: fit-content;
   overflow-x: hidden;
   overflow-y: auto;
   background-color: #ffffff7e;
