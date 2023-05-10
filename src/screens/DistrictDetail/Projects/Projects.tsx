@@ -47,9 +47,9 @@ const Projects = () => {
         <h4>Total 3 Projects</h4>
         <div className={styles.filtersWrapper}>
           <Input.Search placeholder="Search" onSearch={onSearch} />
-          <Button shape="round">
+          {/* <Button shape="round">
             Sort By <SortAscendingOutlined className={styles.btnIcon} />
-          </Button>
+          </Button> */}
         </div>
       </div>
       <section className={styles.mainSection}>

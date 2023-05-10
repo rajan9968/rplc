@@ -10,9 +10,9 @@ const HorizontalCard = ({ imgUrl, title, desc, date }: HorizontalCardProps) => {
       <div className={styles.horizontalCarContent}>
         <h4>{title}</h4>
         <p>{desc}</p>
-        <p className={styles.date}>
+        {/* <p className={styles.date}>
           {typeof date !== "string" ? moment(date).format("DD/MM/YYYY") : date}
-        </p>
+        </p> */}
       </div>
     </div>
   );
