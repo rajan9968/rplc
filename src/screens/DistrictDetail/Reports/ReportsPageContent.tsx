@@ -133,7 +133,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
         <div className={styles.successStoriesCardsBtnWrapper}>
           <Button
             onClick={() => handleShowMore("reports")}
-            disabled={reports.data?.length <= Number(reports.total)}
+            disabled={Number(reports.total) <= limit.reports}
           >
             Show more
           </Button>
@@ -164,7 +164,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
               <Button
                 onClick={() => handleShowMore("stories")}
                 disabled={
-                  successStories.data?.length <= (successStories?.total || 0)
+                  (successStories?.total || 0) <= limit.storeis
                 }
               >
                 Show more
