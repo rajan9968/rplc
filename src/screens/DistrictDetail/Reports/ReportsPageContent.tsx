@@ -164,7 +164,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
               <Button
                 onClick={() => handleShowMore("stories")}
                 disabled={
-                  (successStories?.total || 0) <= limit.storeis
+                  Number(successStories?.total || 0) <= limit.storeis
                 }
               >
                 Show more
