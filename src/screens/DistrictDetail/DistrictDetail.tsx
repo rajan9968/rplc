@@ -2,7 +2,7 @@ import React from "react";
 import { HomeOutlined } from "@ant-design/icons";
 import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 
@@ -17,10 +17,14 @@ const DitrictDetail = () => {
   return (
     <div className={styles.mainWrapper}>
       <div className={styles.breadcrumb}>
-        <Breadcrumb items={[
-          { title: <Link to="/"><HomeOutlined /></Link> },
-          { title: district.name === "Chindwara" ? district.name : "Western MP" },
-        ]} />
+        <Breadcrumb>
+          <Breadcrumb.Item href="/">
+            <HomeOutlined />
+          </Breadcrumb.Item>
+          <Breadcrumb.Item>
+            {district.name === "Chindwara" ? district.name : "Western MP"}
+          </Breadcrumb.Item>
+        </Breadcrumb>
       </div>
       {district.name ? (
         <Tabs

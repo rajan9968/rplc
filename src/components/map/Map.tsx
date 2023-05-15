@@ -105,7 +105,6 @@ const Map = () => {
         attributionControl={false}
         scrollWheelZoom={false}
         dragging={false}
-        doubleClickZoom={false}
       >
         <div
           style={{

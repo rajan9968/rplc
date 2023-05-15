@@ -8,9 +8,11 @@ import { PersistGate } from "redux-persist/integration/react";
 import "leaflet/dist/leaflet.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <Provider store={store}>
-    <PersistGate loading={<div>Loading</div>} persistor={persistor}>
-      <App />
-    </PersistGate>
-  </Provider>
+  <React.StrictMode>
+    <Provider store={store}>
+      <PersistGate loading={<div>Loading</div>} persistor={persistor}>
+        <App />
+      </PersistGate>
+    </Provider>
+  </React.StrictMode>
 );

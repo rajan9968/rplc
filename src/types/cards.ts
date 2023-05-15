@@ -21,7 +21,6 @@ export interface HorizontalCardProps {
   title: string;
   desc: string;
   date: Date | string;
-  link: string;
 }
 
 export interface UserCardProps {

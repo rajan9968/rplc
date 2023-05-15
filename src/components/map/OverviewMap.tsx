@@ -164,7 +164,6 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
     <div className={styles.overviewMap}>
       {center ? (
         <MapContainer
-          key={Math.random()}
           attributionControl={false}
           dragging={false}
           doubleClickZoom={false}
