@@ -60,6 +60,7 @@ const Projects = () => {
               imgUrl={project.image}
               title={project.title}
               desc={project.description}
+              link={project?.link}
               date={moment(project.created_at).format("DD-MM-YYYY")}
             />
           ))

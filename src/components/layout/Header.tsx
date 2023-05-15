@@ -26,10 +26,18 @@ const Header = () => {
         <ul>
           <li>
             <Link
+              to="/"
+              className={`${styles.link} ${location.pathname === "/" && styles.active
+                }`}
+            >
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link
               to="/about-rplc"
-              className={`${styles.link} ${
-                location.pathname === "/about-rplc" && styles.active
-              }`}
+              className={`${styles.link} ${location.pathname === "/about-rplc" && styles.active
+                }`}
             >
               About RPLC
             </Link>
@@ -37,9 +45,8 @@ const Header = () => {
           <li>
             <Link
               to="/common-reports"
-              className={`${styles.link} ${
-                location.pathname === "/common-reports" && styles.active
-              }`}
+              className={`${styles.link} ${location.pathname === "/common-reports" && styles.active
+                }`}
             >
               Resources
             </Link>
