@@ -28,7 +28,7 @@ const Footer = () => {
           padding: "0 1rem",
         }}
       >
-        <p style={{ flex: "1", textAlign: "left" }}>
+        <div style={{ flex: "1", textAlign: "left" }}>
           Manvendra Pratap Singh <br />
           <p
             style={{
@@ -39,7 +39,7 @@ const Footer = () => {
           >
             Lead, Secretariat, Regenerative Production Landscape Collaborative
           </p>
-        </p>
+        </div>
         <div
           style={{
             display: "flex",
