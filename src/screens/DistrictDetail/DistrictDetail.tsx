@@ -17,10 +17,14 @@ const DitrictDetail = () => {
   return (
     <div className={styles.mainWrapper}>
       <div className={styles.breadcrumb}>
-        <Breadcrumb items={[
-          { title: <Link to="/"><HomeOutlined /></Link> },
-          { title: district.name === "Chindwara" ? district.name : "Western MP" },
-        ]} />
+        <Breadcrumb>
+          <Breadcrumb.Item href="/">
+            <HomeOutlined />
+          </Breadcrumb.Item>
+          <Breadcrumb.Item>
+            {district.name === "Chindwara" ? district.name : "Western MP"}
+          </Breadcrumb.Item>
+        </Breadcrumb>
       </div>
       {district.name ? (
         <Tabs
