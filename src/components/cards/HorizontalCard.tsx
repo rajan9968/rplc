@@ -13,7 +13,7 @@ const HorizontalCard = ({ imgUrl, title, desc, date, link }: HorizontalCardProps
     <div className={styles.horizontalCardWrapper}>
       <img src={imgUrl} alt="Card image" loading="lazy" />
       <div className={styles.horizontalCarContent}>
-        <h4>{link ? createAncher() : title}</h4>
+        {link ? createAncher() : (<h4>{title}</h4>)}
         <p>{desc}</p>
         {/* <p className={styles.date}>
           {typeof date !== "string" ? moment(date).format("DD/MM/YYYY") : date}
