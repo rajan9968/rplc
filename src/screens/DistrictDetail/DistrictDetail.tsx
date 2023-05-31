@@ -38,6 +38,11 @@ const DitrictDetail = () => {
               children: <Outlet />,
             },
             {
+              label: `Projects`,
+              key: "projects",
+              children: <Outlet />,
+            },
+            {
               label: `Outputs`,
               key: "outputs",
               children: <Outlet />,
@@ -50,11 +55,6 @@ const DitrictDetail = () => {
             {
               label: `Reports`,
               key: "reports",
-              children: <Outlet />,
-            },
-            {
-              label: `Projects`,
-              key: "projects",
               children: <Outlet />,
             },
           ]}
