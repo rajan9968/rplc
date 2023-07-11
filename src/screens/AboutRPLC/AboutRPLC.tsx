@@ -34,8 +34,7 @@ const AboutRPLC = () => {
               is a local multi-stakeholder coalition in a sourcing region with
               an agreement to address sustainability challenges in a
               coordinated, timebound, and resource-committed manner. The main
-              stakeholders are the local government, local civil society
-              organisations, producer groups/cooperatives, and traders. Members
+              stakeholders are the government, private sector companies,civil society orgainsations, farmer producer groups/cooperatives. Members
               of a Compact work together to enhance the sustainability and
               productivity of land and secure community livelihoods in exchange
               for protection and regeneration of natural resources

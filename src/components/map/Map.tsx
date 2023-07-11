@@ -49,11 +49,12 @@ const Map = () => {
           : feature.properties.DISTRICT
       );
       layer.on({
-        // click: () => {
-        //   getDistrictDetails(feature.properties.DISTRICT);
-        //   dispatch(setName(feature.properties.DISTRICT));
-        //   setInfoModel(true);
-        // },
+        click: () => {
+          // getDistrictDetails(feature.properties.DISTRICT);
+          // setInfoModel(true);
+          dispatch(setName(feature.properties.DISTRICT));
+          navigate("/district-detail/overview");
+        },
 
         mouseover: () => {
           layer.openPopup();

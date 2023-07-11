@@ -6,7 +6,7 @@ import styles from "./styles.module.css";
 import { westernMPDistricts } from "./Map";
 import TitleListCard from "../cards/TitleListCard";
 
-let center = { lat: 20.8, lng: 76.7378 };
+let center = { lat: 20.473324, lng: 75.7378 };
 
 const dataOnMap: { title: string; list: string[] }[] = [
   {
@@ -42,7 +42,7 @@ const MapContent = ({ area }: { area: string }) => {
   return (
     <React.Fragment>
       {area === "Chindwara" ? (
-        <div className={styles.overviewMapFooter} style={{ top: "450px" }}>
+        <div className={styles.overviewMapFooter} style={{ top: "300px" }}>
           <h3 className={styles.overviewMapListTitle}>
             Production pillar targets:
           </h3>
@@ -158,7 +158,7 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
   };
 
   if (name === "Chindwara") {
-    center = { lat: 21.5388, lng: 78.7378 };
+    center = { lat: 21.100163, lng: 78.938202 };
   }
   return (
     <div className={styles.overviewMap}>
@@ -169,7 +169,7 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
           dragging={false}
           doubleClickZoom={false}
           style={{
-            height: `${name === "Chindwara" ? "850px" : "680px"}`,
+            height: `${name === "Chindwara" ? "700px" : "680px"}`,
             width: "100%",
             backgroundColor: "transparent",
             position: "static",

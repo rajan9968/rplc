@@ -70,7 +70,7 @@ const Overview = () => {
 
   const districtContents =
     district?.name === "Chindwara"
-      ? "Chindwara district located in the Satpura range of the Central Indian Highlands is spread over an area of 1,181,500 Hectares in the state of Madhya Pradesh. Overlapping an ecologically sensitive area, Chindwara lies adjacent to some of country's oldest nature reserves which are strongholds of biodiversity and ecosystem services. Its forests and agriculture mosaics sustain some of the most excluded and marginal indigenous communities as well. The district is divided into 11 development blocks and the Chindwara Compact focuses on three of these viz. Sausar, Pandhurna and Mohkhed. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation and WWF-India with other local partners and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem"
+      ? "Chhindwara district located in the Satpura range of the Central Indian Highlands is spread over an area of 1,181,500 Hectares in the state of Madhya Pradesh. Overlapping an ecologically sensitive area, Chhindwara lies adjacent to some of country's oldest nature reserves which are strongholds of biodiversity and ecosystem services. Its forests and agriculture mosaics sustain some of the most excluded and marginal indigenous communities as well. The district is divided into 11 development blocks and the Chhindwara Compact focuses on three of these viz. Sausar, Pandhurna and Mohkhed. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation and WWF-India with other local partners and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem"
       : "Western MP Compact comprises of eight districts namely Alirajpur, Barwani, Burhanpur, Dhar, Khandwa, Khargone, Ratlam and Jhabua. These districts are spread over an area of 4,402,700 Ha. and come into 5 distinct Agro-climactic zones. The Compact builds on the legacy work on cotton value chains initiated by Laudes Foundation with local partners like ASA, AKRSPI and others, and aims to develop a Landscape approach. This approach aims to catalyse a transition towards a year-round and cross commodity engagement to build a business case for inclusion of smallholders in service delivery and sourcing via a self-sustaining ecosystem.";
 
   const districtName =
@@ -90,9 +90,8 @@ const Overview = () => {
             <ModelContent
               icon={<AreaChartOutlined className={styles.icon} />}
               txt="Area(s):"
-              title={`${
-                Number(district.clusterData?.area)?.toLocaleString() || "0"
-              } Ha.`}
+              title={`${Number(district.clusterData?.area)?.toLocaleString() || "0"
+                } Ha.`}
             />
             <ModelContent
               icon={<UsergroupAddOutlined className={styles.icon} />}
@@ -115,16 +114,14 @@ const Overview = () => {
                 />
               }
               txt="Cropland:"
-              title={`${
-                Number(district.clusterData?.coffee)?.toLocaleString() || "0"
-              } Ha.`}
+              title={`${Number(district.clusterData?.coffee)?.toLocaleString() || "0"
+                } Ha.`}
             />
             <ModelContent
               icon={<FireOutlined className={styles.icon} />}
               txt="Forest:"
-              title={`${
-                Number(district.clusterData?.forest)?.toLocaleString() || "0"
-              } Ha.`}
+              title={`${Number(district.clusterData?.forest)?.toLocaleString() || "0"
+                } Ha.`}
             />
             <Divider />
             <ModelContent
@@ -161,6 +158,18 @@ const Overview = () => {
           <OverviewMap name={district.name} />
         </div>
       </section>
+      {district.name === "Chindwara" && <section className={styles.multistakeholderSection}>
+        <Collapse
+          expandIconPosition="end"
+          style={{ fontWeight: "bold", fontSize: "1rem", marginTop: "2rem" }}
+        >
+          <Collapse.Panel header="Sorcing Area in Chhindawara" key="1">
+            <div style={{ width: "100%", fontWeight: "normal" }}>
+              <p>SourceUp is a platform that links agri-commodity companies with multi-stakeholder initiatives in producing regions. Read about Chhindwara sourcing area details and our commodities that include cotton, maize, onions, oranges, potatoes, and wheat. <br />For more details click here: <a href="https://sourceup.org/compacts/chhindwara/commodities" target="blank">https://sourceup.org/compacts/chhindwara/commodities</a></p>
+            </div>
+          </Collapse.Panel>
+        </Collapse>
+      </section>}
       <section className={styles.multistakeholderSection}>
         <Collapse
           expandIconPosition="end"

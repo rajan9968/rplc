@@ -1,6 +1,6 @@
 import React from "react";
-import { Col, Layout, Row } from "antd";
-import { MailOutlined, PhoneOutlined } from "@ant-design/icons";
+import { Layout } from "antd";
+import { MailOutlined, LinkedinOutlined } from "@ant-design/icons";
 
 const Footer = () => {
   return (
@@ -28,30 +28,6 @@ const Footer = () => {
           padding: "0 1rem",
         }}
       >
-        <div style={{ flex: "1", textAlign: "left" }}>
-          Manvendra Pratap Singh <br />
-          <p
-            style={{
-              color: "gray",
-              fontSize: "0.8rem",
-              marginTop: "-0.5rem",
-            }}
-          >
-            Lead, Secretariat, Regenerative Production Landscape Collaborative
-          </p>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            flex: "1",
-            justifyContent: "center",
-          }}
-        >
-          <PhoneOutlined style={{ fontSize: "20px" }} />
-          <p style={{ fontSize: "14px" }}>+91 9755596914</p>
-        </div>
         <div
           style={{
             display: "flex",
@@ -63,10 +39,28 @@ const Footer = () => {
         >
           <MailOutlined style={{ fontSize: "20px" }} />
           <a
-            href="mailto:manvendrasingh@idhtrade.org"
+            href="mailto: secretariat@rplcollaborative.org"
             style={{ fontSize: "14px" }}
           >
-            manvendrasingh@idhtrade.org
+            secretariat@rplcollaborative.org
+          </a>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            flex: "1",
+            justifyContent: "center",
+          }}
+        >
+          <LinkedinOutlined style={{ fontSize: "20px" }} />
+          <a
+            target={"blank"}
+            href="https://www.linkedin.com/company/regenerative-production-landscape-collaborative/?viewAsMember=true"
+            style={{ fontSize: "14px" }}
+          >
+            Get more updates
           </a>
         </div>
       </div>
