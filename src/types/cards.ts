@@ -34,3 +34,7 @@ export interface BrochureCardProps {
   name: string;
   onClick: () => void;
 }
+export interface ImagePreviewCardProps {
+  url: string;
+  title?: string;
+}

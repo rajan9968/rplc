@@ -7,7 +7,7 @@ import Footer from "./Footer";
 
 const MainLayout = () => {
   return (
-    <Layout style={{ maxHeight: "100vh" }}>
+    <Layout style={{ maxHeight: "100vh", minHeight: "100vh" }}>
       <Header />
       <Layout className={styles.siteLayout}>
         <Layout.Content>

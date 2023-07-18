@@ -25,7 +25,7 @@ const Footer = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 1rem",
+          padding: "0.5rem 1rem",
         }}
       >
         <div
