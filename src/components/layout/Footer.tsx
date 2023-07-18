@@ -1,6 +1,6 @@
 import React from "react";
 import { Layout } from "antd";
-import { MailOutlined, LinkedinOutlined } from "@ant-design/icons";
+import { MailOutlined, LinkedinFilled } from "@ant-design/icons";
 
 const Footer = () => {
   return (
@@ -54,13 +54,13 @@ const Footer = () => {
             justifyContent: "center",
           }}
         >
-          <LinkedinOutlined style={{ fontSize: "20px" }} />
+          <LinkedinFilled style={{ fontSize: "20px", color: "#0A66C2" }} />
           <a
             target={"blank"}
             href="https://www.linkedin.com/company/regenerative-production-landscape-collaborative/?viewAsMember=true"
             style={{ fontSize: "14px" }}
           >
-            Get more updates
+            Follow us on LinkedIn
           </a>
         </div>
       </div>
