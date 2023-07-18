@@ -18,6 +18,19 @@ import axios from "axios";
 import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
 import { RootState, useAppSelector } from "../../../redux/store";
 import RequestLoader from "../../../components/loader/RequestLoader";
+import ImagePreviewCard from "../../../components/cards/ImagePreviewCard";
+import agriIrritation from '../../../assets/wireframe/chhindwaraReportImages/Agri_irrigation_Map.jpg';
+import forestArea from '../../../assets/wireframe/chhindwaraReportImages/Forest_areas_Map.jpg';
+import lulcMap from '../../../assets/wireframe/chhindwaraReportImages/LULC_Map.jpg';
+import soilTypeMap from '../../../assets/wireframe/chhindwaraReportImages/Soil-Type_Map.jpg';
+import streamMap from '../../../assets/wireframe/chhindwaraReportImages/Streams_Map.jpg';
+import villageNap from '../../../assets/wireframe/chhindwaraReportImages/Villages Map.jpg';
+
+
+const chhindwaraImageList: string[] = [
+  agriIrritation, forestArea, lulcMap,
+  soilTypeMap, streamMap, villageNap
+]
 
 const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
   const district: any = useAppSelector((state: RootState) => state.district);
@@ -133,12 +146,34 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
         <div className={styles.successStoriesCardsBtnWrapper}>
           <Button
             onClick={() => handleShowMore("reports")}
-            disabled={Number(reports.total) <= limit.reports}
+            disabled={Number(reports.total) <= Number(limit.reports)}
           >
             Show more
           </Button>
         </div>
       ) : null}
+      {district.name === "Chindwara" && (
+        <>
+          <section className={styles.cardsSection}>
+            <div className={styles.titleWrapper}>
+              <h4>GIS mapping of a sample watershed</h4>
+
+            </div>
+
+
+
+          </section>
+          <section className={styles.cardsSection}>
+            {chhindwaraImageList.map((image: string, index: number) => (
+              <ImagePreviewCard
+                key={index}
+                url={image}
+              />
+            ))}
+          </section>
+        </>
+      )}
+
       {source === "Resources" && (
         <section className={styles.successStories}>
           <h3 className={styles.sectionHeading}>Success Stories</h3>
@@ -164,7 +199,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
               <Button
                 onClick={() => handleShowMore("stories")}
                 disabled={
-                  Number(successStories?.total || 0) <= limit.storeis
+                  Number(successStories?.total || 0) <= Number(limit.storeis)
                 }
               >
                 Show more
