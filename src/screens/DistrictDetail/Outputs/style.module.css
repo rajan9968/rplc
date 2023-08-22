@@ -1,6 +1,6 @@
 .headerWrapper {
   display: flex;
-  justify-content: space-between;
+  justify-content: end;
   margin-bottom: 2rem;
 }
 
@@ -9,6 +9,6 @@
   color: #fff;
 }
 
-.downloadBtn:hover{
-    color: #fff !important;
+.downloadBtn:hover {
+  color: #fff !important;
 }
