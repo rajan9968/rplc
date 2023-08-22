@@ -9,3 +9,5 @@ export const GET_PROJECTS = `${BASE_URL}web/api/master/project`;
 export const GET_BROCHURE = `${BASE_URL}web/api/master/brochure`;
 export const GET_PARTNERS = `${BASE_URL}web/api/master/partner`;
 export const GET_ST3_URL = `${BASE_URL}web/api/getS3Url`;
+export const GET_OUTCOMES = `${BASE_URL}web/api/master/indicator`;
+export const GET_OUTPUTS = `${BASE_URL}web/api/master/sub-indicator`;
