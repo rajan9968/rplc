@@ -12,28 +12,30 @@ const dataOnMap: { title: string; list: string[] }[] = [
   {
     title: "Production pillar targets:",
     list: [
-      "Increase sustainable cropping intensity to at least XX% in the landscape",
-      "Increase the yield of focussed crops grown in the landscape by XX%",
-      "Decrease the fallow land areas and converting them to productive land by X%",
+      "Increase sustainable cropping intensity to at least 160% in the landscape by 2027",
+      "Increase the yield of focussed crops grown in the landscape by 10-25%",
+      "Decrease fallow land areas by 5% by converting them to productive land",
+      "Reducing upland Wheat/paddy area by 20% in the landscape and replacing them with tree-based and less water intensive native crops (oil-seeds, millets, pulses)",
+      "Increase adoption rate of agro forestry-based land use management practices to 30%"
     ],
   },
   {
     title: "Protection pillar targets:",
     list: [
-      "Increase the nutrient availability and use efficiency of key nutrients in the soil by XX%",
-      "Increase the Soil Organic Carbon (SOC) to X % in the landscape",
-      "Increase the Water Use Efficiency (WUE) of major crops in the landscape by XX%",
-      "Reduce the Greenhouse Gas (GHG) Emissions from agricultural production by XX%",
-      "Increase adoption rate of agro-forestry based land use management practices to XX%",
-      "Increase adoption rate of regenerative and sustainable production practices to XX%",
-      "Reduce crop residue or straw burning incidences by farmers in the landscape by XX%",
+      "Increase the nutrient availability and use efficiency of key nutrients in the soil by 25%",
+      "Increase the Soil Organic Carbon (SOC) to 0.1 % in the landscape.",
+      "Ensuring that there is no net increase in emissions from agricultural production by 2030.",
+      "Reduce crop residue or straw burning incidences by farmers in the landscape by 50%.",
+      "Maximise days generated under MGNREGA programme of Government of India towards Integrated Natural Resource Management (including restoration of common lands, and uplands)"
     ],
   },
   {
     title: "Inclusion pillar targets:",
     list: [
-      "Increase in the net income of Households in the landscape by XX% through enhancing farming profitability and crop diversification.",
-      "Establishing and supporting women led bio-inputs commercial production, nature-based solutions’ manufacturing units, quality seedlings supply, marketing and service delivery facilities in the landscape",
+      "Increase in the net income of Households in the landscape by 50% through enhancing farming profitability and crop diversification.",
+      "Establishing and supporting gender intentional enterprises (bio-resource centres, nurseries, seed banks, farmer collectives, processing units) that support a regenerative landscape.",
+      "Develop and submit a robust Gram Panchayat Development Plan (GPDP) to Administrative Blocks covering at least 50% of the intervened villages.",
+      "Integrate voice of women and other marginalised communities into village councils and their developmental plans. "
     ],
   },
 ];

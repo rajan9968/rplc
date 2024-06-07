@@ -92,11 +92,11 @@ const Outputs = () => {
       dataIndex: "total_progress",
       key: "total_progress",
     },
-    {
-      title: "Total KPI's Target",
-      dataIndex: "total_target",
-      key: "total_target",
-    },
+    // {
+    //   title: "Total KPI's Target",
+    //   dataIndex: "total_target",
+    //   key: "total_target",
+    // },
   ]);
   const [data, setData] = useState<OutputsTableDataTypes[]>()
 
