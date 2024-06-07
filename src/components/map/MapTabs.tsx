@@ -39,14 +39,14 @@ const MapTabs = () => {
         items={[
           {
             key: "western",
-            label: "Western MP",
+            label: "Western MP Compact",
             children: (
               <MapModalContents onOk={() => handleRedirect("western")} />
             ),
           },
           {
             key: "Chindwara",
-            label: "Chindwara",
+            label: "Chhindwara Compact",
             children: (
               <MapModalContents onOk={() => handleRedirect("Chindwara")} />
             ),
