@@ -171,7 +171,7 @@ const OverviewMap = ({ name }: OverviewMapProps) => {
           dragging={false}
           doubleClickZoom={false}
           style={{
-            height: `${name === "Chindwara" ? "700px" : "680px"}`,
+            height: `${name === "Chindwara" ? "700px" : "800px"}`,
             width: "100%",
             backgroundColor: "transparent",
             position: "static",
