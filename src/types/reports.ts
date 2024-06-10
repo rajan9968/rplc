@@ -7,3 +7,7 @@ export interface ResponseDataType {
   data: any;
   total?: number;
 }
+export interface ReportFilterType {
+  year: string | null;
+  name: string;
+}
