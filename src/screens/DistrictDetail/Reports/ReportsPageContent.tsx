@@ -26,7 +26,6 @@ import lulcMap from '../../../assets/wireframe/chhindwaraReportImages/LULC_Map.j
 import soilTypeMap from '../../../assets/wireframe/chhindwaraReportImages/Soil-Type_Map.jpg';
 import streamMap from '../../../assets/wireframe/chhindwaraReportImages/Streams_Map.jpg';
 import villageNap from '../../../assets/wireframe/chhindwaraReportImages/Villages Map.jpg';
-import dayjs from "dayjs";
 
 const chhindwaraImageList: string[] = [
   agriIrritation, forestArea, lulcMap,
