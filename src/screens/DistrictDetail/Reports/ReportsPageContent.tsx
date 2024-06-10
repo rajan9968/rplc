@@ -11,6 +11,7 @@ import styles from "./style.module.css";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
 import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
 import {
+  ReportFilterType,
   ReportsPageContentProps,
   ResponseDataType,
 } from "../../../types/reports";
@@ -25,7 +26,6 @@ import lulcMap from '../../../assets/wireframe/chhindwaraReportImages/LULC_Map.j
 import soilTypeMap from '../../../assets/wireframe/chhindwaraReportImages/Soil-Type_Map.jpg';
 import streamMap from '../../../assets/wireframe/chhindwaraReportImages/Streams_Map.jpg';
 import villageNap from '../../../assets/wireframe/chhindwaraReportImages/Villages Map.jpg';
-
 
 const chhindwaraImageList: string[] = [
   agriIrritation, forestArea, lulcMap,
@@ -52,12 +52,16 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
     data: null,
     total: 0,
   });
+  const [filter, setFilter] = useState<ReportFilterType>({ year: null, name: "" });
 
   const getReports = async () => {
     const clusterId = district.name === "Chindwara" ? 3 : 2;
     setReports((prev) => ({ ...prev, loading: true }));
     let url = `${GET_REPORTS}?limit=${limit.reports}`;
     if (source === "Reports") url += `&cluster_id=${clusterId}`;
+    Object.entries(filter).forEach((elem: [string, string]) => {
+      if (elem[1]?.length) url += `&${elem[0]}=${elem[1]}`;
+    })
     try {
       const { data } = await axios.get(url);
       setReports((prev) => ({ ...prev, data: data.data, total: data.total }));
@@ -86,10 +90,8 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
     }
   };
 
-  const onSearch = (value: string) => console.log(value);
-  const onChange: DatePickerProps["onChange"] = (date, dateString) => {
-    console.log(date, dateString);
-  };
+  const onSearch = (value: string) => setFilter({ ...filter, name: value });
+  const onChange: DatePickerProps["onChange"] = (_, dateString) => setFilter((prev) => ({ ...prev, year: dateString }));
 
   const handleCardClick = (pdf: string) => {
     if (!pdf) return message.error("No pdf found!");
@@ -105,7 +107,7 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
 
   useEffect(() => {
     getReports();
-  }, [limit.reports]);
+  }, [limit.reports, filter]);
 
   useEffect(() => {
     source === "Resources" && getSuccessStories();
@@ -116,11 +118,12 @@ const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
       <div className={styles.titleWrapper}>
         <h4>Total {reports.total || 0} Reports</h4>
         <div className={styles.filtersWrapper}>
-          <Input.Search placeholder="Search" onSearch={onSearch} />
+          <Input.Search placeholder="Search" onSearch={onSearch} allowClear />
           <DatePicker
             onChange={onChange}
             style={{ width: "250px" }}
             picker="year"
+            allowClear
           />
         </div>
       </div>
