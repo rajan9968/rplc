@@ -12,7 +12,7 @@ const MapTabs = () => {
   const navigate = useNavigate();
   const district: any = useAppSelector((state: RootState) => state.district);
 
-  const [tabValue, setTabValue] = useState<string>("Chindwara");
+  const [tabValue, setTabValue] = useState<string>("western");
 
   const getDistrictDetails = async (name: string) => {
     name = name === "Chindwara" ? name : "Western MP";
@@ -25,7 +25,7 @@ const MapTabs = () => {
   };
 
   useEffect(() => {
-    dispatch(fetchClusters({ name: "Chindwara" }));
+    dispatch(fetchClusters({ name: "Western MP" }));
   }, []);
 
   useEffect(() => {
