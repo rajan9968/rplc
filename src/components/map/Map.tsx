@@ -46,7 +46,8 @@ const Map = () => {
       layer.bindPopup(
         westernMPDistricts.includes(feature.properties.DISTRICT)
           ? "Western MP"
-          : feature.properties.DISTRICT
+          : feature.properties.DISTRICT === "Chindwara" ? "Chhindwara"
+            : feature.properties.DISTRICT
       );
       layer.on({
         click: () => {
