@@ -13,7 +13,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  margin: 2rem 0;
+  padding: 1rem 0;
 }
 
 .successStories {
@@ -34,11 +34,15 @@
   justify-content: center;
 }
 
-.successStoriesCardsBtnWrapper button{
+.successStoriesCardsBtnWrapper button {
   background-color: var(--primary-dark);
   color: #fff;
 }
 
-.successStoriesCardsBtnWrapper button:hover{
+.successStoriesCardsBtnWrapper button:hover {
   color: #fff !important;
+}
+
+.sectionHeading {
+  text-align: center;
 }

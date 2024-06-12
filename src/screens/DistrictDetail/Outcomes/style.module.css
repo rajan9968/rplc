@@ -1,0 +1,14 @@
+.headerWrapper {
+  display: flex;
+  justify-content: end;
+  margin-bottom: 2rem;
+}
+
+.downloadBtn {
+  background-color: var(--primary-blue);
+  color: #fff;
+}
+
+.downloadBtn:hover {
+  color: #fff !important;
+}

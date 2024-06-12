@@ -15,7 +15,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "rootDir": "src"
+    "useUnknownInCatchVariables": false
   },
   "include": ["src"],
   "references": [{ "path": "./tsconfig.node.json" }]

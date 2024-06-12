@@ -13,6 +13,7 @@ export interface TextOverlayCardProps {
   title: string;
   description: string;
   list?: string[];
+  onClick: () => void;
 }
 
 export interface HorizontalCardProps {
@@ -20,6 +21,7 @@ export interface HorizontalCardProps {
   title: string;
   desc: string;
   date: Date | string;
+  link: string;
 }
 
 export interface UserCardProps {
@@ -30,4 +32,9 @@ export interface UserCardProps {
 export interface BrochureCardProps {
   imgUrl: string;
   name: string;
+  onClick: () => void;
+}
+export interface ImagePreviewCardProps {
+  url: string;
+  title?: string;
 }

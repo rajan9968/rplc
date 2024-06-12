@@ -1,16 +1,31 @@
 .mapWrapper {
-  height: calc(100vh - 64px);
+  height: calc(100vh - 128px);
+  position: relative;
+  overflow: hidden;
 }
 
 .mapTitle {
   background-color: white;
   width: fit-content;
   display: flex;
+  top: 10px;
+  left: 3rem;
   align-items: center;
-  margin-left: 2rem;
-  margin-top: 1rem;
+  position: absolute;
+  z-index: 10;
   box-shadow: 1px 1px 10px -5px black;
   padding-right: 1rem;
+  padding: 0.5rem;
+}
+
+.mapDescription {
+  position: absolute;
+  bottom: 10px;
+  z-index: 10;
+  left: 50%;
+  color: var(--primary-dark);
+  font-size: 1rem;
+  transform: translateX(-50%);
 }
 
 .mapTitle img {
@@ -18,8 +33,14 @@
   margin-right: 0.5rem;
 }
 
+.locationIcon {
+  font-size: 26px;
+  color: var(--primary-dark);
+  margin-right: 0.3rem;
+}
+
 .modalContent {
-  margin: .8rem 0;
+  margin: 0.2rem 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   max-height: 70vh;
@@ -60,7 +81,7 @@
 }
 
 .overviewMap {
-  min-height: calc(100vh - 200px);
+  /* height: calc(100vh - 200px); */
   padding: 1rem;
 }
 
@@ -69,25 +90,24 @@
 }
 
 .overviewMapFooter {
-  margin-top: 400px;
+  position: absolute;
+  left: 0;
+  top: 350px;
+  padding-bottom: 2rem;
+}
+
+.overviewMapList {
+  margin-left: 2rem;
 }
 
 .overviewMapList li {
-  padding: 0.2rem 0;
   font-size: 0.8rem;
-}
-
-.overviewMapList li:before {
-  content: "\25C9"; /* FontAwesome Unicode */
-  display: inline-block;
-  width: 1rem;
 }
 
 .overviewMapListTitle {
   margin-top: 1rem;
   display: flex;
   align-items: center;
-  margin-bottom: 0.5rem;
 }
 
 .overviewMapListIcon {
@@ -103,4 +123,18 @@
 
 .mapInfoContainer {
   margin-top: 2rem;
+}
+
+.mapTabsWrapper {
+  position: absolute;
+  left: 3rem;
+  top: 4rem;
+  z-index: 11;
+  width: 25vw;
+  height: fit-content;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #ffffff7e;
+  padding: 1rem;
+  border-radius: 1rem;
 }

@@ -1,3 +1,13 @@
 export interface ReportsPageContentProps {
-  setShowDetail: React.Dispatch<React.SetStateAction<boolean>>;
+  source: "Resources" | "Reports";
+}
+
+export interface ResponseDataType {
+  loading: boolean;
+  data: any;
+  total?: number;
+}
+export interface ReportFilterType {
+  year: string | null;
+  name: string;
 }

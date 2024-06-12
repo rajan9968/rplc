@@ -9,6 +9,18 @@
   color: var(--primary-blue);
 }
 
-.mainSection{
-    margin-top: 1rem;
+.mainSection {
+  padding: 1rem 0;
+}
+
+.shoMoreBtnWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.shoMoreBtnWrapper button {
+  background-color: var(--primary-dark);
+  color: #fff;
 }

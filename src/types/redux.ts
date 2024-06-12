@@ -1,22 +1,12 @@
+import { ClusterApiResponseType } from "./api";
 
-export interface IStatuses {
-  IDLE: "idle";
-  ERROR: "error";
-  LOADING: "loading";
+export interface DistrictState {
+  name: string;
+  clusterData: ClusterApiResponseType | null;
 }
 
-export type Status = "idle" | "error" | "loading";
-
-export interface ProductState {
-  count: number;
-  status: Status;
-}
-
-export interface IFetchProductsProps {
+export interface FetchClustersProps {
+  name?: string;
   limit?: number;
-  page?: number;
-  price_gt?: number;
-  price_lt?: number;
-  category?: string;
-  keyword?: string;
+  skip?: number;
 }

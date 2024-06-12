@@ -2,16 +2,17 @@ import React from "react";
 import { HomeOutlined } from "@ant-design/icons";
 import { Breadcrumb, Tabs } from "antd";
 import styles from "./style.module.css";
-import Overview from "./Overview";
-import Outputs from "./Outputs";
-import Reports from "./Reports";
-import Projects from "./Projects";
-import { useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const DitrictDetail = () => {
+  const navigate = useNavigate();
   const location = useLocation();
+  const pathName = location.pathname.split("/");
+  const district: any = useSelector((state: RootState) => state.district);
   const handleTabChange = (key: string) => {
-    console.log(key);
+    navigate(`${key}`);
   };
   return (
     <div className={styles.mainWrapper}>
@@ -20,38 +21,41 @@ const DitrictDetail = () => {
           <Breadcrumb.Item href="/">
             <HomeOutlined />
           </Breadcrumb.Item>
-          <Breadcrumb.Item>Chindwara</Breadcrumb.Item>
+          <Breadcrumb.Item>
+            {district.name === "Chindwara" ? "Chhindwara Compact" : "Western MP Compact"}
+          </Breadcrumb.Item>
         </Breadcrumb>
       </div>
-      {location.state ? (
+      {district.name ? (
         <Tabs
-          defaultActiveKey="1"
+          defaultActiveKey="overview"
+          activeKey={pathName[pathName.length - 1]}
           onChange={handleTabChange}
           items={[
             {
               label: `Overview`,
-              key: "1",
-              children: <Overview />,
-            },
-            {
-              label: `Outputs`,
-              key: "2",
-              children: <Outputs />,
-            },
-            {
-              label: `Outcomes`,
-              key: "3",
-              children: <Outputs />,
-            },
-            {
-              label: `Reports`,
-              key: "4",
-              children: <Reports />,
+              key: "overview",
+              children: <Outlet />,
             },
             {
               label: `Projects`,
-              key: "5",
-              children: <Projects />,
+              key: "projects",
+              children: <Outlet />,
+            },
+            {
+              label: `Outputs`,
+              key: "outputs",
+              children: <Outlet />,
+            },
+            {
+              label: `Outcomes`,
+              key: "outcomes",
+              children: <Outlet />,
+            },
+            {
+              label: `Reports`,
+              key: "reports",
+              children: <Outlet />,
             },
           ]}
         />

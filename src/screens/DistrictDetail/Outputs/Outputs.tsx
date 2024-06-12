@@ -1,23 +1,180 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button, DatePicker, DatePickerProps } from "antd";
 import styles from "./style.module.css";
 import CommonTable from "../../../components/tables/CommonTable";
 import TabContent from "../../../components/TabContent/TabContent";
+import { OutputsTableDataTypes } from "../../../types/table";
+import { ColumnsType } from "antd/es/table";
+import { RootState, useAppSelector } from "../../../redux/store";
+import { ResponseDataType } from "../../../types/reports";
+import axios from "axios";
+import { GET_INDICATOR_CSV, GET_OUTPUTS } from "../../../utils/endpoints";
+import { downloadCSV } from "../../../utils/helpers";
+
+const getKeys = (elem: any) => {
+  return {
+    key: Math.random(),
+    indicator: elem.name,
+    unit: elem.unit,
+    annual_progress: elem.annual_progress,
+    total_progress: elem.total_progress,
+    total_target: elem.total_target,
+    quarter_1: elem.quarter_1,
+    quarter_2: elem.quarter_2,
+    quarter_3: elem.quarter_3,
+    quarter_4: elem.quarter_4,
+  }
+}
+
 
 const Outputs = () => {
+  const district: any = useAppSelector((state: RootState) => state.district);
+
+  const [outputYear, setOutputYear] = useState<string | number>(() => new Date().getFullYear());
+  const [output, setOutput] = useState<ResponseDataType>({
+    loading: false,
+    data: []
+  });
+
+  const [columns] = useState<ColumnsType<OutputsTableDataTypes>>([
+    {
+      title: "S.No",
+      dataIndex: "serialNo",
+      key: "serialno",
+      width: 100
+    },
+    {
+      title: "Indicator",
+      dataIndex: "indicator",
+      key: "indicator",
+    },
+    {
+      title: "Unit",
+      dataIndex: "unit",
+      key: "unit",
+      width: 100,
+    },
+    {
+      title: `Progress ${outputYear}`,
+      children: [
+        {
+          title: "Q1",
+          dataIndex: "quarter_1",
+          key: "quarter_1",
+          width: 100,
+        },
+        {
+          title: "Q2",
+          dataIndex: "quarter_2",
+          key: "quarter_2",
+          width: 100,
+        },
+        {
+          title: "Q3",
+          dataIndex: "quarter_3",
+          key: "quarter_3",
+          width: 100,
+        },
+        {
+          title: "Q4",
+          dataIndex: "quarter_4",
+          key: "quarter_4",
+          width: 100,
+        },
+      ],
+    },
+    {
+      title: "Annual Progress",
+      dataIndex: "annual_progress",
+      key: "annual_progress",
+    },
+    {
+      title: "Total Progress (Previous year + current year)",
+      dataIndex: "total_progress",
+      key: "total_progress",
+    },
+    // {
+    //   title: "Total KPI's Target",
+    //   dataIndex: "total_target",
+    //   key: "total_target",
+    // },
+  ]);
+  const [data, setData] = useState<OutputsTableDataTypes[]>()
+
   const onChange: DatePickerProps["onChange"] = (date, dateString) => {
-    console.log(date, dateString);
+    setOutputYear(dateString);
   };
+
+  const getOutput = async () => {
+    setOutput(prev => ({ ...prev, loading: true }));
+    const clusterId = district.name === "Chindwara" ? "3" : "2";
+    try {
+      const { data } = await axios.get(`${GET_OUTPUTS}?clusterId=${clusterId}&types=2`);
+      setOutput(prev => ({ ...prev, data: data?.data }));
+    } catch (error) {
+      throw (error);
+    } finally {
+      setOutput(prev => ({ ...prev, loading: false }));
+    }
+  }
+  const downloadCsv = async () => {
+    const clusterId = district.name === "Chindwara" ? "3" : "2";
+    const filename = (district.name === "Chindwara" ? "Chhindwara" : "Western MP") + " Output";
+    try {
+      const { data } = await axios.get(GET_INDICATOR_CSV + `?clusterId=${clusterId}&types=2`);
+      downloadCSV(data, filename);
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    getOutput();
+  }, []);
+
+  useEffect(() => {
+    if (output?.data?.length > 0) {
+
+      const createChildren = (item: any, index: number) => {
+        const childsArray = item.map((children: any, i: number) => {
+          if ("subIndicators" in children) {
+            return {
+              ...getKeys(children),
+              serialNo: `${index}.${i + 1}`,
+              ...("subIndicators" in children) && { children: createChildren(children.subIndicators, parseInt(`${index}.${i + 1}`)) }
+            };
+          } else return {
+            ...getKeys(children),
+            serialNo: `${index}.${i + 1}`,
+          }
+        });
+        return childsArray;
+      }
+
+      const finalDataArray: OutputsTableDataTypes[] = output.data.map((elem: any, index: number) => {
+        return {
+          ...getKeys(elem),
+          serialNo: index + 1,
+          ...("subIndicators" in elem) && { children: createChildren(elem.subIndicators, index + 1) }
+        }
+      })
+      setData(finalDataArray);
+    }
+  }, [output]);
 
   return (
     <TabContent>
       <div className={styles.headerWrapper}>
-        <DatePicker onChange={onChange} picker="year" />
-        <Button shape="round" className={styles.downloadBtn}>
-          Downlaod
+        {/* <DatePicker
+          onChange={onChange} picker="year" /> */}
+        <Button shape="round" className={styles.downloadBtn} onClick={downloadCsv} >
+          Download
         </Button>
       </div>
-      <CommonTable />
+      <CommonTable
+        columns={columns}
+        data={data}
+      />
     </TabContent>
   );
 };

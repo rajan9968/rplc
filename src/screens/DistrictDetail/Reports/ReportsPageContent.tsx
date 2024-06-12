@@ -1,103 +1,217 @@
-import React from "react";
-import { FilterOutlined } from "@ant-design/icons";
-import { Button, Collapse, DatePicker, DatePickerProps, Input } from "antd";
+import React, { useEffect, useState } from "react";
+import {
+  Button,
+  DatePicker,
+  DatePickerProps,
+  Empty,
+  Input,
+  message,
+} from "antd";
 import styles from "./style.module.css";
-import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
-import image4 from "../../../assets/wireframe/COFE.jpg";
-import image5 from "../../../assets/wireframe/JayantiLogo.jpg";
-import image6 from "../../../assets/wireframe/Srijan.jpg";
 import TextOverlayCard from "../../../components/cards/TextOverlayCard";
-import { ReportsPageContentProps } from "../../../types/reports";
+import ImageTitleDescCard from "../../../components/cards/ImageTitleDescCard";
+import {
+  ReportFilterType,
+  ReportsPageContentProps,
+  ResponseDataType,
+} from "../../../types/reports";
+import axios from "axios";
+import { GET_REPORTS, GET_SUCCESS_STORIES } from "../../../utils/endpoints";
+import { RootState, useAppSelector } from "../../../redux/store";
+import RequestLoader from "../../../components/loader/RequestLoader";
+import ImagePreviewCard from "../../../components/cards/ImagePreviewCard";
+import agriIrritation from '../../../assets/wireframe/chhindwaraReportImages/Agri_irrigation_Map.jpg';
+import forestArea from '../../../assets/wireframe/chhindwaraReportImages/Forest_areas_Map.jpg';
+import lulcMap from '../../../assets/wireframe/chhindwaraReportImages/LULC_Map.jpg';
+import soilTypeMap from '../../../assets/wireframe/chhindwaraReportImages/Soil-Type_Map.jpg';
+import streamMap from '../../../assets/wireframe/chhindwaraReportImages/Streams_Map.jpg';
+import villageNap from '../../../assets/wireframe/chhindwaraReportImages/Villages Map.jpg';
 
-const list = [
-  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
-  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
-  "Lorem ipsum dolor sit amet, consectetur adipisicing elit.",
-];
+const chhindwaraImageList: string[] = [
+  agriIrritation, forestArea, lulcMap,
+  soilTypeMap, streamMap, villageNap
+]
 
-const ReportsPageContent = () => {
-  const onSearch = (value: string) => console.log(value);
-  const onChange: DatePickerProps["onChange"] = (date, dateString) => {
-    console.log(date, dateString);
+const ReportsPageContent = ({ source }: ReportsPageContentProps) => {
+  const district: any = useAppSelector((state: RootState) => state.district);
+
+  const [limit, setLimit] = useState<{
+    reports: number | string;
+    storeis: number | string;
+  }>({
+    reports: 3,
+    storeis: 3,
+  });
+  const [reports, setReports] = useState<ResponseDataType>({
+    loading: false,
+    data: null,
+    total: 0,
+  });
+  const [successStories, setSuccessStories] = useState<ResponseDataType>({
+    loading: false,
+    data: null,
+    total: 0,
+  });
+  const [filter, setFilter] = useState<ReportFilterType>({ year: null, name: "" });
+
+  const getReports = async () => {
+    const clusterId = district.name === "Chindwara" ? 3 : 2;
+    setReports((prev) => ({ ...prev, loading: true }));
+    let url = `${GET_REPORTS}?limit=${limit.reports}`;
+    if (source === "Reports") url += `&cluster_id=${clusterId}`;
+    Object.entries(filter).forEach((elem: [string, string]) => {
+      if (elem[1]?.length) url += `&${elem[0]}=${elem[1]}`;
+    })
+    try {
+      const { data } = await axios.get(url);
+      setReports((prev) => ({ ...prev, data: data.data, total: data.total }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setReports((prev) => ({ ...prev, loading: false }));
+    }
   };
 
-  const handleCardClick = () => {
-    // setShowDetail(true);
+  const getSuccessStories = async () => {
+    setSuccessStories((prev) => ({ ...prev, loading: true }));
+    try {
+      const { data } = await axios.get(
+        `${GET_SUCCESS_STORIES}?limit=${limit.storeis}`
+      );
+      setSuccessStories((prev) => ({
+        ...prev,
+        data: data.data,
+        total: data.total,
+      }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setSuccessStories((prev) => ({ ...prev, loading: false }));
+    }
   };
+
+  const onSearch = (value: string) => setFilter({ ...filter, name: value });
+  const onChange: DatePickerProps["onChange"] = (_, dateString) => setFilter((prev) => ({ ...prev, year: dateString }));
+
+  const handleCardClick = (pdf: string) => {
+    if (!pdf) return message.error("No pdf found!");
+    window.open(pdf, "_blank");
+  };
+
+  const handleShowMore = (type: "reports" | "stories") => {
+    if (type === "reports")
+      setLimit((prev) => ({ ...prev, reports: Number(prev.reports) + 3 }));
+    if (type === "stories")
+      setLimit((prev) => ({ ...prev, storeis: Number(prev.storeis) + 3 }));
+  };
+
+  useEffect(() => {
+    getReports();
+  }, [limit.reports, filter]);
+
+  useEffect(() => {
+    source === "Resources" && getSuccessStories();
+  }, [limit.storeis]);
 
   return (
-    <div>
+    <React.Fragment>
       <div className={styles.titleWrapper}>
-        <h4>Total 3 Reports</h4>
+        <h4>Total {reports.total || 0} Reports</h4>
         <div className={styles.filtersWrapper}>
-          <Input.Search placeholder="Search" onSearch={onSearch} />
-          <Button shape="round">
-            FILTERS <FilterOutlined className={styles.btnIcon} />
-          </Button>
+          <Input.Search placeholder="Search" onSearch={onSearch} allowClear />
           <DatePicker
             onChange={onChange}
             style={{ width: "250px" }}
             picker="year"
+            allowClear
           />
         </div>
       </div>
 
       <section className={styles.cardsSection}>
-        <ImageTitleDescCard
-          imgUrl={image4}
-          title="Lawn management report"
-          description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
-          architecto pariatur deserunt. ."
-          onClick={handleCardClick}
-        />
-        <ImageTitleDescCard
-          imgUrl={image6}
-          title="Lawn management report"
-          description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
-          architecto pariatur deserunt. Reiciendis dolore esse,"
-          onClick={handleCardClick}
-        />
-        <ImageTitleDescCard
-          imgUrl={image5}
-          title="Lawn management report"
-          description=" Lorem ipsum dolor sit amet, consectetur adipisicing elit. Alias maxime
-          architecto pariatur deserunt. Reiciendis dolore s"
-          onClick={handleCardClick}
-        />
+        {reports.data?.length ? (
+          reports.data.map((report: any) => (
+            <ImageTitleDescCard
+              key={report.id}
+              imgUrl={report.image}
+              title={report.title}
+              description={report.description}
+              onClick={() => handleCardClick(report.pdf)}
+            />
+          ))
+        ) : reports.loading ? (
+          <RequestLoader />
+        ) : (
+          <Empty />
+        )}
       </section>
-      <div className={styles.successStoriesCardsBtnWrapper}>
-        <Button>Show more</Button>
-      </div>
-      <section className={styles.successStories}>
-        <Collapse expandIconPosition="end">
-          <Collapse.Panel header="Success Stories" key="1">
-            <div className={styles.successStoriesCardsWrapper}>
-              <TextOverlayCard
-                imgUrl={image4}
-                title="Success story 1"
-                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
-                list={list}
-              />
-              <TextOverlayCard
-                imgUrl={image5}
-                title="Success story 2"
-                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
-                list={list}
-              />
-              <TextOverlayCard
-                imgUrl={image6}
-                title="Success story 2"
-                description="Lorem ipsum dolor sit amet, consectetur adipisicing elit."
-                list={list}
-              />
+      {reports.data?.length ? (
+        <div className={styles.successStoriesCardsBtnWrapper}>
+          <Button
+            onClick={() => handleShowMore("reports")}
+            disabled={Number(reports.total) <= Number(limit.reports)}
+          >
+            Show more
+          </Button>
+        </div>
+      ) : null}
+      {district.name === "Chindwara" && (
+        <>
+          <section className={styles.cardsSection}>
+            <div className={styles.titleWrapper}>
+              <h4>GIS mapping of a sample watershed</h4>
+
             </div>
+
+
+
+          </section>
+          <section className={styles.cardsSection}>
+            {chhindwaraImageList.map((image: string, index: number) => (
+              <ImagePreviewCard
+                key={index}
+                url={image}
+              />
+            ))}
+          </section>
+        </>
+      )}
+
+      {source === "Resources" && (
+        <section className={styles.successStories}>
+          <h3 className={styles.sectionHeading}>Success Stories</h3>
+          <div className={styles.successStoriesCardsWrapper}>
+            {successStories.data?.length ? (
+              successStories.data.map((story: any) => (
+                <TextOverlayCard
+                  key={story.id}
+                  imgUrl={story.image}
+                  title={story.title}
+                  description={story.description}
+                  onClick={() => handleCardClick(story.pdf)}
+                />
+              ))
+            ) : successStories.loading ? (
+              <RequestLoader />
+            ) : (
+              <Empty />
+            )}
+          </div>
+          {successStories.data?.length ? (
             <div className={styles.successStoriesCardsBtnWrapper}>
-              <Button>Show more</Button>
+              <Button
+                onClick={() => handleShowMore("stories")}
+                disabled={
+                  Number(successStories?.total || 0) <= Number(limit.storeis)
+                }
+              >
+                Show more
+              </Button>
             </div>
-          </Collapse.Panel>
-        </Collapse>
-      </section>
-    </div>
+          ) : null}
+        </section>
+      )}
+    </React.Fragment>
   );
 };
 
