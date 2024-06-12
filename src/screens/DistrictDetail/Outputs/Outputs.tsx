@@ -8,7 +8,8 @@ import { ColumnsType } from "antd/es/table";
 import { RootState, useAppSelector } from "../../../redux/store";
 import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
-import { GET_OUTPUTS } from "../../../utils/endpoints";
+import { GET_INDICATOR_CSV, GET_OUTPUTS } from "../../../utils/endpoints";
+import { downloadCSV } from "../../../utils/helpers";
 
 const getKeys = (elem: any) => {
   return {
@@ -116,6 +117,16 @@ const Outputs = () => {
       setOutput(prev => ({ ...prev, loading: false }));
     }
   }
+  const downloadCsv = async () => {
+    const clusterId = district.name === "Chindwara" ? "3" : "2";
+    const filename = (district.name === "Chindwara" ? "Chhindwara" : "Western MP") + " Output";
+    try {
+      const { data } = await axios.get(GET_INDICATOR_CSV + `?clusterId=${clusterId}&types=2`);
+      downloadCSV(data, filename);
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   useEffect(() => {
     getOutput();
@@ -149,8 +160,6 @@ const Outputs = () => {
       })
       setData(finalDataArray);
     }
-
-
   }, [output]);
 
   return (
@@ -158,7 +167,7 @@ const Outputs = () => {
       <div className={styles.headerWrapper}>
         {/* <DatePicker
           onChange={onChange} picker="year" /> */}
-        <Button shape="round" className={styles.downloadBtn}>
+        <Button shape="round" className={styles.downloadBtn} onClick={downloadCsv} >
           Download
         </Button>
       </div>
