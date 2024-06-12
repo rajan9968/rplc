@@ -9,7 +9,8 @@ import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/store";
 import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
-import { GET_OUTCOMES } from "../../../utils/endpoints";
+import { GET_INDICATOR_CSV, GET_OUTCOMES } from "../../../utils/endpoints";
+import { downloadCSV } from "../../../utils/helpers";
 
 const Outcomes = () => {
   const district: any = useSelector((state: RootState) => state.district)
@@ -67,6 +68,16 @@ const Outcomes = () => {
       setOutcome(prev => ({ ...prev, loading: false }));
     }
   }
+  const downloadCsv = async () => {
+    const clusterId = district.name === "Chindwara" ? "3" : "2";
+    const filename = (district.name === "Chindwara" ? "Chhindwara" : "Western MP") + " Outcome";
+    try {
+      const { data } = await axios.get(GET_INDICATOR_CSV + `?clusterId=${clusterId}&types=1`);
+      downloadCSV(data, filename);
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   useEffect(() => {
     getOutcomes();
@@ -116,7 +127,7 @@ const Outcomes = () => {
     <TabContent>
       <div className={styles.headerWrapper}>
         {/* <DatePicker onChange={onChange} picker="year" /> */}
-        <Button shape="round" className={styles.downloadBtn}>
+        <Button shape="round" className={styles.downloadBtn} onClick={downloadCsv}>
           Download
         </Button>
       </div>
