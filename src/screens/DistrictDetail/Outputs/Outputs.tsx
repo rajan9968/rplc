@@ -55,41 +55,42 @@ const Outputs = () => {
       width: 100,
     },
     {
-      title: `Progress ${outputYear}`,
+      title: district.name === "Chindwara" ? "Progress" : `RPLC Dashboard (These No. are Cumulative NO. for the Dashboard)`,
       children: [
         {
-          title: "Q1",
+          title: "2022",
           dataIndex: "quarter_1",
           key: "quarter_1",
           width: 100,
         },
         {
-          title: "Q2",
+          title: "2023",
           dataIndex: "quarter_2",
           key: "quarter_2",
           width: 100,
         },
         {
-          title: "Q3",
+          title: "2024",
           dataIndex: "quarter_3",
           key: "quarter_3",
           width: 100,
         },
         {
-          title: "Q4",
+          title: "2025",
           dataIndex: "quarter_4",
           key: "quarter_4",
+          width: 100,
+        },
+        {
+          title: "2026",
+          dataIndex: "annual_progress",
+          key: "annual_progress",
           width: 100,
         },
       ],
     },
     {
-      title: "Annual Progress",
-      dataIndex: "annual_progress",
-      key: "annual_progress",
-    },
-    {
-      title: "Total Progress (Previous year + current year)",
+      title: "Overall Progress",
       dataIndex: "total_progress",
       key: "total_progress",
     },
