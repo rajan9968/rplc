@@ -55,7 +55,7 @@ const Outputs = () => {
       width: 100,
     },
     {
-      title: district.name === "Chindwara" ? "Progress" : `RPLC Dashboard (These No. are Cumulative NO. for the Dashboard)`,
+      title: "Progress",
       children: [
         {
           title: "2022",
