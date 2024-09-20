@@ -76,6 +76,20 @@ const Overview = () => {
   const districtName =
     district?.name === "Chindwara" ? district.name : "Western MP";
 
+  const sourcingArea: { [key: string]: any } = {
+    "Western MP": {
+      title: "Western MP",
+      body: "SourceUp is a platform that links agri-commodity companies with multi-stakeholder initiatives in producing regions. Read about Western Madhya Pradesh sourcing area details and our commodities that include Chili, Cotton, Maize, Soyabean, Wheat.",
+      url: "https://sourceup.org/initiatives/western-madhya-pradesh",
+    },
+    "Chindwara": {
+      title: "Chhindwara",
+      body: "SourceUp is a platform that links agri-commodity companies with multi-stakeholder initiatives in producing regions. Read about Chhindwara sourcing area details and our commodities that include cotton, maize, onions, oranges, potatoes, and wheat.",
+      url: "https://sourceup.org/compacts/chhindwara/commodities",
+    },
+
+  }
+
   return (
     <TabContent>
       <section className={styles.regionOvervie}>
@@ -158,14 +172,14 @@ const Overview = () => {
           <OverviewMap name={district.name} />
         </div>
       </section>
-      {district.name === "Chindwara" && <section className={styles.multistakeholderSection}>
+      {sourcingArea[districtName] && <section className={styles.multistakeholderSection}>
         <Collapse
           expandIconPosition="end"
           style={{ fontWeight: "bold", fontSize: "1rem", marginTop: "2rem" }}
         >
-          <Collapse.Panel header="Sorcing Area in Chhindawara" key="1">
+          <Collapse.Panel header={`Sorcing Area in ${sourcingArea[districtName].title}`} key="1">
             <div style={{ width: "100%", fontWeight: "normal" }}>
-              <p>SourceUp is a platform that links agri-commodity companies with multi-stakeholder initiatives in producing regions. Read about Chhindwara sourcing area details and our commodities that include cotton, maize, onions, oranges, potatoes, and wheat. <br />For more details click here: <a href="https://sourceup.org/compacts/chhindwara/commodities" target="blank">https://sourceup.org/compacts/chhindwara/commodities</a></p>
+              <p>{sourcingArea[districtName].body} <br />For more details click here: <a href={sourcingArea[districtName].url} target="blank">{sourcingArea[districtName].url}</a></p>
             </div>
           </Collapse.Panel>
         </Collapse>
