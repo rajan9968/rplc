@@ -12,3 +12,4 @@ export const GET_ST3_URL = `${BASE_URL}web/api/getS3Url`;
 export const GET_OUTCOMES = `${BASE_URL}web/api/master/indicator`;
 export const GET_OUTPUTS = `${BASE_URL}web/api/master/sub-indicator`;
 export const GET_INDICATOR_CSV = `${BASE_URL}web/api/indicator/download`;
+export const GET_PROGRAMS = `${BASE_URL}web/api/master/programs`;
