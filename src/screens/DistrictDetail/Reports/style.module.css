@@ -46,3 +46,14 @@
 .sectionHeading {
   text-align: center;
 }
+
+.sectionIframe {
+  height: 600px;
+  width: 100%;
+}
+
+.sectionIframe iframe {
+  height: 100%;
+  width: 100%;
+  border: none;
+}
