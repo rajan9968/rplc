@@ -97,25 +97,23 @@ const Outcomes = () => {
     getOutcomes();
   }, []);
 
-
+  const createChildren = (item: any, index: number) => {
+    const childsArray = item.map((children: any, i: number) => {
+      if ("subIndicators" in children) {
+        return {
+          ...getKeys(children),
+          serialNo: `${index}.${i + 1}`,
+          ...("subIndicators" in children) && { children: createChildren(children.subIndicators, parseInt(`${index}.${i + 1}`)) }
+        };
+      } else return {
+        ...getKeys(children),
+        serialNo: `${index}.${i + 1}`,
+      }
+    });
+    return childsArray;
+  }
   useEffect(() => {
     if (outcome.data.length > 0) {
-      const createChildren = (item: any, index: number) => {
-        const childsArray = item.map((children: any, i: number) => {
-          if ("subIndicators" in children) {
-            return {
-              ...getKeys(children),
-              serialNo: `${index}.${i + 1}`,
-              ...("subIndicators" in children) && { children: createChildren(children.subIndicators, parseInt(`${index}.${i + 1}`)) }
-            };
-          } else return {
-            ...getKeys(children),
-            serialNo: `${index}.${i + 1}`,
-          }
-        });
-        return childsArray;
-      }
-
       const finalDataArray: OutcomesTableDataTypes[] = outcome.data.map((elem: any, index: number) => {
         return {
           ...getKeys(elem),

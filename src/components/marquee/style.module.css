@@ -5,12 +5,16 @@
     background: #00c7b1;
     padding: 10px;
     box-sizing: border-box;
+    cursor: pointer;
 
+    &:hover .marquee-content {
+        animation-play-state: paused;
+    }
 }
 
 .marquee-content {
     display: inline-block;
-    animation: marquee 15s linear infinite;
+    animation: marquee 25s linear infinite;
 
     p {
         font-style: italic;

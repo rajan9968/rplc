@@ -10,6 +10,7 @@ import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
 import { GET_INDICATOR_CSV, GET_OUTPUTS } from "../../../utils/endpoints";
 import { downloadCSV } from "../../../utils/helpers";
+import Marquee from "../../../components/marquee";
 
 const getKeys = (elem: any) => {
   return {
@@ -176,6 +177,7 @@ const Outputs = () => {
         columns={columns}
         data={data}
       />
+      <Marquee text="Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem voluptates est expedita obcaecati magnam soluta nemo! Dolorem reprehenderit at facilis aperiam error reiciendis, mollitia delectus nobis tempore natus voluptate officiis." />
     </TabContent>
   );
 };
