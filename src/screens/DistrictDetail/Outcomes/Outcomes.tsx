@@ -13,6 +13,8 @@ import { GET_INDICATOR_CSV, GET_OUTCOMES } from "../../../utils/endpoints";
 import { downloadCSV } from "../../../utils/helpers";
 import Marquee from "../../../components/marquee";
 
+const marqueeText = "The data will be updated after the midline and endline assessments are conducted.";
+
 const getKeys = (elem: any) => {
   return {
     key: Math.random(),
@@ -135,7 +137,7 @@ const Outcomes = () => {
         </Button>
       </div>
       <CommonTable columns={columns} data={data} />
-      <Marquee text="Lorem ipsum dolor sit amet consectetur, adipisicing elit. Autem voluptates est expedita obcaecati magnam soluta nemo! Dolorem reprehenderit at facilis aperiam error reiciendis, mollitia delectus nobis tempore natus voluptate officiis." />
+      <Marquee text={marqueeText} />
     </TabContent>
   );
 };
