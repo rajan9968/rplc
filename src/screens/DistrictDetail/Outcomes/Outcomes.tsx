@@ -13,7 +13,7 @@ import { GET_INDICATOR_CSV, GET_OUTCOMES } from "../../../utils/endpoints";
 import { downloadCSV } from "../../../utils/helpers";
 import Marquee from "../../../components/marquee";
 
-const marqueeText = "The data will be updated after the midline and endline assessments are conducted.";
+const marqueeText = "The data will be updated following the midline and endline assessments, tentatively scheduled for 2025 and 2026, respectively.";
 
 const getKeys = (elem: any) => {
   return {
@@ -36,22 +36,25 @@ const columns = [
     title: "Indicator",
     dataIndex: "indicator",
     key: "indicator",
-    width: 450
+    width: 500
   },
   {
     title: "Baseline",
     dataIndex: "baseline",
     key: "baseline",
+    width: 150
   },
   {
     title: "Midline",
     dataIndex: "midline",
     key: "midline",
+    width: 150
   },
   {
     title: "Endline",
     dataIndex: "endline",
     key: "endline",
+    width: 150
   },
   {
     title: "Targets",
