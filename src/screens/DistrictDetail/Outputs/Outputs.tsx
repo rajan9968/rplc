@@ -50,6 +50,7 @@ const Outputs = () => {
       title: "Indicator",
       dataIndex: "indicator",
       key: "indicator",
+      width: 500
     },
     {
       title: "Unit",
