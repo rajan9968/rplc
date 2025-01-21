@@ -1,0 +1,27 @@
+# PRCHECKLIST generated online at https://mibexsoftware.bitbucket.io/checklist-buddy-editor/
+
+# Note: This checklist is static and should not be edited or removed. Any changes must be approved by the team lead.
+
+  # Code Quality
+  --target master +task+ ensure the function/module name is specific and completely indicates its purpose.
+  --target master +task+ confirm that method names are verbs.
+  --target master +task+ add a header comment for each function/method to indicate its purpose.
+  --target master +task+ ensure comments document the return value's data type and function.
+  --target master +task+ verify that names (variables, methods, functions) do not clash within the directory.
+  --target master +task+ include comments to document reusable functions/modules and indicate exclusion cases.
+  --target master +task+ ensure generic reusable code excludes client-specific names or descriptions.
+  --target master +task+ include version control with dates and authors in comments.
+  --target master +task+ ensure debugging logs follow coding standards.
+  --target master +task+ confirm helper functions are maintained and documented.
+  --target master +task+ verify no sensitive information is visible in the code or application logs.
+  # Security
+  --target master +task+ limit file uploads to permissible types and sizes (<10MB or as per client requirements).
+  --target master +task+ restrict CSV uploads to admin users only.
+  --target master +task+ enable session timeout after 2 hours, configurable by a variable.
+  # Testing
+  --target master +task+ implement adequate error handling and logging for troubleshooting.
+  --target master +task+ optimize algorithms and data structures for performance.
+  --target master +task+ verify cross-browser/platform compatibility.
+  # Documentation and Maintenance
+  --target master +task+ update or add missing/outdated comments.
+  --target master +task+ ensure documentation covers all external dependencies.
