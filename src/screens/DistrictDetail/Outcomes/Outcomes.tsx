@@ -11,6 +11,57 @@ import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
 import { GET_INDICATOR_CSV, GET_OUTCOMES } from "../../../utils/endpoints";
 import { downloadCSV } from "../../../utils/helpers";
+import Marquee from "../../../components/marquee";
+
+const marqueeText = "The data will be updated following the midline and endline assessments, tentatively scheduled for 2025 and 2026, respectively.";
+
+const getKeys = (elem: any) => {
+  return {
+    key: Math.random(),
+    indicator: elem.name,
+    baseline: elem.baseline,
+    endline: elem.endline,
+    midline: elem.midline,
+    targets: elem.targets,
+  }
+}
+const columns = [
+  {
+    title: "S.No",
+    dataIndex: "serialNo",
+    key: "serialno",
+    width: 100
+  },
+  {
+    title: "Indicator",
+    dataIndex: "indicator",
+    key: "indicator",
+    width: 500
+  },
+  {
+    title: "Baseline",
+    dataIndex: "baseline",
+    key: "baseline",
+    width: 150
+  },
+  {
+    title: "Midline",
+    dataIndex: "midline",
+    key: "midline",
+    width: 150
+  },
+  {
+    title: "Endline",
+    dataIndex: "endline",
+    key: "endline",
+    width: 150
+  },
+  {
+    title: "Targets",
+    dataIndex: "targets",
+    key: "targets",
+  }
+];
 
 const Outcomes = () => {
   const district: any = useSelector((state: RootState) => state.district)
@@ -19,38 +70,6 @@ const Outcomes = () => {
     data: []
   });
   const [data, setData] = useState<OutcomesTableDataTypes[]>([]);
-  const [columns, setColumns] = useState([
-    {
-      title: "S.No",
-      dataIndex: "serialNo",
-      key: "serialno",
-    },
-    {
-      title: "Indicator",
-      dataIndex: "indicator",
-      key: "indicator",
-    },
-    {
-      title: "Unit",
-      dataIndex: "unit",
-      key: "unit",
-      width: 100,
-    },
-    {
-      title: "Progress",
-      children: [],
-    },
-    {
-      title: "Achievement",
-      dataIndex: "achievement",
-      key: "achievement",
-    },
-    {
-      title: "Total KIP's Target",
-      dataIndex: "total",
-      key: "total",
-    },
-  ]);
 
   const onChange: DatePickerProps["onChange"] = (date, dateString) => {
     console.log(date, dateString);
@@ -83,42 +102,31 @@ const Outcomes = () => {
     getOutcomes();
   }, []);
 
-
+  const createChildren = (item: any, index: number) => {
+    const childsArray = item.map((children: any, i: number) => {
+      if ("subIndicators" in children) {
+        return {
+          ...getKeys(children),
+          serialNo: `${index}.${i + 1}`,
+          ...("subIndicators" in children) && { children: createChildren(children.subIndicators, parseInt(`${index}.${i + 1}`)) }
+        };
+      } else return {
+        ...getKeys(children),
+        serialNo: `${index}.${i + 1}`,
+      }
+    });
+    return childsArray;
+  }
   useEffect(() => {
     if (outcome.data.length > 0) {
-      const yearindex: number = columns.findIndex(elem => elem.title === "Progress");
-      const yearObj: any = { ...columns[yearindex] };
-
-      for (let outKey in outcome.data[0]) {
-        if (/progress_/.test(outKey)) {
-          yearObj?.children.push({
-            title: outKey.split("_")[1],
-            dataIndex: outKey,
-            key: outKey,
-            width: 100,
-          });
-        }
-      }
-      columns[yearindex] = yearObj;
-      setColumns(columns);
-      let indiData: any[] = [];
-      outcome.data?.map((elem: any, index: number) => {
-        let preogessYears = {};
-        yearObj.children.forEach((child: typeof yearObj) => {
-          preogessYears = { ...preogessYears, [child['key']]: elem[child['key']] };
-        });
-        indiData.push({
-          key: index,
+      const finalDataArray: OutcomesTableDataTypes[] = outcome.data.map((elem: any, index: number) => {
+        return {
+          ...getKeys(elem),
           serialNo: index + 1,
-          indicator: elem?.name,
-          unit: elem?.unit,
-          achievement: elem?.achievement,
-          total: elem?.target,
-          ...preogessYears
-        });
+          ...("subIndicators" in elem) && { children: createChildren(elem.subIndicators, index + 1) }
+        }
       });
-
-      setData(indiData);
+      setData(finalDataArray);
 
     }
   }, [outcome.data]);
@@ -132,6 +140,7 @@ const Outcomes = () => {
         </Button>
       </div>
       <CommonTable columns={columns} data={data} />
+      <Marquee text={marqueeText} />
     </TabContent>
   );
 };

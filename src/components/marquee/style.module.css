@@ -1,0 +1,32 @@
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    background: #00c7b1;
+    padding: 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    &:hover .marquee-content {
+        animation-play-state: paused;
+    }
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 15s linear infinite;
+
+    p {
+        font-style: italic;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(170%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}

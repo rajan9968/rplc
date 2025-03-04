@@ -10,6 +10,9 @@ import { ResponseDataType } from "../../../types/reports";
 import axios from "axios";
 import { GET_INDICATOR_CSV, GET_OUTPUTS } from "../../../utils/endpoints";
 import { downloadCSV } from "../../../utils/helpers";
+import Marquee from "../../../components/marquee";
+
+const marqueeText = "The data will be updated half-yearly, based on inputs from the ground provided by the implementation partners. Last Updated in June 2024.";
 
 const getKeys = (elem: any) => {
   return {
@@ -47,6 +50,7 @@ const Outputs = () => {
       title: "Indicator",
       dataIndex: "indicator",
       key: "indicator",
+      width: 500
     },
     {
       title: "Unit",
@@ -176,6 +180,7 @@ const Outputs = () => {
         columns={columns}
         data={data}
       />
+      <Marquee text={marqueeText} />
     </TabContent>
   );
 };
