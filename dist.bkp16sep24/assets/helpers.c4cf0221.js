@@ -1,0 +1,1 @@
+const s=(n,t)=>{const o=new URL(n);return t==null||t.map(e=>{e.value&&o.searchParams.set(e.key,e.value.toString())}),o.toString()},l=(n,t)=>{const o=new Blob([n],{type:"text/csv"}),e=window.URL.createObjectURL(o),c=document.createElement("a");c.href=e,c.download=`${t}.csv`,c.click(),window.URL.revokeObjectURL(e)};export{l as d,s};
